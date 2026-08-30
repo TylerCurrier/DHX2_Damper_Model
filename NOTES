@@ -1,0 +1,23 @@
+damper_project/
+│
+├── DATA_DUMP/
+│   │
+│   ├── shock_01/
+│   │   ├── LSC_5_HSC_5_LSR_5_HSR_5/
+│   │   │   ├── run_001.csv
+│   │   │   ├── run_002.csv
+│   │   │   └── run_003.csv
+│   │   │
+│   │   ├── LSC_10_HSC_5_LSR_5_HSR_5/
+│   │   │   └── ...
+│   │   └── ...
+│   │
+│   ├── shock_02/
+│   └── ...
+│
+├── DATA_PROC/
+│   ├── damper_data.csv
+│   └── damper_lookup.pkl
+│
+├── MODEL_EVAL.py
+└── MODEL_VIEWER.py

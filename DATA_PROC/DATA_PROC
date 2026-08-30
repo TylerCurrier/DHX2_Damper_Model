@@ -1,0 +1,5 @@
+DATA_PROC read.me
+
+This folder is the location where processed data will be dumped, same files as in DATA_DUMP,
+but titles will be reformatted to show they are processed, and data will be in a state more
+usable for the baseline and model code
