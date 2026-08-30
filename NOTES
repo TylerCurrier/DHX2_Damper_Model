@@ -17,7 +17,8 @@ damper_project/
 │
 ├── DATA_PROC/
 │   ├── damper_data.csv
-│   └── damper_lookup.pkl
+│
+└── damper_lookup.pkl
 │
 ├── MODEL_EVAL.py
 └── MODEL_VIEWER.py
