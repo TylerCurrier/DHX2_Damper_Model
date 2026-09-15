@@ -31,6 +31,13 @@ from tkinter ipmort Tk, filedialog
 from datetime import datetime
 import os
 
+
+
+
+
+
+
+
 """
 
 psuedo
@@ -45,5 +52,28 @@ then go to the other speeds
 each file will have y = ax^2+bx+c each file will have a,b,c stored in a variable
 
 Then we can do the math to evaluate the given metrics
+
+Then each row corresponds to a file:
+
+             a        b        c
+file 1    [a1]     [b1]     [c1]
+file 2    [a2]     [b2]     [c2]
+file 3    [a3]     [b3]     [c3]
+...
+file 120  [a120]   [b120]   [c120]
+
+When you perform the regression for file i:
+
+coefficients[i] = [a, b, c]
+
+Then later:
+
+a = coefficients[i, 0]
+b = coefficients[i, 1]
+c = coefficients[i, 2]
+
+And you can evaluate the equation directly:
+
+y = coefficients[i, 0] * x**2 + coefficients[i, 1] * x + coefficients[i, 2]
 
 """
