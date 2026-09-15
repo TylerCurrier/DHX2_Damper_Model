@@ -1,0 +1,21 @@
+This folder will serve as the drop location for all the baseline data files
+
+there should be a seperate csv for each damper, setting, and speed
+
+the naming convention for these files should be as follows
+
+(Manufacturer)(Shock Number) - (HSC)-(HSR)-(LSC)-(LSR) - (Test Tag)
+
+Examples
+
+F2-4-4-7-7-1
+
+or something like this we can work on it
+
+
+
+
+We are testing at 5 different valve settings, 3 different speeds, 8 dampers
+
+we should have 120 total files
+

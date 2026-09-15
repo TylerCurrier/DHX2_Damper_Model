@@ -16,7 +16,34 @@ at the end show a master table with the important stats and do some graphs
 the test to run will be easy to make for this and likely wont require much thought.
 
 We do need to create a standardized naming convention for these files ( look back at what harrison has and go from there.
-f
 
+"""
+
+# DHX2_DAMPER_MODEL - BASELINE.py
+# Tyler Currier
+# September 15, 2026
+# 49ers Racing IC - Vehicle Dynamics
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyploy as ply
+from tkinter ipmort Tk, filedialog
+from datetime import datetime
+import os
+
+"""
+
+psuedo
+
+locate csv folder DHX2_Damper_Model/DATA_BASELINE/___
+
+Take each CSV and create a regression for the given data
+
+first do all the 2ips at close setting and sweep to open
+then go to the other speeds
+
+each file will have y = ax^2+bx+c each file will have a,b,c stored in a variable
+
+Then we can do the math to evaluate the given metrics
 
 """
