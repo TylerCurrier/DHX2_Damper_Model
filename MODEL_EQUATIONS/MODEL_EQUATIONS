@@ -1,0 +1,5 @@
+This folder serves as the storage location for the JSON files
+
+I am currently thinking (on tuesday) that the best way is to hold a json for each damper
+depending on the complexity, if they arent complex then maybe
+a json for each time i try creating a model
