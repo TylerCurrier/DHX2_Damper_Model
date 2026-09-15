@@ -26,54 +26,126 @@ We do need to create a standardized naming convention for these files ( look bac
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyploy as ply
-from tkinter ipmort Tk, filedialog
-from datetime import datetime
-import os
+from pathlib import Path
+import re
 
 
+# === File Locator ===
+
+REPO_FOLDER = Path(__file__).resolve().parent
+DATA_FOLDER = REPO_FOLDER / "DATA_BASELINE"
+
+# Change these to match the actual column names in your CSVs
+FORCE_COLUMN = "Force"
+VELOCITY_COLUMN = "Velocity"
 
 
+# === Regression Array ===
+
+# Dimensions:
+# coefficients[shock number, valve setting, ips speed, coefficient]
+# shock:
+#   0-7  -> F1-F8
+# valve:
+#   0-4
+# speed:
+#   0-2  -> 2, 4, 6 IPS
+# coefficient:
+#   0 -> a
+#   1 -> b
+#   2 -> c
 
 
+# 4 Dimensional Array
+coefficients = np.zeros((8, 5, 3, 3))
 
 
-"""
+# Map the actual IPS values to array indices
+speed_index = {
+    2: 0,
+    4: 1,
+    6: 2
+}
 
-psuedo
 
-locate csv folder DHX2_Damper_Model/DATA_BASELINE/___
+# === File Processing ===
 
-Take each CSV and create a regression for the given data
+for file in DATA_FOLDER.glob("F*-*-*.csv"):
 
-first do all the 2ips at close setting and sweep to open
-then go to the other speeds
+    match = re.match(r"F(\d+)-(\d+)-(\d+)\.csv", file.name)
 
-each file will have y = ax^2+bx+c each file will have a,b,c stored in a variable
+    if not match:
+        print(f"Skipping: {file.name}")
+        continue
 
-Then we can do the math to evaluate the given metrics
+    shock = int(match.group(1))
+    valve = int(match.group(2))
+    speed = int(match.group(3))
 
-Then each row corresponds to a file:
 
-             a        b        c
-file 1    [a1]     [b1]     [c1]
-file 2    [a2]     [b2]     [c2]
-file 3    [a3]     [b3]     [c3]
-...
-file 120  [a120]   [b120]   [c120]
+    # Convert shock number to zero-based index
+    shock_index = shock - 1
 
-When you perform the regression for file i:
+    # Valve is already 0-4
+    valve_index = valve
 
-coefficients[i] = [a, b, c]
+    # Convert 2/4/6 IPS to 0/1/2
+    speed_idx = speed_index[speed]
 
-Then later:
 
-a = coefficients[i, 0]
-b = coefficients[i, 1]
-c = coefficients[i, 2]
+    # --------------------------------------------------------
+    # Load CSV
+    # --------------------------------------------------------
 
-And you can evaluate the equation directly:
+    data = pd.read_csv(file)
 
-y = coefficients[i, 0] * x**2 + coefficients[i, 1] * x + coefficients[i, 2]
 
-"""
+    # --------------------------------------------------------
+    # Select the data for the regression
+    # --------------------------------------------------------
+
+    force = data[FORCE_COLUMN]
+    velocity = data[VELOCITY_COLUMN]
+
+
+    # --------------------------------------------------------
+    # Quadratic regression
+    #
+    # Force = a*Velocity² + b*Velocity + c
+    # --------------------------------------------------------
+
+    a, b, c = np.polyfit(velocity, force, 2)
+
+
+    # --------------------------------------------------------
+    # Store coefficients
+    # --------------------------------------------------------
+
+    coefficients[
+        shock_index,
+        valve_index,
+        speed_idx
+    ] = [a, b, c]
+
+
+    print(
+        f"{file.name} -> "
+        f"a={a:.6g}, "
+        f"b={b:.6g}, "
+        f"c={c:.6g}"
+    )
+
+
+# ============================================================
+# EXAMPLE RETRIEVAL
+# ============================================================
+
+# F3
+# Valve setting 2
+# 4 IPS
+
+a, b, c = coefficients[2, 2, 1]
+
+print("\nSelected regression:")
+print(f"F3, Valve 2, 4 IPS")
+print(f"Force = {a}V² + {b}V + {c}")
