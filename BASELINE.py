@@ -22,7 +22,7 @@ We do need to create a standardized naming convention for these files ( look bac
 # DHX2_DAMPER_MODEL - BASELINE.py
 # Tyler Currier
 # September 15, 2026
-# 49ers Racing IC - Vehicle Dynamics
+# 49ers Racing IC - Vehicle Dynamics x
 
 import numpy as np
 import pandas as pd
