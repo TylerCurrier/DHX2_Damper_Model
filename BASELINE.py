@@ -93,40 +93,22 @@ for file in DATA_FOLDER.glob("F*-*-*.csv"):
     speed_idx = speed_index[speed]
 
 
-    # --------------------------------------------------------
-    # Load CSV
-    # --------------------------------------------------------
-
+    #load the CSV
     data = pd.read_csv(file)
 
-
-    # --------------------------------------------------------
-    # Select the data for the regression
-    # --------------------------------------------------------
-
+    #Select the data
     force = data[FORCE_COLUMN]
     velocity = data[VELOCITY_COLUMN]
 
-
-    # --------------------------------------------------------
-    # Quadratic regression
-    #
-    # Force = a*Velocity² + b*Velocity + c
-    # --------------------------------------------------------
-
+    # Force = a*Velocity^2 + b*Velocity + c
     a, b, c = np.polyfit(velocity, force, 2)
 
-
-    # --------------------------------------------------------
-    # Store coefficients
-    # --------------------------------------------------------
-
+    #Store the coefficients
     coefficients[
         shock_index,
         valve_index,
         speed_idx
     ] = [a, b, c]
-
 
     print(
         f"{file.name} -> "
