@@ -1,4 +1,8 @@
 Single run exports like baselinedataexample1 4.00 in-s-0.495 in.csv will be renamed into their respective valve filenames
 
+F1-0-4.csv
 
+this run would be say renamed to the above given it was shock one, on valve index one, at 4 ips. This would have to happen on a run by run basis to keep it easy enough to track
+
+while running we should be able to do all the runs for a shock and as we export them from the program rename them
 
