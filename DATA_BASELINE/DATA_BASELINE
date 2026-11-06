@@ -8,12 +8,6 @@ those files is as follows
 
 The valve setting ID is a single digit determining all 4 valves
 
-(HSC)-(HSR)-(LSC)-(LSR)
-0-0-0-0           = 0
-2-2-4-4           = 1
-4-4-8-8           = 2
-6-6-12-12         = 3
-8-8-16-16         = 4
 
 (HS)-(LS)
 0-0 = 0
@@ -42,7 +36,7 @@ The valve setting ID is a single digit determining all 4 valves
 7-0 = 23
 8-0 = 24
 
-We are seperating high speed and low speed. So for 8 dampers we test 5 speeds at each 26 valve positions
+We are seperating high speed and low speed. So for 8 dampers we test 5 speeds at each 25 valve positions
 
 
 
