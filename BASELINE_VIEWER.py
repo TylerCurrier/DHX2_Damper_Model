@@ -1,21 +1,31 @@
 
 # DHX2_DAMPER_VIEWER.py
 # Tyler Currier
-# November 5, 2026
+# November 8, 2026
 # 49ers Racing IC - Vehicle Dynamics
 #
-# DHX2 Damper Regression Comparison Viewer
+# DHX2 Raw Damper Data Comparison Viewer
 #
 # Features:
-#   - Load compressed NumPy damper model (.npz)
+#   - Load compressed NumPy raw damper data (.npz)
 #   - Select test speed
 #   - Select low/high speed valve configuration
-#   - Select compression or rebound
-#   - Display all eight damper regression curves
-#   - Display regression coefficients
-#   - Calculate average percentage deviation
-#   - Calculate maximum percentage deviation
-#   - Identify the damper closest to the median curve
+#   - Display raw force-velocity measurements for all eight dampers
+#   - Preserve signed velocity data
+#   - Display compression and rebound together
+#   - Calculate average normalized deviation from median reference
+#   - Calculate maximum normalized deviation from median reference
+#   - Identify the damper closest to the median reference
+#   - Display raw-data statistics for each damper
+#
+# Data format:
+#   raw_velocity : Combined signed velocity measurements
+#   raw_force    : Combined force measurements
+#   file_damper  : Damper index for each source file (0-7)
+#   file_speed   : Test speed for each source file
+#   file_valve   : Valve configuration index for each source file
+#   file_start   : Starting index of each source file (inclusive)
+#   file_end     : Ending index of each source file (exclusive)
 
 
 # ============================================================
@@ -49,18 +59,15 @@ DAMPER_COLORS = [
     "#777777"   # F8
 ]
 
-DIRECTION_INDEX = {
-    "Compression": 0,
-    "Rebound": 1
-}
+# Number of velocity bins used for comparison statistics.
+COMPARISON_BINS = 160
 
-# Number of points used to evaluate each regression curve
-GRAPH_POINTS = 250
+# Number of points displayed in each scatter plot is not limited.
+# Increase this value only if plotting performance becomes an issue.
 
-# Exclude median reference values below this fraction of
-# the maximum absolute median force when calculating percentages.
-# This prevents division by values near zero.
-REFERENCE_FORCE_THRESHOLD = 0.01
+# Normalized deviation is calculated relative to the maximum absolute
+# median-reference force, rather than dividing by local median force.
+# This avoids extreme percentages near zero force.
 
 
 # ============================================================
@@ -73,24 +80,39 @@ class DHX2Viewer:
 
         self.root = root
 
-        self.root.title("DHX2 Damper Model Viewer")
-        self.root.geometry("1500x900")
-        self.root.minsize(1100, 700)
+        self.root.title("DHX2 Raw Damper Data Viewer")
+        self.root.geometry("1550x950")
+        self.root.minsize(1150, 750)
 
-        # Loaded model data
-        self.model = None
+        # ----------------------------------------------------
+        # LOADED MODEL DATA
+        # ----------------------------------------------------
 
-        self.coefficients = None
+        self.raw_velocity = None
+        self.raw_force = None
+
+        self.file_damper = None
+        self.file_speed = None
+        self.file_valve = None
+        self.file_start = None
+        self.file_end = None
+        self.file_names = None
+
         self.test_speeds = None
         self.valve_settings = None
         self.damper_names = None
 
+        self.force_units = "Force"
+        self.velocity_units = "Velocity"
+
         self.selected_file = None
 
-        # Current graph data
-        self.velocity_grid = None
-        self.force_curves = None
-        self.median_curve = None
+        # ----------------------------------------------------
+        # CURRENT SELECTION DATA
+        # ----------------------------------------------------
+
+        self.selected_data = {}
+        self.comparison_data = None
 
         self.root.protocol(
             "WM_DELETE_WINDOW",
@@ -106,7 +128,6 @@ class DHX2Viewer:
 
     def create_interface(self):
 
-        # Main window layout
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(2, weight=1)
 
@@ -129,7 +150,7 @@ class DHX2Viewer:
 
         self.file_button = ttk.Button(
             self.file_frame,
-            text="Open Model",
+            text="Open Raw Data",
             command=self.open_model
         )
 
@@ -140,7 +161,7 @@ class DHX2Viewer:
         )
 
         self.filename_var = tk.StringVar(
-            value="No model selected"
+            value="No data file selected"
         )
 
         self.filename_display = ttk.Entry(
@@ -155,14 +176,13 @@ class DHX2Viewer:
             sticky="ew"
         )
 
-
         # ----------------------------------------------------
         # DROPDOWN CONTROLS
         # ----------------------------------------------------
 
         self.control_frame = ttk.LabelFrame(
             self.root,
-            text="Model Selection",
+            text="Test Selection",
             padding=10
         )
 
@@ -175,11 +195,12 @@ class DHX2Viewer:
         )
 
         self.control_frame.columnconfigure(
-            (0, 1, 2),
+            (0, 1),
             weight=1
         )
 
-        # Speed dropdown
+        # Test speed dropdown
+
         ttk.Label(
             self.control_frame,
             text="Test Speed (IPS)"
@@ -209,7 +230,8 @@ class DHX2Viewer:
             self.update_view
         )
 
-        # Valve dropdown
+        # Valve configuration dropdown
+
         ttk.Label(
             self.control_frame,
             text="Valve Configuration"
@@ -230,47 +252,13 @@ class DHX2Viewer:
         self.valve_dropdown.grid(
             row=1,
             column=1,
-            sticky="ew",
-            padx=(0, 10)
+            sticky="ew"
         )
 
         self.valve_dropdown.bind(
             "<<ComboboxSelected>>",
             self.update_view
         )
-
-        # Direction dropdown
-        ttk.Label(
-            self.control_frame,
-            text="Direction"
-        ).grid(
-            row=0,
-            column=2,
-            sticky="w"
-        )
-
-        self.direction_var = tk.StringVar(
-            value="Compression"
-        )
-
-        self.direction_dropdown = ttk.Combobox(
-            self.control_frame,
-            textvariable=self.direction_var,
-            values=["Compression", "Rebound"],
-            state="readonly"
-        )
-
-        self.direction_dropdown.grid(
-            row=1,
-            column=2,
-            sticky="ew"
-        )
-
-        self.direction_dropdown.bind(
-            "<<ComboboxSelected>>",
-            self.update_view
-        )
-
 
         # ----------------------------------------------------
         # MAIN DISPLAY AREA
@@ -288,14 +276,13 @@ class DHX2Viewer:
         )
 
         self.display_frame.columnconfigure(0, weight=0)
-        self.display_frame.columnconfigure(1, weight=4)
+        self.display_frame.columnconfigure(1, weight=5)
         self.display_frame.columnconfigure(2, weight=0)
 
         self.display_frame.rowconfigure(
             0,
             weight=1
         )
-
 
         # ----------------------------------------------------
         # LEFT: DAMPER LEGEND
@@ -321,7 +308,7 @@ class DHX2Viewer:
             color_frame = tk.Frame(
                 self.legend_frame,
                 background=DAMPER_COLORS[i],
-                width=20,
+                width=25,
                 height=4
             )
 
@@ -341,14 +328,13 @@ class DHX2Viewer:
 
             self.legend_labels.append(label)
 
-
         # ----------------------------------------------------
         # CENTER: MATPLOTLIB GRAPH
         # ----------------------------------------------------
 
         self.graph_frame = ttk.LabelFrame(
             self.display_frame,
-            text="Force vs. Velocity",
+            text="Raw Force vs. Velocity",
             padding=5
         )
 
@@ -360,14 +346,14 @@ class DHX2Viewer:
         )
 
         self.figure, self.ax = plt.subplots(
-            figsize=(8, 6),
+            figsize=(9, 6),
             dpi=100
         )
 
         self.figure.subplots_adjust(
             left=0.12,
             right=0.97,
-            top=0.95,
+            top=0.93,
             bottom=0.12
         )
 
@@ -382,7 +368,7 @@ class DHX2Viewer:
         )
 
         self.ax.set_title(
-            "Select a Damper Model"
+            "Select a Raw Damper Data File"
         )
 
         self.ax.set_xlabel(
@@ -393,85 +379,98 @@ class DHX2Viewer:
             "Force"
         )
 
-        self.ax.grid(True, alpha=0.3)
+        self.ax.grid(
+            True,
+            alpha=0.3
+        )
 
         self.canvas.draw()
 
-
         # ----------------------------------------------------
-        # RIGHT: REGRESSION COEFFICIENTS
+        # RIGHT: RAW DATA STATISTICS
         # ----------------------------------------------------
 
-        self.coefficient_frame = ttk.LabelFrame(
+        self.statistics_frame = ttk.LabelFrame(
             self.display_frame,
-            text="Regression Coefficients",
+            text="Raw Data Statistics",
             padding=5
         )
 
-        self.coefficient_frame.grid(
+        self.statistics_frame.grid(
             row=0,
             column=2,
             sticky="ns",
             padx=(8, 0)
         )
 
-        self.coefficient_frame.columnconfigure(
-            0,
-            weight=1
-        )
-
-        self.coefficient_frame.rowconfigure(
-            0,
-            weight=1
-        )
-
-        self.coefficient_table = ttk.Treeview(
-            self.coefficient_frame,
-            columns=("a", "b", "c"),
+        self.statistics_table = ttk.Treeview(
+            self.statistics_frame,
+            columns=(
+                "points",
+                "vmin",
+                "vmax",
+                "fmin",
+                "fmax"
+            ),
             show="tree headings",
             height=12
         )
 
-        self.coefficient_table.heading(
+        self.statistics_table.heading(
             "#0",
             text="Damper"
         )
 
-        self.coefficient_table.heading(
-            "a",
-            text="a"
+        self.statistics_table.heading(
+            "points",
+            text="Points"
         )
 
-        self.coefficient_table.heading(
-            "b",
-            text="b"
+        self.statistics_table.heading(
+            "vmin",
+            text="Min V"
         )
 
-        self.coefficient_table.heading(
-            "c",
-            text="c"
+        self.statistics_table.heading(
+            "vmax",
+            text="Max V"
         )
 
-        self.coefficient_table.column(
+        self.statistics_table.heading(
+            "fmin",
+            text="Min F"
+        )
+
+        self.statistics_table.heading(
+            "fmax",
+            text="Max F"
+        )
+
+        self.statistics_table.column(
             "#0",
-            width=45,
+            width=55,
             stretch=False
         )
 
-        for column in ("a", "b", "c"):
+        self.statistics_table.column(
+            "points",
+            width=65,
+            anchor="center"
+        )
 
-            self.coefficient_table.column(
+        for column in ("vmin", "vmax", "fmin", "fmax"):
+
+            self.statistics_table.column(
                 column,
-                width=95,
+                width=75,
                 anchor="center"
             )
 
-        self.coefficient_table.grid(
+        self.statistics_table.grid(
             row=0,
             column=0,
             sticky="nsew"
         )
-
 
         # ----------------------------------------------------
         # BOTTOM: COMPARISON REPORT
@@ -496,9 +495,10 @@ class DHX2Viewer:
             weight=1
         )
 
-        # Median damper identification
+        # Median representative damper
+
         self.median_var = tk.StringVar(
-            value="Median damper: --"
+            value="Median representative damper: --"
         )
 
         self.median_label = ttk.Label(
@@ -515,11 +515,13 @@ class DHX2Viewer:
         )
 
         # Deviation table
+
         self.report_table = ttk.Treeview(
             self.report_frame,
             columns=(
                 "average",
-                "maximum"
+                "maximum",
+                "points"
             ),
             show="tree headings",
             height=8
@@ -532,12 +534,17 @@ class DHX2Viewer:
 
         self.report_table.heading(
             "average",
-            text="Average Deviation (%)"
+            text="Average Normalized Deviation (%)"
         )
 
         self.report_table.heading(
             "maximum",
-            text="Maximum Deviation (%)"
+            text="Maximum Normalized Deviation (%)"
+        )
+
+        self.report_table.heading(
+            "points",
+            text="Comparison Bins"
         )
 
         self.report_table.column(
@@ -547,13 +554,19 @@ class DHX2Viewer:
 
         self.report_table.column(
             "average",
-            width=200,
+            width=260,
             anchor="center"
         )
 
         self.report_table.column(
             "maximum",
-            width=200,
+            width=260,
+            anchor="center"
+        )
+
+        self.report_table.column(
+            "points",
+            width=130,
             anchor="center"
         )
 
@@ -563,8 +576,12 @@ class DHX2Viewer:
             sticky="ew"
         )
 
+        # ----------------------------------------------------
+        # STATUS BAR
+        # ----------------------------------------------------
+
         self.status_var = tk.StringVar(
-            value="Waiting for model selection."
+            value="Waiting for raw data selection."
         )
 
         ttk.Label(
@@ -587,7 +604,7 @@ class DHX2Viewer:
 
         selected_file = filedialog.askopenfilename(
 
-            title="Select DHX2 Damper Model",
+            title="Select DHX2 Raw Data Model",
 
             initialdir=str(
                 Path(__file__).resolve().parent
@@ -604,88 +621,211 @@ class DHX2Viewer:
 
         try:
 
-            model = np.load(
+            # Load and copy arrays before closing the archive.
+            with np.load(
                 selected_file,
                 allow_pickle=False
-            )
+            ) as model:
 
-            # Extract model data
-            coefficients = model["coefficients"]
+                required_fields = [
+                    "raw_velocity",
+                    "raw_force",
+                    "file_damper",
+                    "file_speed",
+                    "file_valve",
+                    "file_start",
+                    "file_end",
+                    "file_names",
+                    "test_speeds",
+                    "valve_settings",
+                    "damper_names"
+                ]
 
-            test_speeds = model["test_speeds"]
+                missing_fields = [
+                    field
+                    for field in required_fields
+                    if field not in model.files
+                ]
 
-            valve_settings = model["valve_settings"]
+                if missing_fields:
 
-            damper_names = model["damper_names"]
+                    raise ValueError(
+                        "The selected file is missing required fields:\n"
+                        + "\n".join(missing_fields)
+                    )
 
-            # Validate array dimensions
-            expected_shape = (
-                DAMPER_COUNT,
-                len(test_speeds),
-                len(valve_settings),
-                2,
-                3
-            )
+                raw_velocity = model["raw_velocity"].copy()
+                raw_force = model["raw_force"].copy()
 
-            if coefficients.shape != expected_shape:
+                file_damper = model["file_damper"].copy()
+                file_speed = model["file_speed"].copy()
+                file_valve = model["file_valve"].copy()
+
+                file_start = model["file_start"].copy()
+                file_end = model["file_end"].copy()
+
+                file_names = model["file_names"].copy()
+
+                test_speeds = model["test_speeds"].copy()
+                valve_settings = model["valve_settings"].copy()
+                damper_names = model["damper_names"].copy()
+
+                if "force_units" in model.files:
+                    force_units = str(model["force_units"].item())
+                else:
+                    force_units = "Force"
+
+                if "velocity_units" in model.files:
+                    velocity_units = str(model["velocity_units"].item())
+                else:
+                    velocity_units = "Velocity"
+
+            # ------------------------------------------------
+            # VALIDATE DATA ARRAYS
+            # ------------------------------------------------
+
+            if raw_velocity.ndim != 1 or raw_force.ndim != 1:
+
                 raise ValueError(
-                    f"Unexpected coefficient array shape: "
-                    f"{coefficients.shape}. "
-                    f"Expected {expected_shape}."
+                    "Raw velocity and force arrays must be one-dimensional."
+                )
+
+            if len(raw_velocity) != len(raw_force):
+
+                raise ValueError(
+                    "Raw velocity and force arrays have different lengths."
+                )
+
+            if len(raw_velocity) == 0:
+
+                raise ValueError(
+                    "The raw data arrays are empty."
+                )
+
+            if not np.all(np.isfinite(raw_velocity)):
+
+                raise ValueError(
+                    "Raw velocity contains non-finite values."
+                )
+
+            if not np.all(np.isfinite(raw_force)):
+
+                raise ValueError(
+                    "Raw force contains non-finite values."
+                )
+
+            # ------------------------------------------------
+            # VALIDATE FILE METADATA
+            # ------------------------------------------------
+
+            metadata_lengths = [
+                len(file_damper),
+                len(file_speed),
+                len(file_valve),
+                len(file_start),
+                len(file_end),
+                len(file_names)
+            ]
+
+            if len(set(metadata_lengths)) != 1:
+
+                raise ValueError(
+                    "File metadata arrays have inconsistent lengths."
+                )
+
+            if len(file_damper) == 0:
+
+                raise ValueError(
+                    "No source-file metadata was found."
+                )
+
+            if not np.all(
+                (file_damper >= 0)
+                & (file_damper < DAMPER_COUNT)
+            ):
+
+                raise ValueError(
+                    "Invalid damper indices found in file metadata."
+                )
+
+            if not np.all(
+                (file_valve >= 0)
+                & (file_valve < len(valve_settings))
+            ):
+
+                raise ValueError(
+                    "Invalid valve indices found in file metadata."
+                )
+
+            if not np.all(np.isfinite(file_speed)):
+
+                raise ValueError(
+                    "Invalid file speed metadata."
+                )
+
+            if not np.all(
+                (file_start >= 0)
+                & (file_end <= len(raw_velocity))
+                & (file_end > file_start)
+            ):
+
+                raise ValueError(
+                    "Invalid file data boundaries."
                 )
 
             if len(damper_names) != DAMPER_COUNT:
+
                 raise ValueError(
-                    "Unexpected number of dampers in model."
+                    f"Expected {DAMPER_COUNT} damper names, "
+                    f"but found {len(damper_names)}."
                 )
 
-            if valve_settings.shape != (len(valve_settings), 2):
-                raise ValueError(
-                    "Invalid valve settings array."
-                )
+            if valve_settings.ndim != 2 or valve_settings.shape[1] != 2:
 
-            if len(np.unique(valve_settings, axis=0)) != len(valve_settings):
                 raise ValueError(
-                    "Duplicate valve configurations found."
+                    "Valve settings must have two columns: LS and HS."
                 )
 
             if not np.all(np.isfinite(test_speeds)):
+
                 raise ValueError(
                     "Invalid test speed metadata."
                 )
 
             if not np.all(np.isfinite(valve_settings)):
+
                 raise ValueError(
                     "Invalid valve setting metadata."
                 )
 
-            if not np.all(test_speeds > 0):
+            if len(np.unique(valve_settings, axis=0)) != len(valve_settings):
+
                 raise ValueError(
-                    "Test speeds must be positive."
+                    "Duplicate valve configurations found."
                 )
 
-            if not np.all(np.isfinite(coefficients) | np.isnan(coefficients)):
-                raise ValueError(
-                    "Coefficient array contains invalid values."
-                )
+            # ------------------------------------------------
+            # STORE DATA
+            # ------------------------------------------------
 
-            if not np.any(np.isfinite(coefficients)):
-                raise ValueError(
-                    "Model contains no valid regressions."
-                )
+            self.raw_velocity = raw_velocity
+            self.raw_force = raw_force
 
-            model.close()
+            self.file_damper = file_damper.astype(int)
+            self.file_speed = file_speed
+            self.file_valve = file_valve.astype(int)
 
-            # Store loaded data
-            self.model = selected_file
+            self.file_start = file_start.astype(int)
+            self.file_end = file_end.astype(int)
 
-            self.coefficients = coefficients
+            self.file_names = file_names
 
             self.test_speeds = test_speeds
-
             self.valve_settings = valve_settings
-
             self.damper_names = damper_names
+
+            self.force_units = force_units
+            self.velocity_units = velocity_units
 
             self.selected_file = Path(selected_file)
 
@@ -696,17 +836,19 @@ class DHX2Viewer:
             # Populate dropdowns
             self.populate_dropdowns()
 
-            # Display first available configuration
+            # Display first configuration
             self.update_view()
 
             self.status_var.set(
-                "Model loaded successfully."
+                f"Raw data loaded successfully | "
+                f"{len(raw_velocity):,} total measurements | "
+                f"{len(file_names)} source files"
             )
 
         except Exception as error:
 
             messagebox.showerror(
-                "Model Loading Error",
+                "Data Loading Error",
                 str(error)
             )
 
@@ -744,7 +886,7 @@ class DHX2Viewer:
 
 
     # ========================================================
-    # GET SELECTED ARRAY INDICES
+    # GET SELECTED CONFIGURATION
     # ========================================================
 
     def get_selection(self):
@@ -755,37 +897,106 @@ class DHX2Viewer:
 
         valve_text = self.valve_var.get()
 
-        # Find speed index
         speed_matches = np.flatnonzero(
-            self.test_speeds == speed
+            np.isclose(
+                self.test_speeds.astype(float),
+                speed
+            )
         )
 
         if len(speed_matches) == 0:
+
             raise ValueError(
                 f"Selected speed not found: {speed}"
             )
 
         speed_idx = int(speed_matches[0])
 
-        # Find valve index
         valve_values = [
             f"LS {ls} / HS {hs}"
             for ls, hs in self.valve_settings
         ]
 
         if valve_text not in valve_values:
+
             raise ValueError(
                 f"Selected valve configuration not found: {valve_text}"
             )
 
         valve_idx = valve_values.index(valve_text)
 
-        # Direction index
-        direction_idx = DIRECTION_INDEX[
-            self.direction_var.get()
-        ]
+        return speed_idx, valve_idx, speed
 
-        return speed_idx, valve_idx, direction_idx
+
+    # ========================================================
+    # EXTRACT RAW DATA FOR SELECTED CONFIGURATION
+    # ========================================================
+
+    def extract_selected_data(
+        self,
+        speed,
+        valve_idx
+    ):
+
+        selected_data = {}
+
+        for damper_idx in range(DAMPER_COUNT):
+
+            matching_files = np.flatnonzero(
+
+                (self.file_damper == damper_idx)
+                & np.isclose(self.file_speed, speed)
+                & (self.file_valve == valve_idx)
+
+            )
+
+            if len(matching_files) == 0:
+
+                selected_data[damper_idx] = None
+
+                continue
+
+            if len(matching_files) > 1:
+
+                raise ValueError(
+                    f"Multiple files found for "
+                    f"{self.damper_names[damper_idx]}, "
+                    f"{speed} IPS, "
+                    f"{self.valve_var.get()}."
+                )
+
+            file_idx = int(matching_files[0])
+
+            start = self.file_start[file_idx]
+            end = self.file_end[file_idx]
+
+            velocity = self.raw_velocity[start:end]
+            force = self.raw_force[start:end]
+
+            # Defensive filtering. The processor should already
+            # have removed non-finite measurements.
+            valid = (
+                np.isfinite(velocity)
+                & np.isfinite(force)
+            )
+
+            velocity = velocity[valid]
+            force = force[valid]
+
+            if len(velocity) == 0:
+
+                selected_data[damper_idx] = None
+
+                continue
+
+            selected_data[damper_idx] = {
+                "velocity": velocity,
+                "force": force,
+                "filename": str(self.file_names[file_idx]),
+                "points": len(velocity)
+            }
+
+        return selected_data
 
 
     # ========================================================
@@ -794,48 +1005,51 @@ class DHX2Viewer:
 
     def update_view(self, event=None):
 
-        if self.coefficients is None:
+        if self.raw_velocity is None:
             return
 
         try:
 
-            speed_idx, valve_idx, direction_idx = (
-                self.get_selection()
+            speed_idx, valve_idx, speed = self.get_selection()
+
+            # Extract selected raw measurements
+            self.selected_data = self.extract_selected_data(
+                speed,
+                valve_idx
             )
 
-            speed = self.test_speeds[speed_idx]
-
-            # Extract selected regression coefficients
-            selected_coefficients = self.coefficients[
-                :,
-                speed_idx,
-                valve_idx,
-                direction_idx,
-                :
-            ]
-
-            # Update graph
+            # Update raw graph
             self.update_graph(
-                selected_coefficients,
+                self.selected_data,
                 speed
             )
 
-            # Update coefficient table
-            self.update_coefficient_table(
-                selected_coefficients
+            # Update raw-data statistics
+            self.update_statistics_table(
+                self.selected_data
             )
 
             # Update comparison report
             self.update_report(
-                selected_coefficients,
-                speed,
-                direction_idx
+                self.selected_data
+            )
+
+            total_points = sum(
+                data["points"]
+                for data in self.selected_data.values()
+                if data is not None
+            )
+
+            valid_dampers = sum(
+                data is not None
+                for data in self.selected_data.values()
             )
 
             self.status_var.set(
                 f"Displaying {speed} IPS | "
                 f"{self.valve_var.get()} | "
-                f"{self.direction_var.get()}"
+                f"{valid_dampers}/{DAMPER_COUNT} dampers | "
+                f"{total_points:,} measurements"
             )
 
         except Exception as error:
@@ -852,71 +1066,49 @@ class DHX2Viewer:
 
     def update_graph(
         self,
-        selected_coefficients,
+        selected_data,
         speed
     ):
 
         self.ax.clear()
 
-        # Velocity range
-        if self.direction_var.get() == "Compression":
+        # Plot all raw measurements.
+        # Signed velocity is preserved, so both compression
+        # and rebound appear on the same graph.
 
-            velocity = np.linspace(
-                0,
-                speed,
-                GRAPH_POINTS
-            )
-
-        else:
-
-            velocity = np.linspace(
-                -speed,
-                0,
-                GRAPH_POINTS
-            )
-
-        self.velocity_grid = velocity
-
-        self.force_curves = np.full(
-            (DAMPER_COUNT, GRAPH_POINTS),
-            np.nan
-        )
-
-        # Generate all eight curves
         for i in range(DAMPER_COUNT):
 
-            a, b, c = selected_coefficients[i]
+            data = selected_data.get(i)
 
-            if not np.all(np.isfinite([a, b, c])):
+            if data is None:
                 continue
 
-            force = (
-                a * velocity**2
-                + b * velocity
-                + c
-            )
+            velocity = data["velocity"]
+            force = data["force"]
 
-            self.force_curves[i] = force
-
-            self.ax.plot(
+            self.ax.scatter(
                 velocity,
                 force,
                 color=DAMPER_COLORS[i],
-                linewidth=2,
-                label=str(self.damper_names[i])
+                s=3,
+                alpha=0.35,
+                linewidths=0,
+                label=str(self.damper_names[i]),
+                rasterized=True
             )
 
         # Graph formatting
+
         self.ax.set_title(
-            f"{self.direction_var.get()} | {speed} IPS"
+            f"{self.valve_var.get()} | {speed} IPS | Raw Measurements"
         )
 
         self.ax.set_xlabel(
-            "Velocity (IPS)"
+            f"Velocity ({self.velocity_units})"
         )
 
         self.ax.set_ylabel(
-            "Force"
+            f"Force ({self.force_units})"
         )
 
         self.ax.grid(
@@ -927,15 +1119,15 @@ class DHX2Viewer:
         self.ax.axhline(
             0,
             color="black",
-            linewidth=0.6,
-            alpha=0.5
+            linewidth=0.7,
+            alpha=0.6
         )
 
         self.ax.axvline(
             0,
             color="black",
-            linewidth=0.6,
-            alpha=0.5
+            linewidth=0.7,
+            alpha=0.6
         )
 
         self.ax.margins(
@@ -943,45 +1135,59 @@ class DHX2Viewer:
             y=0.08
         )
 
+        handles, labels = self.ax.get_legend_handles_labels()
+
+        if handles:
+
+            self.ax.legend(
+                loc="best",
+                fontsize=8,
+                markerscale=3
+            )
+
         self.canvas.draw()
 
 
     # ========================================================
-    # COEFFICIENT TABLE
+    # RAW DATA STATISTICS TABLE
     # ========================================================
 
-    def update_coefficient_table(
+    def update_statistics_table(
         self,
-        selected_coefficients
+        selected_data
     ):
 
-        # Clear previous entries
-        for item in self.coefficient_table.get_children():
+        for item in self.statistics_table.get_children():
 
-            self.coefficient_table.delete(item)
+            self.statistics_table.delete(item)
 
-        # Populate coefficients
         for i in range(DAMPER_COUNT):
 
-            a, b, c = selected_coefficients[i]
+            data = selected_data.get(i)
 
-            if np.all(np.isfinite([a, b, c])):
+            if data is None:
 
-                values = (
-                    f"{a:.4e}",
-                    f"{b:.4e}",
-                    f"{c:.4e}"
+                self.statistics_table.insert(
+                    "",
+                    "end",
+                    text=str(self.damper_names[i]),
+                    values=("Missing", "--", "--", "--", "--")
                 )
 
-            else:
+                continue
 
-                values = (
-                    "--",
-                    "--",
-                    "--"
-                )
+            velocity = data["velocity"]
+            force = data["force"]
 
-            self.coefficient_table.insert(
+            values = (
+                f"{len(velocity):,}",
+                f"{np.min(velocity):.2f}",
+                f"{np.max(velocity):.2f}",
+                f"{np.min(force):.1f}",
+                f"{np.max(force):.1f}"
+            )
+
+            self.statistics_table.insert(
                 "",
                 "end",
                 text=str(self.damper_names[i]),
@@ -990,34 +1196,113 @@ class DHX2Viewer:
 
 
     # ========================================================
-    # MEDIAN AND DEVIATION CALCULATIONS
+    # BUILD BINNED CURVES FOR COMPARISON
     # ========================================================
 
-    def calculate_deviations(self):
+    def calculate_binned_comparison(self, selected_data):
 
-        if self.force_curves is None:
+        # Only compare dampers with available measurements.
+        valid_data = {
+            i: data
+            for i, data in selected_data.items()
+            if data is not None and len(data["velocity"]) >= 2
+        }
+
+        if len(valid_data) < 2:
             return None
 
-        # Identify dampers with valid regressions
-        valid_dampers = np.all(
-            np.isfinite(self.force_curves),
-            axis=1
+        # Determine the velocity range shared by all valid dampers.
+        lower_limits = [
+            np.min(data["velocity"])
+            for data in valid_data.values()
+        ]
+
+        upper_limits = [
+            np.max(data["velocity"])
+            for data in valid_data.values()
+        ]
+
+        common_min = max(lower_limits)
+        common_max = min(upper_limits)
+
+        if common_max <= common_min:
+            return None
+
+        # Create common velocity bins.
+        edges = np.linspace(
+            common_min,
+            common_max,
+            COMPARISON_BINS + 1
         )
 
-        valid_curves = self.force_curves[valid_dampers]
+        velocity_grid = (
+            edges[:-1] + edges[1:]
+        ) / 2
 
-        if len(valid_curves) == 0:
-            return None
+        binned_curves = {}
 
-        # Calculate pointwise median curve
-        median_curve = np.median(
-            valid_curves,
+        # Calculate the median measured force in each velocity bin
+        # for each damper. This reduces the influence of individual
+        # noisy measurements while retaining the signed velocity.
+
+        for damper_idx, data in valid_data.items():
+
+            velocity = data["velocity"]
+            force = data["force"]
+
+            bin_indices = np.digitize(
+                velocity,
+                edges
+            ) - 1
+
+            bin_force = np.full(
+                COMPARISON_BINS,
+                np.nan
+            )
+
+            for bin_idx in range(COMPARISON_BINS):
+
+                mask = bin_indices == bin_idx
+
+                if np.any(mask):
+
+                    bin_force[bin_idx] = np.median(
+                        force[mask]
+                    )
+
+            binned_curves[damper_idx] = bin_force
+
+        # Keep only bins populated for every valid damper.
+        all_curves = np.vstack(
+            list(binned_curves.values())
+        )
+
+        common_bins = np.all(
+            np.isfinite(all_curves),
             axis=0
         )
 
-        self.median_curve = median_curve
+        if np.count_nonzero(common_bins) < 2:
+            return None
 
-        # Establish a consistent force reference scale
+        comparison_velocity = velocity_grid[common_bins]
+
+        comparison_curves = {
+            damper_idx: curve[common_bins]
+            for damper_idx, curve in binned_curves.items()
+        }
+
+        # Calculate pointwise median reference.
+        curve_matrix = np.vstack(
+            list(comparison_curves.values())
+        )
+
+        median_curve = np.median(
+            curve_matrix,
+            axis=0
+        )
+
+        # Use one consistent force scale for all bins.
         reference_force = np.max(
             np.abs(median_curve)
         )
@@ -1025,38 +1310,25 @@ class DHX2Viewer:
         if reference_force < 1e-12:
             return None
 
-        # Calculate normalized absolute deviations
+        # Calculate normalized deviations.
         results = {}
 
-        for i in range(DAMPER_COUNT):
-
-            if not valid_dampers[i]:
-                continue
-
-            curve = self.force_curves[i]
+        for damper_idx, curve in comparison_curves.items():
 
             absolute_deviation = np.abs(
                 curve - median_curve
             )
 
             normalized_deviation = (
-                                           absolute_deviation / reference_force
-                                   ) * 100
+                absolute_deviation / reference_force
+            ) * 100
 
-            average_deviation = np.mean(
-                normalized_deviation
-            )
-
-            maximum_deviation = np.max(
-                normalized_deviation
-            )
-
-            results[i] = {
-                "average": average_deviation,
-                "maximum": maximum_deviation
+            results[damper_idx] = {
+                "average": np.mean(normalized_deviation),
+                "maximum": np.max(normalized_deviation)
             }
 
-        # Identify damper closest to median
+        # Identify damper closest to the median reference.
         median_damper_idx = min(
             results,
             key=lambda i: results[i]["average"]
@@ -1065,10 +1337,12 @@ class DHX2Viewer:
         return {
             "results": results,
             "median_curve": median_curve,
+            "velocity_grid": comparison_velocity,
             "median_damper_idx": median_damper_idx,
-            "valid_dampers": valid_dampers,
-            "reference_force": reference_force
+            "reference_force": reference_force,
+            "valid_dampers": list(comparison_curves.keys())
         }
+
 
     # ========================================================
     # COMPARISON REPORT
@@ -1076,22 +1350,24 @@ class DHX2Viewer:
 
     def update_report(
         self,
-        selected_coefficients,
-        speed,
-        direction_idx
+        selected_data
     ):
 
-        # Clear previous report
         for item in self.report_table.get_children():
 
             self.report_table.delete(item)
 
-        comparison = self.calculate_deviations()
+        comparison = self.calculate_binned_comparison(
+            selected_data
+        )
+
+        self.comparison_data = comparison
 
         if comparison is None:
 
             self.median_var.set(
-                "Median damper: Unable to calculate"
+                "Median representative damper: "
+                "Unable to calculate comparison"
             )
 
             return
@@ -1102,13 +1378,16 @@ class DHX2Viewer:
 
         median_name = self.damper_names[median_idx]
 
-        # Median damper identification
+        valid_count = len(results)
+
+        bin_count = len(comparison["velocity_grid"])
+
         self.median_var.set(
             f"Median representative damper: {median_name} "
-            f"| {len(results)} valid dampers"
+            f"| {valid_count} valid dampers "
+            f"| {bin_count} common velocity bins"
         )
 
-        # Populate report
         for i in range(DAMPER_COUNT):
 
             if i not in results:
@@ -1117,26 +1396,21 @@ class DHX2Viewer:
                     "",
                     "end",
                     text=str(self.damper_names[i]),
-                    values=("Missing", "Missing")
+                    values=("Missing", "Missing", "--")
                 )
 
                 continue
 
             average = results[i]["average"]
-
             maximum = results[i]["maximum"]
+
+            damper_name = str(
+                self.damper_names[i]
+            )
 
             if i == median_idx:
 
-                damper_name = (
-                    f"{self.damper_names[i]} (Median)"
-                )
-
-            else:
-
-                damper_name = str(
-                    self.damper_names[i]
-                )
+                damper_name += " (Closest)"
 
             self.report_table.insert(
                 "",
@@ -1144,15 +1418,16 @@ class DHX2Viewer:
                 text=damper_name,
                 values=(
                     f"{average:.3f}%",
-                    f"{maximum:.3f}%"
+                    f"{maximum:.3f}%",
+                    bin_count
                 )
             )
 
-        if len(results) < DAMPER_COUNT:
+        if valid_count < DAMPER_COUNT:
 
             self.status_var.set(
-                f"Warning: Only {len(results)} of "
-                f"{DAMPER_COUNT} dampers have valid regressions."
+                f"Warning: Only {valid_count} of "
+                f"{DAMPER_COUNT} dampers have data for this configuration."
             )
 
 
