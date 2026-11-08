@@ -756,21 +756,29 @@ class DHX2Viewer:
         valve_text = self.valve_var.get()
 
         # Find speed index
-        speed_idx = int(
-            np.where(
-                self.test_speeds == speed
-            )[0][0]
+        speed_matches = np.flatnonzero(
+            self.test_speeds == speed
         )
 
+        if len(speed_matches) == 0:
+            raise ValueError(
+                f"Selected speed not found: {speed}"
+            )
+
+        speed_idx = int(speed_matches[0])
+
         # Find valve index
-        valve_idx = int(
-            np.where(
-                [
-                    f"LS {ls} / HS {hs}"
-                    for ls, hs in self.valve_settings
-                ] == valve_text
-            )[0][0]
-        )
+        valve_values = [
+            f"LS {ls} / HS {hs}"
+            for ls, hs in self.valve_settings
+        ]
+
+        if valve_text not in valve_values:
+            raise ValueError(
+                f"Selected valve configuration not found: {valve_text}"
+            )
+
+        valve_idx = valve_values.index(valve_text)
 
         # Direction index
         direction_idx = DIRECTION_INDEX[
@@ -996,15 +1004,12 @@ class DHX2Viewer:
             axis=1
         )
 
-        valid_curves = self.force_curves[
-            valid_dampers
-        ]
+        valid_curves = self.force_curves[valid_dampers]
 
         if len(valid_curves) == 0:
-
             return None
 
-        # Calculate pointwise median force curve
+        # Calculate pointwise median curve
         median_curve = np.median(
             valid_curves,
             axis=0
@@ -1012,27 +1017,15 @@ class DHX2Viewer:
 
         self.median_curve = median_curve
 
-        # Establish reference threshold to avoid division
-        # by zero or near-zero median force values.
-        max_reference_force = np.max(
+        # Establish a consistent force reference scale
+        reference_force = np.max(
             np.abs(median_curve)
         )
 
-        reference_threshold = max(
-            1e-12,
-            REFERENCE_FORCE_THRESHOLD
-            * max_reference_force
-        )
-
-        valid_reference = (
-            np.abs(median_curve) > reference_threshold
-        )
-
-        if not np.any(valid_reference):
-
+        if reference_force < 1e-12:
             return None
 
-        # Calculate absolute percentage deviation
+        # Calculate normalized absolute deviations
         results = {}
 
         for i in range(DAMPER_COUNT):
@@ -1046,17 +1039,16 @@ class DHX2Viewer:
                 curve - median_curve
             )
 
-            percentage_deviation = (
-                absolute_deviation[valid_reference]
-                / np.abs(median_curve[valid_reference])
-            ) * 100
+            normalized_deviation = (
+                                           absolute_deviation / reference_force
+                                   ) * 100
 
             average_deviation = np.mean(
-                percentage_deviation
+                normalized_deviation
             )
 
             maximum_deviation = np.max(
-                percentage_deviation
+                normalized_deviation
             )
 
             results[i] = {
@@ -1065,7 +1057,6 @@ class DHX2Viewer:
             }
 
         # Identify damper closest to median
-        # based on lowest average percentage deviation.
         median_damper_idx = min(
             results,
             key=lambda i: results[i]["average"]
@@ -1076,12 +1067,8 @@ class DHX2Viewer:
             "median_curve": median_curve,
             "median_damper_idx": median_damper_idx,
             "valid_dampers": valid_dampers,
-            "reference_threshold": reference_threshold,
-            "valid_reference_points": np.count_nonzero(
-                valid_reference
-            )
+            "reference_force": reference_force
         }
-
 
     # ========================================================
     # COMPARISON REPORT

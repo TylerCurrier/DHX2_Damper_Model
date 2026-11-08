@@ -39,8 +39,8 @@ if not selected_folder:
 
 DATA_FOLDER = Path(selected_folder)
 
-FORCE_COLUMN = "Force"
-VELOCITY_COLUMN = "Velocity"
+FORCE_COLUMN = "Force[lbs]"
+VELOCITY_COLUMN = "Velocity[in/s]"
 
 # Test speeds (IPS)
 TEST_SPEEDS = [2, 4, 6, 8, 10]
@@ -147,8 +147,8 @@ for file in DATA_FOLDER.glob("F*.csv"):
 
     damper = int(match.group(1))
     speed = int(match.group(2))
-    ls_clicks = int(match.group(3))
-    hs_clicks = int(match.group(4))
+    hs_clicks = int(match.group(3))
+    ls_clicks = int(match.group(4))
 
     # --------------------------------------------------------
     # Validate filename parameters
@@ -165,10 +165,11 @@ for file in DATA_FOLDER.glob("F*.csv"):
         continue
 
     # Validate valve configuration
+    # Validate valve configuration
     if not (
-        (0 <= ls_clicks <= LS_CLICKS and hs_clicks == 0)
-        or
-        (ls_clicks == 0 and 0 <= hs_clicks <= HS_CLICKS)
+            (0 <= ls_clicks <= LS_CLICKS and hs_clicks == 0)
+            or
+            (ls_clicks == 0 and 0 <= hs_clicks <= HS_CLICKS)
     ):
         print(f"Invalid valve configuration: {file.name}")
         invalid_files += 1
@@ -194,8 +195,31 @@ for file in DATA_FOLDER.glob("F*.csv"):
     # Load CSV
     # --------------------------------------------------------
 
+    # --------------------------------------------------------
+    # Load CSV
+    # --------------------------------------------------------
+
     try:
-        data = pd.read_csv(file)
+
+        # Find the actual measurement header
+        header_row = None
+
+        with open(file, "r", encoding="utf-8-sig") as csv_file:
+
+            for row_index, line in enumerate(csv_file):
+
+                if "Force[lbs]" in line and "Velocity[in/s]" in line:
+                    header_row = row_index
+                    break
+
+        if header_row is None:
+            raise ValueError("Measurement header not found")
+
+        # Load CSV starting at measurement header
+        data = pd.read_csv(file, skiprows=header_row)
+
+        # Clean column names
+        data.columns = data.columns.str.strip()
 
         force = pd.to_numeric(
             data[FORCE_COLUMN],
@@ -208,6 +232,7 @@ for file in DATA_FOLDER.glob("F*.csv"):
         )
 
     except Exception as error:
+
         print(f"Error reading {file.name}: {error}")
         failed_files += 1
         continue
