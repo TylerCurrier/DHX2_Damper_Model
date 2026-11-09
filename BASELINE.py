@@ -6,16 +6,9 @@
 #
 # DHX2 Raw Damper Data Processor
 #
-# Features:
-#   - Load original damper dyno CSV files
-#   - Identify damper, speed, and valve configuration
-#   - Preserve original force and velocity measurements
-#   - Preserve compression and rebound together
-#   - Remove invalid measurement rows
-#   - Store measurements in concatenated NumPy arrays
-#   - Store file indexing and test metadata
-#   - Export compressed NumPy archive (.npz)
-#   - Generate diagnostic processing report
+
+#updates needed, scatter data still doeset line up with CTW viewer, fix that
+#and then this program is getting.
 
 
 # ============================================================

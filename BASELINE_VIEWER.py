@@ -28,6 +28,10 @@
 #   file_end     : Ending index of each source file (exclusive)
 
 
+#needs to be looked at: how we compare the data, whats the math behind it?
+#we also need some kind of code to determine ovarall comparisons
+
+
 # ============================================================
 # IMPORTS
 # ============================================================
