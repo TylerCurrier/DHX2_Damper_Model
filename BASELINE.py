@@ -391,7 +391,7 @@ for file in csv_files:
     total_measurements = end_index
 
     # --------------------------------------------------------
-    # Store metadata
+    # Store metadata f
     # --------------------------------------------------------
 
     file_damper.append(damper - 1)
