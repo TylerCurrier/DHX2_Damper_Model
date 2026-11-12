@@ -2,7 +2,7 @@
 #This will be the script that takes the DATA_PROC files and scrum a dub dubs them to
 #make them nice and pretty and sort them into nice equations
 
-#remember comp and reb are seperately calculated
+#remember comp and freb are seperately calculated
 
 
 """
