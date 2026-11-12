@@ -1,43 +1,12 @@
 This folder will serve as the drop location for all the baseline data files
 
+Each testing block belongs to its own floder with that tests date on it
 
 There is a seperate CSV file for each run, the naming convention of
 those files is as follows
 
-(Manfucaturer)(Shock Number)-(Valve Setting ID)-(IPS Speed).csv
+(Manfucaturer)(Shock Number)-(IPS Speed)-(High speed valve)-(Low speed valve).csv
 
-The valve setting ID is a single digit determining all 4 valves
-
-
-(HS)-(LS)
-0-0 = 0
-0-1 = 1
-0-2 = 2
-0-3 = 3
-0-4 = 4
-0-5 = 5
-0-6 = 6
-0-7 = 7
-0-8 = 8
-0-9 = 9
-0-10 = 10
-0-11 = 11
-0-12 = 12
-0-13 = 13
-0-14 = 14
-0-15 = 15
-0-16 = 16
-1-0 = 17
-2-0 = 18
-3-0 = 19
-4-0 = 20
-5-0 = 21
-6-0 = 22
-7-0 = 23
-8-0 = 24
-
-We are seperating high speed and low speed. So for 8 dampers we test 5 speeds at each 25 valve positions
-
-
-
-and continue to end
+For each damper there will be 16 low speed runs and 8 high speed
+(technically 0-0 counts for both of those)
+And for each valve there is 5 individual speeds tested
