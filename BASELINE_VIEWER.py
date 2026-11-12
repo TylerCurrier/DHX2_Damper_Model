@@ -1,4 +1,3 @@
-
 # DHX2_DAMPER_VIEWER.py
 # Tyler Currier
 # November 8, 2026
