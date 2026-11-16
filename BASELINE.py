@@ -1,4 +1,3 @@
-
 # ============================================================
 # DHX2_DAMPER_MODEL - BASELINE PVP.py
 # Tyler Currier
@@ -45,6 +44,13 @@ OUTPUT_FILENAME = "DHX2_BASELINE_PVP.npz"
 
 COMPRESSION_SIGN = 1
 REBOUND_SIGN = -1
+
+# Force-zero reference method:
+# Find representative force at -2 IPS (rebound) and +2 IPS
+# (compression), then use the intercept of the line joining
+# those points at velocity = 0 as the force offset.
+OFFSET_REFERENCE_SPEED = 2.0
+OFFSET_VELOCITY_TOLERANCE = 0.15  # IPS around +/- 2 IPS
 
 FILENAME_PATTERN = re.compile(
     r"F(\d+)-(\d+)-(\d+)-(\d+)\.csv",
@@ -216,6 +222,52 @@ def process_csv(filepath):
 
 
 # ============================================================
+# FORCE OFFSET CALCULATION
+# ============================================================
+
+def calculate_force_offset(velocity, force):
+
+    # Use a narrow velocity band around each reference speed.
+    # The sign separates compression (+) from rebound (-).
+    comp_mask = (
+        (velocity > 0)
+        & (np.abs(velocity - OFFSET_REFERENCE_SPEED)
+           <= OFFSET_VELOCITY_TOLERANCE)
+    )
+
+    reb_mask = (
+        (velocity < 0)
+        & (np.abs(velocity + OFFSET_REFERENCE_SPEED)
+           <= OFFSET_VELOCITY_TOLERANCE)
+    )
+
+    if not np.any(comp_mask):
+        raise ValueError(
+            f"No compression samples within +/-"
+            f"{OFFSET_VELOCITY_TOLERANCE} IPS of +"
+            f"{OFFSET_REFERENCE_SPEED} IPS."
+        )
+
+    if not np.any(reb_mask):
+        raise ValueError(
+            f"No rebound samples within +/-"
+            f"{OFFSET_VELOCITY_TOLERANCE} IPS of -"
+            f"{OFFSET_REFERENCE_SPEED} IPS."
+        )
+
+    # Median reduces sensitivity to individual noisy samples.
+    force_at_plus_2 = float(np.median(force[comp_mask]))
+    force_at_minus_2 = float(np.median(force[reb_mask]))
+
+    # Intercept at velocity = 0 of the line through (-2, F-2)
+    # and (+2, F+2). Since the reference velocities are symmetric,
+    # the intercept is their force midpoint.
+    force_offset = (force_at_minus_2 + force_at_plus_2) / 2.0
+
+    return force_offset, force_at_minus_2, force_at_plus_2
+
+
+# ============================================================
 # PVP EXTRACTION
 # ============================================================
 
@@ -339,6 +391,17 @@ rebound_velocity = np.full(
     np.nan,
     dtype=float
 )
+
+# Force-axis offset calculated independently for each raw CSV.
+force_offset = np.full(
+    ARRAY_SHAPE,
+    np.nan,
+    dtype=float
+)
+
+# Reference forces used to calculate each offset.
+force_at_minus_2 = np.full(ARRAY_SHAPE, np.nan, dtype=float)
+force_at_plus_2 = np.full(ARRAY_SHAPE, np.nan, dtype=float)
 
 # Track whether a test was successfully processed
 
@@ -520,7 +583,31 @@ for file in csv_files:
         continue
 
     # --------------------------------------------------------
-    # Extract PVP data
+    # Calculate and apply force-axis offset
+    # --------------------------------------------------------
+
+    try:
+
+        (
+            run_force_offset,
+            run_force_at_minus_2,
+            run_force_at_plus_2
+        ) = calculate_force_offset(velocity, force)
+
+        corrected_force = force - run_force_offset
+
+    except Exception as error:
+
+        failed_files += 1
+
+        report_lines.append(
+            f"OFFSET ERROR | {relative_name} | {error}"
+        )
+
+        continue
+
+    # --------------------------------------------------------
+    # Extract PVP data from corrected force trace
     # --------------------------------------------------------
 
     try:
@@ -532,7 +619,7 @@ for file in csv_files:
             reb_force
         ) = extract_pvp(
             velocity,
-            force
+            corrected_force
         )
 
     except Exception as error:
@@ -579,6 +666,10 @@ for file in csv_files:
         speed_idx
     ] = True
 
+    force_offset[damper_idx, valve_idx, speed_idx] = run_force_offset
+    force_at_minus_2[damper_idx, valve_idx, speed_idx] = run_force_at_minus_2
+    force_at_plus_2[damper_idx, valve_idx, speed_idx] = run_force_at_plus_2
+
     pvp_file_names[
         damper_idx,
         valve_idx,
@@ -611,7 +702,10 @@ for file in csv_files:
         f"| Compression: {comp_force:.2f} lbs "
         f"@ {comp_velocity:.3f} IPS "
         f"| Rebound: {reb_force:.2f} lbs "
-        f"@ {reb_velocity:.3f} IPS"
+        f"@ {reb_velocity:.3f} IPS "
+        f"| Force offset: {run_force_offset:.2f} lbs "
+        f"(F-2={run_force_at_minus_2:.2f}, "
+        f"F+2={run_force_at_plus_2:.2f})"
     )
 
     print(
@@ -620,7 +714,8 @@ for file in csv_files:
         f"Speed {speed} IPS | "
         f"LS {ls_clicks} / HS {hs_clicks} | "
         f"Compression: {comp_force:.2f} lbs | "
-        f"Rebound: {reb_force:.2f} lbs"
+        f"Rebound: {reb_force:.2f} lbs | "
+        f"Offset: {run_force_offset:.2f} lbs"
     )
 
 
@@ -882,6 +977,14 @@ if save_path:
         rebound_pvp=rebound_pvp,
 
         # ----------------------------------------------------
+        # FORCE OFFSET DIAGNOSTICS
+        # ----------------------------------------------------
+
+        force_offset=force_offset,
+        force_at_minus_2=force_at_minus_2,
+        force_at_plus_2=force_at_plus_2,
+
+        # ----------------------------------------------------
         # ACTUAL PVP VELOCITIES
         # ----------------------------------------------------
 
@@ -938,6 +1041,13 @@ if save_path:
         data_type=np.array(
             "Peak Velocity Point (PVP)"
         ),
+
+        force_offset_method=np.array(
+            "Line intercept at 0 IPS using median force near +/-2 IPS"
+        ),
+
+        offset_reference_speed=np.array(OFFSET_REFERENCE_SPEED),
+        offset_velocity_tolerance=np.array(OFFSET_VELOCITY_TOLERANCE),
 
         array_dimensions=np.array(
             ["Damper", "Valve Configuration", "Test Speed"]

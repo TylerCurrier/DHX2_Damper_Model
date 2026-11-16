@@ -1,3 +1,4 @@
+
 # ============================================================
 # DHX2_DAMPER_VIEWER_PVP.py
 # Tyler Currier
@@ -16,6 +17,16 @@
 #   test_speeds            [Speed]
 #   valve_settings         [Valve, LS/HS]
 #   damper_names           [Damper]
+#
+# Graph:
+#   Each damper is represented by a quadratic regression
+#   using all available compression and rebound PVP points.
+#   The regression is constrained to pass through (0, 0).
+#
+# Overall Summary:
+#   Compares every damper across every valve configuration
+#   and all available PVP points using the existing
+#   normalized deviation calculation.
 # ============================================================
 
 import numpy as np
@@ -60,8 +71,8 @@ class DHX2Viewer:
         self.root = root
 
         self.root.title("DHX2 PVP Damper Data Viewer")
-        self.root.geometry("1650x1000")
-        self.root.minsize(1250, 800)
+        self.root.geometry("1650x1150")
+        self.root.minsize(1250, 900)
 
         # ----------------------------------------------------
         # LOADED MODEL DATA
@@ -85,6 +96,7 @@ class DHX2Viewer:
 
         self.selected_file = None
         self.comparison_data = None
+        self.overall_comparison_data = None
 
         self.root.protocol(
             "WM_DELETE_WINDOW",
@@ -248,7 +260,7 @@ class DHX2Viewer:
 
         ttk.Label(
             self.legend_frame,
-            text="● Compression\n● Rebound",
+            text="Quadratic regression\nConstrained through zero",
             justify="left"
         ).pack(
             anchor="w",
@@ -379,12 +391,12 @@ class DHX2Viewer:
         )
 
         # ----------------------------------------------------
-        # BOTTOM: COMPARISON REPORT
+        # COMPARISON REPORT
         # ----------------------------------------------------
 
         self.report_frame = ttk.LabelFrame(
             self.root,
-            text="Damper Comparison Report",
+            text="Selected Configuration Comparison Report",
             padding=10
         )
         self.report_frame.grid(
@@ -392,7 +404,7 @@ class DHX2Viewer:
             column=0,
             sticky="ew",
             padx=8,
-            pady=(5, 10)
+            pady=(5, 5)
         )
         self.report_frame.columnconfigure(0, weight=1)
 
@@ -461,6 +473,106 @@ class DHX2Viewer:
         )
 
         # ----------------------------------------------------
+        # OVERALL DAMper SUMMARY
+        # ----------------------------------------------------
+
+        self.overall_frame = ttk.LabelFrame(
+            self.root,
+            text="Overall Damper Summary - All Valve Configurations",
+            padding=10
+        )
+        self.overall_frame.grid(
+            row=4,
+            column=0,
+            sticky="ew",
+            padx=8,
+            pady=5
+        )
+        self.overall_frame.columnconfigure(0, weight=1)
+
+        self.overall_median_var = tk.StringVar(
+            value="Absolute median shock: --"
+        )
+
+        self.overall_median_label = ttk.Label(
+            self.overall_frame,
+            textvariable=self.overall_median_var,
+            font=("Arial", 12, "bold")
+        )
+        self.overall_median_label.grid(
+            row=0,
+            column=0,
+            sticky="w",
+            pady=(0, 8)
+        )
+
+        self.overall_description = ttk.Label(
+            self.overall_frame,
+            text=(
+                "Average normalized deviation from the group median "
+                "across all valve configurations and PVP measurements."
+            )
+        )
+        self.overall_description.grid(
+            row=1,
+            column=0,
+            sticky="w",
+            pady=(0, 8)
+        )
+
+        self.overall_table = ttk.Treeview(
+            self.overall_frame,
+            columns=("rank", "average", "points"),
+            show="tree headings",
+            height=8
+        )
+
+        self.overall_table.heading(
+            "#0",
+            text="Damper"
+        )
+        self.overall_table.heading(
+            "rank",
+            text="Overall Rank"
+        )
+        self.overall_table.heading(
+            "average",
+            text="Overall Average Normalized Deviation (%)"
+        )
+        self.overall_table.heading(
+            "points",
+            text="Measurements Compared"
+        )
+
+        self.overall_table.column(
+            "#0",
+            width=120,
+            stretch=False
+        )
+        self.overall_table.column(
+            "rank",
+            width=120,
+            anchor="center",
+            stretch=False
+        )
+        self.overall_table.column(
+            "average",
+            width=350,
+            anchor="center"
+        )
+        self.overall_table.column(
+            "points",
+            width=200,
+            anchor="center"
+        )
+
+        self.overall_table.grid(
+            row=2,
+            column=0,
+            sticky="ew"
+        )
+
+        # ----------------------------------------------------
         # STATUS BAR
         # ----------------------------------------------------
 
@@ -474,7 +586,7 @@ class DHX2Viewer:
             anchor="w",
             padding=(8, 3)
         ).grid(
-            row=4,
+            row=5,
             column=0,
             sticky="ew"
         )
@@ -801,6 +913,10 @@ class DHX2Viewer:
             self.update_statistics_table(selected_data)
             self.update_report(selected_data)
 
+            # Overall summary uses every valve configuration,
+            # independently of the currently selected dropdown.
+            self.update_overall_summary()
+
             valid_dampers = sum(
                 data["points"] > 0
                 for data in selected_data.values()
@@ -823,6 +939,86 @@ class DHX2Viewer:
                 "Display Error",
                 str(error)
             )
+
+    # ========================================================
+    # QUADRATIC REGRESSION
+    # ========================================================
+
+    @staticmethod
+    def calculate_quadratic_regression(velocity, force):
+
+        """
+        Calculate a second-order polynomial regression constrained
+        to pass through the origin.
+
+        Model:
+            Force = a * velocity^2 + b * velocity
+
+        Returns:
+            velocity_curve
+            force_curve
+
+        Returns None if insufficient usable data exists.
+        """
+
+        velocity = np.asarray(velocity, dtype=float)
+        force = np.asarray(force, dtype=float)
+
+        valid = (
+            np.isfinite(velocity)
+            & np.isfinite(force)
+        )
+
+        velocity = velocity[valid]
+        force = force[valid]
+
+        if len(velocity) < 2:
+            return None
+
+        if len(np.unique(velocity)) < 2:
+            return None
+
+        nonzero = np.abs(velocity) > 1e-12
+
+        velocity = velocity[nonzero]
+        force = force[nonzero]
+
+        if len(velocity) < 2:
+            return None
+
+        if len(np.unique(velocity)) < 2:
+            return None
+
+        design_matrix = np.column_stack((
+            velocity ** 2,
+            velocity
+        ))
+
+        coefficients, residuals, rank, singular_values = (
+            np.linalg.lstsq(
+                design_matrix,
+                force,
+                rcond=None
+            )
+        )
+
+        if rank < 2:
+            return None
+
+        a, b = coefficients
+
+        velocity_curve = np.linspace(
+            np.min(velocity),
+            np.max(velocity),
+            300
+        )
+
+        force_curve = (
+            a * velocity_curve ** 2
+            + b * velocity_curve
+        )
+
+        return velocity_curve, force_curve
 
     # ========================================================
     # GRAPH GENERATION
@@ -848,47 +1044,36 @@ class DHX2Viewer:
             reb_velocity = data["rebound_velocity"][valid]
             reb_force = data["rebound_force"][valid]
 
-            # Compression: positive velocity.
-            # Rebound: negative velocity.
-            # Plot lines in ascending test-speed order.
+            # Combine compression and rebound data into one
+            # dataset for the regression.
+
+            combined_velocity = np.concatenate((
+                comp_velocity,
+                reb_velocity
+            ))
+
+            combined_force = np.concatenate((
+                comp_force,
+                reb_force
+            ))
+
+            regression = self.calculate_quadratic_regression(
+                combined_velocity,
+                combined_force
+            )
+
+            if regression is None:
+                continue
+
+            velocity_curve, force_curve = regression
 
             self.ax.plot(
-                comp_velocity,
-                comp_force,
+                velocity_curve,
+                force_curve,
                 color=color,
-                linewidth=1.3,
-                alpha=0.8
-            )
-
-            self.ax.scatter(
-                comp_velocity,
-                comp_force,
-                color=color,
-                marker="o",
-                s=48,
-                edgecolors="black",
-                linewidths=0.45,
-                label=str(self.damper_names[damper_idx]),
-                zorder=3
-            )
-
-            self.ax.plot(
-                reb_velocity,
-                reb_force,
-                color=color,
-                linewidth=1.3,
-                alpha=0.8
-            )
-
-            self.ax.scatter(
-                reb_velocity,
-                reb_force,
-                color=color,
-                marker="s",
-                s=48,
-                edgecolors="black",
-                linewidths=0.45,
-                zorder=3
+                linewidth=2.0,
+                alpha=0.9,
+                label=str(self.damper_names[damper_idx])
             )
 
         self.ax.set_title(
@@ -921,8 +1106,6 @@ class DHX2Viewer:
 
         self.ax.margins(x=0.08, y=0.12)
 
-        # Use one legend entry per damper, rather than one per
-        # compression/rebound series.
         handles, labels = self.ax.get_legend_handles_labels()
 
         unique = {}
@@ -955,14 +1138,12 @@ class DHX2Viewer:
 
             values = []
 
-            # Compression values in test-speed order.
             for value in data["compression_force"]:
                 values.append(
                     "--" if not np.isfinite(value)
                     else f"{value:.1f}"
                 )
 
-            # Rebound values in test-speed order.
             for value in data["rebound_force"]:
                 values.append(
                     "--" if not np.isfinite(value)
@@ -996,7 +1177,6 @@ class DHX2Viewer:
 
             force_vectors[damper_idx] = vector
 
-        # Keep dampers with at least one complete PVP pair.
         valid_dampers = [
             idx for idx, data in selected_data.items()
             if data["points"] > 0
@@ -1010,9 +1190,6 @@ class DHX2Viewer:
             for idx in valid_dampers
         ])
 
-        # Compare only PVP positions present for every damper
-        # in this comparison. This prevents missing data from
-        # changing the reference for individual dampers.
         common_points = np.all(
             np.isfinite(matrix),
             axis=0
@@ -1138,6 +1315,233 @@ class DHX2Viewer:
                     result["points"]
                 )
             )
+
+    # ========================================================
+    # OVERALL COMPARISON CALCULATION
+    # ========================================================
+
+    def calculate_overall_comparison(self):
+
+        """
+        Compare every damper across every valve configuration.
+
+        For each valve configuration:
+            1. Build the ten-position PVP force vector.
+            2. Identify PVP positions shared by all participating
+               dampers.
+            3. Calculate the pointwise median reference.
+            4. Normalize deviations using the same denominator
+               as the selected-configuration comparison:
+                   max(abs(median_reference))
+            5. Store every normalized deviation.
+
+        Finally:
+            Combine all stored normalized deviations for each
+            damper and calculate one overall average.
+
+        This weights every valid PVP measurement equally.
+        """
+
+        deviation_values = {
+            damper_idx: []
+            for damper_idx in range(DAMPER_COUNT)
+        }
+
+        configurations_used = 0
+        total_shared_measurements = 0
+
+        for valve_idx in range(len(self.valve_settings)):
+
+            selected_data = self.extract_selected_data(valve_idx)
+
+            force_vectors = {}
+
+            for damper_idx, data in selected_data.items():
+
+                force_vectors[damper_idx] = np.concatenate((
+                    data["compression_force"],
+                    data["rebound_force"]
+                ))
+
+            valid_dampers = [
+                idx for idx, data in selected_data.items()
+                if data["points"] > 0
+            ]
+
+            # Need at least two dampers to calculate a group median.
+            if len(valid_dampers) < 2:
+                continue
+
+            matrix = np.vstack([
+                force_vectors[idx]
+                for idx in valid_dampers
+            ])
+
+            # Only compare PVP positions available for every
+            # participating damper in this configuration.
+            common_points = np.all(
+                np.isfinite(matrix),
+                axis=0
+            )
+
+            if np.count_nonzero(common_points) < 2:
+                continue
+
+            comparison_matrix = matrix[:, common_points]
+
+            median_reference = np.median(
+                comparison_matrix,
+                axis=0
+            )
+
+            # Use exactly the same normalization denominator
+            # as the existing selected-configuration report.
+            reference_force = np.max(
+                np.abs(median_reference)
+            )
+
+            if reference_force < 1e-12:
+                continue
+
+            configurations_used += 1
+
+            points_in_configuration = int(
+                np.count_nonzero(common_points)
+            )
+
+            total_shared_measurements += (
+                points_in_configuration * len(valid_dampers)
+            )
+
+            # Calculate and store each individual normalized
+            # deviation instead of averaging the configuration
+            # first. This allows all measurements to contribute
+            # equally to the final overall average.
+            for row_idx, damper_idx in enumerate(valid_dampers):
+
+                deviation = np.abs(
+                    comparison_matrix[row_idx] - median_reference
+                )
+
+                normalized_deviation = (
+                    deviation / reference_force
+                ) * 100
+
+                deviation_values[damper_idx].extend(
+                    normalized_deviation.tolist()
+                )
+
+        # ----------------------------------------------------
+        # CALCULATE OVERALL AVERAGES
+        # ----------------------------------------------------
+
+        results = {}
+
+        for damper_idx in range(DAMPER_COUNT):
+
+            values = deviation_values[damper_idx]
+
+            if not values:
+                continue
+
+            results[damper_idx] = {
+                "average": float(np.mean(values)),
+                "points": len(values)
+            }
+
+        if not results:
+            return None
+
+        # Lowest average normalized deviation is the shock
+        # closest to the group median across all data.
+        ranking = sorted(
+            results.keys(),
+            key=lambda idx: results[idx]["average"]
+        )
+
+        median_damper_idx = ranking[0]
+
+        return {
+            "results": results,
+            "ranking": ranking,
+            "median_damper_idx": median_damper_idx,
+            "configurations_used": configurations_used,
+            "total_shared_measurements": total_shared_measurements
+        }
+
+    # ========================================================
+    # OVERALL SUMMARY DISPLAY
+    # ========================================================
+
+    def update_overall_summary(self):
+
+        for item in self.overall_table.get_children():
+            self.overall_table.delete(item)
+
+        comparison = self.calculate_overall_comparison()
+        self.overall_comparison_data = comparison
+
+        if comparison is None:
+
+            self.overall_median_var.set(
+                "Absolute median shock: Unable to calculate "
+                "(insufficient shared PVP data)"
+            )
+
+            return
+
+        results = comparison["results"]
+        ranking = comparison["ranking"]
+        median_idx = comparison["median_damper_idx"]
+
+        median_name = str(self.damper_names[median_idx])
+
+        configurations_used = comparison["configurations_used"]
+
+        self.overall_median_var.set(
+            f"ABSOLUTE MEDIAN SHOCK: {median_name} | "
+            f"{configurations_used}/{len(self.valve_settings)} "
+            f"valve configurations compared"
+        )
+
+        # Display all dampers in order from closest to furthest
+        # from the group median.
+        for rank, damper_idx in enumerate(ranking, start=1):
+
+            result = results[damper_idx]
+
+            damper_name = str(self.damper_names[damper_idx])
+
+            if damper_idx == median_idx:
+                damper_name += " (Absolute Median)"
+
+            self.overall_table.insert(
+                "",
+                "end",
+                text=damper_name,
+                values=(
+                    rank,
+                    f"{result['average']:.3f}%",
+                    result["points"]
+                )
+            )
+
+        # Add unavailable dampers at the bottom if they had
+        # insufficient shared data for an overall comparison.
+        for damper_idx in range(DAMPER_COUNT):
+
+            if damper_idx not in results:
+
+                self.overall_table.insert(
+                    "",
+                    "end",
+                    text=str(self.damper_names[damper_idx]),
+                    values=(
+                        "--",
+                        "Insufficient data",
+                        "--"
+                    )
+                )
 
     # ========================================================
     # CLOSE APPLICATION
