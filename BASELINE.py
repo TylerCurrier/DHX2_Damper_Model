@@ -1,14 +1,12 @@
 
-# DHX2_DAMPER_MODEL - BASELINE.py
+# ============================================================
+# DHX2_DAMPER_MODEL - BASELINE PVP.py
 # Tyler Currier
-# November 8, 2026
+# November 15, 2026
 # 49ers Racing IC - Vehicle Dynamics
 #
-# DHX2 Raw Damper Data Processor
-#
-
-#updates needed, scatter data still doeset line up with CTW viewer, fix that
-#and then this program is getting.
+# DHX2 PVP (Peak Velocity Point) Data Processor
+# ============================================================
 
 
 # ============================================================
@@ -23,7 +21,6 @@ import tkinter as tk
 
 from pathlib import Path
 from tkinter import filedialog
-from collections import Counter
 
 
 # ============================================================
@@ -40,7 +37,14 @@ HS_CLICKS = 8
 FORCE_COLUMN = "Force[lbs]"
 VELOCITY_COLUMN = "Velocity[in/s]"
 
-OUTPUT_FILENAME = "DHX2_BASELINE_RAW.npz"
+OUTPUT_FILENAME = "DHX2_BASELINE_PVP.npz"
+
+# Velocity convention:
+# Positive = Compression
+# Negative = Rebound
+
+COMPRESSION_SIGN = 1
+REBOUND_SIGN = -1
 
 FILENAME_PATTERN = re.compile(
     r"F(\d+)-(\d+)-(\d+)-(\d+)\.csv",
@@ -84,8 +88,8 @@ DATA_FOLDER = Path(selected_folder)
 #
 # F1-2-9-0.csv
 #  | | | |
-#  | | | +--- HS clicks
-#  | | +----- LS clicks
+#  | | | +--- LS clicks
+#  | | +----- HS clicks
 #  | +------- Test speed
 #  +--------- Damper number
 #
@@ -212,6 +216,66 @@ def process_csv(filepath):
 
 
 # ============================================================
+# PVP EXTRACTION
+# ============================================================
+
+def extract_pvp(velocity, force):
+
+    # --------------------------------------------------------
+    # Identify compression peak velocity
+    # --------------------------------------------------------
+
+    if COMPRESSION_SIGN == 1:
+
+        compression_idx = np.argmax(velocity)
+
+    else:
+
+        compression_idx = np.argmin(velocity)
+
+    # --------------------------------------------------------
+    # Identify rebound peak velocity
+    # --------------------------------------------------------
+
+    if REBOUND_SIGN == -1:
+
+        rebound_idx = np.argmin(velocity)
+
+    else:
+
+        rebound_idx = np.argmax(velocity)
+
+    compression_velocity = velocity[compression_idx]
+    compression_force = force[compression_idx]
+
+    rebound_velocity = velocity[rebound_idx]
+    rebound_force = force[rebound_idx]
+
+    # --------------------------------------------------------
+    # Validate directional data
+    # --------------------------------------------------------
+
+    if COMPRESSION_SIGN * compression_velocity <= 0:
+
+        raise ValueError(
+            "No valid compression velocity found."
+        )
+
+    if REBOUND_SIGN * rebound_velocity <= 0:
+
+        raise ValueError(
+            "No valid rebound velocity found."
+        )
+
+    return (
+        compression_velocity,
+        compression_force,
+        rebound_velocity,
+        rebound_force
+    )
+
+
+# ============================================================
 # FILE DISCOVERY
 # ============================================================
 
@@ -229,25 +293,77 @@ print("\nCSV FILES DISCOVERED:", len(csv_files))
 
 
 # ============================================================
-# RAW DATA STORAGE
+# INITIALIZE PVP ARRAYS
 # ============================================================
 
-velocity_data = []
-force_data = []
+# Array dimensions:
+#
+# [Damper, Valve Configuration, Test Speed]
+#
+# 8 dampers
+# 25 valve configurations
+# 5 test speeds
+
+ARRAY_SHAPE = (
+    DAMPER_COUNT,
+    VALVE_COUNT,
+    len(TEST_SPEEDS)
+)
+
+# Force at maximum compression velocity
+
+compression_pvp = np.full(
+    ARRAY_SHAPE,
+    np.nan,
+    dtype=float
+)
+
+# Force at maximum rebound velocity
+
+rebound_pvp = np.full(
+    ARRAY_SHAPE,
+    np.nan,
+    dtype=float
+)
+
+# Actual velocities at extracted PVP points
+
+compression_velocity = np.full(
+    ARRAY_SHAPE,
+    np.nan,
+    dtype=float
+)
+
+rebound_velocity = np.full(
+    ARRAY_SHAPE,
+    np.nan,
+    dtype=float
+)
+
+# Track whether a test was successfully processed
+
+file_present = np.zeros(
+    ARRAY_SHAPE,
+    dtype=bool
+)
+
+# Store the original CSV filename for each configuration
+
+pvp_file_names = np.full(
+    ARRAY_SHAPE,
+    "",
+    dtype="<U512"
+)
+
+
+# ============================================================
+# PROCESSING METADATA
+# ============================================================
 
 file_damper = []
 file_speed = []
 file_valve = []
-
-file_start = []
-file_end = []
-
 file_names = []
-
-
-# ============================================================
-# PROCESSING COUNTERS
-# ============================================================
 
 processed_files = 0
 failed_files = 0
@@ -260,6 +376,8 @@ report_lines = []
 observed_dampers = set()
 observed_speeds = set()
 observed_valves = set()
+
+processed_configurations = set()
 
 
 # ============================================================
@@ -298,13 +416,6 @@ for file in csv_files:
     hs_clicks = int(match.group(3))
     ls_clicks = int(match.group(4))
 
-    observed_dampers.add(damper)
-    observed_speeds.add(speed)
-
-    observed_valves.add(
-        (ls_clicks, hs_clicks)
-    )
-
     # --------------------------------------------------------
     # Validate damper
     # --------------------------------------------------------
@@ -318,6 +429,8 @@ for file in csv_files:
         )
 
         continue
+
+    observed_dampers.add(damper)
 
     # --------------------------------------------------------
     # Validate speed
@@ -333,6 +446,8 @@ for file in csv_files:
 
         continue
 
+    observed_speeds.add(speed)
+
     # --------------------------------------------------------
     # Validate valve configuration
     # --------------------------------------------------------
@@ -341,6 +456,8 @@ for file in csv_files:
         ls_clicks,
         hs_clicks
     )
+
+    observed_valves.add(valve_configuration)
 
     if valve_configuration not in valve_lookup:
 
@@ -356,6 +473,33 @@ for file in csv_files:
     valve_idx = valve_lookup[
         valve_configuration
     ]
+
+    # --------------------------------------------------------
+    # Determine array indices
+    # --------------------------------------------------------
+
+    damper_idx = damper - 1
+    speed_idx = SPEED_INDEX[speed]
+
+    configuration_key = (
+        damper_idx,
+        valve_idx,
+        speed_idx
+    )
+
+    # --------------------------------------------------------
+    # Check for duplicate configuration
+    # --------------------------------------------------------
+
+    if configuration_key in processed_configurations:
+
+        invalid_files += 1
+
+        report_lines.append(
+            f"DUPLICATE CONFIGURATION | {relative_name}"
+        )
+
+        continue
 
     # --------------------------------------------------------
     # Read CSV
@@ -376,38 +520,98 @@ for file in csv_files:
         continue
 
     # --------------------------------------------------------
-    # Store measurements
+    # Extract PVP data
     # --------------------------------------------------------
 
-    start_index = total_measurements
+    try:
 
-    end_index = (
-        start_index + len(velocity)
-    )
+        (
+            comp_velocity,
+            comp_force,
+            reb_velocity,
+            reb_force
+        ) = extract_pvp(
+            velocity,
+            force
+        )
 
-    velocity_data.append(velocity)
-    force_data.append(force)
+    except Exception as error:
 
-    total_measurements = end_index
+        failed_files += 1
+
+        report_lines.append(
+            f"PVP ERROR | {relative_name} | {error}"
+        )
+
+        continue
 
     # --------------------------------------------------------
-    # Store metadata f
+    # Store PVP measurements
     # --------------------------------------------------------
 
-    file_damper.append(damper - 1)
+    compression_pvp[
+        damper_idx,
+        valve_idx,
+        speed_idx
+    ] = comp_force
+
+    rebound_pvp[
+        damper_idx,
+        valve_idx,
+        speed_idx
+    ] = reb_force
+
+    compression_velocity[
+        damper_idx,
+        valve_idx,
+        speed_idx
+    ] = comp_velocity
+
+    rebound_velocity[
+        damper_idx,
+        valve_idx,
+        speed_idx
+    ] = reb_velocity
+
+    file_present[
+        damper_idx,
+        valve_idx,
+        speed_idx
+    ] = True
+
+    pvp_file_names[
+        damper_idx,
+        valve_idx,
+        speed_idx
+    ] = relative_name
+
+    # --------------------------------------------------------
+    # Store metadata
+    # --------------------------------------------------------
+
+    file_damper.append(damper_idx)
     file_speed.append(speed)
     file_valve.append(valve_idx)
-
-    file_start.append(start_index)
-    file_end.append(end_index)
-
     file_names.append(relative_name)
+
+    processed_configurations.add(
+        configuration_key
+    )
 
     processed_files += 1
 
+    total_measurements += len(velocity)
+
+    # --------------------------------------------------------
+    # Processing output
+    # --------------------------------------------------------
+
     report_lines.append(
         f"PROCESSED | {relative_name} "
-        f"| {len(velocity)} measurements"
+        f"| Compression: {comp_force:.2f} lbs "
+        f"@ {comp_velocity:.3f} IPS "
+        f"| Rebound: {reb_force:.2f} lbs "
+        f"@ {reb_velocity:.3f} IPS"
     )
 
     print(
@@ -415,28 +619,9 @@ for file in csv_files:
         f"Damper F{damper} | "
         f"Speed {speed} IPS | "
         f"LS {ls_clicks} / HS {hs_clicks} | "
-        f"Measurements: {len(velocity)}"
+        f"Compression: {comp_force:.2f} lbs | "
+        f"Rebound: {reb_force:.2f} lbs"
     )
-
-
-# ============================================================
-# COMBINE RAW DATA
-# ============================================================
-
-if velocity_data:
-
-    raw_velocity = np.concatenate(
-        velocity_data
-    )
-
-    raw_force = np.concatenate(
-        force_data
-    )
-
-else:
-
-    raw_velocity = np.array([], dtype=float)
-    raw_force = np.array([], dtype=float)
 
 
 # ============================================================
@@ -458,16 +643,6 @@ file_valve = np.array(
     dtype=int
 )
 
-file_start = np.array(
-    file_start,
-    dtype=int
-)
-
-file_end = np.array(
-    file_end,
-    dtype=int
-)
-
 file_names = np.array(
     file_names,
     dtype=str
@@ -475,31 +650,21 @@ file_names = np.array(
 
 
 # ============================================================
-# DETERMINE EXPECTED DAMPERS
+# DETERMINE EXPECTED CONFIGURATIONS
 # ============================================================
 
 # Use the dampers actually discovered in the selected folder.
-# This allows a folder containing F1-F4 to have an expected
-# count of 500 rather than 1000.
 
 expected_dampers = sorted(
     observed_dampers
 )
 
 expected_configurations = {
-    (damper - 1, speed, valve)
+    (damper - 1, speed_idx, valve_idx)
     for damper in expected_dampers
-    for speed in TEST_SPEEDS
-    for valve in range(VALVE_COUNT)
+    for speed_idx in range(len(TEST_SPEEDS))
+    for valve_idx in range(VALVE_COUNT)
 }
-
-processed_configurations = set(
-    zip(
-        file_damper.tolist(),
-        file_speed.tolist(),
-        file_valve.tolist()
-    )
-)
 
 missing_configurations = (
     expected_configurations - processed_configurations
@@ -517,24 +682,23 @@ expected_files = (
 # ============================================================
 
 print("\n" + "=" * 65)
-print("RAW DATA PROCESSING SUMMARY")
+print("PVP DATA PROCESSING SUMMARY")
 print("=" * 65)
 
 print("CSV files discovered:", len(csv_files))
 print("Expected files:", expected_files)
 print("Successfully processed:", processed_files)
 print("Failed CSV files:", failed_files)
-print("Invalid filenames/configurations:", invalid_files)
+print("Invalid files/configurations:", invalid_files)
 
 print("Dampers found:", sorted(observed_dampers))
 print("Speeds found:", sorted(observed_speeds))
 
-print("Total measurements:", len(raw_velocity))
+print("Valve configurations found:", len(observed_valves))
 
-print(
-    "Missing configurations:",
-    len(missing_configurations)
-)
+print("Total raw measurements analyzed:", total_measurements)
+
+print("Missing configurations:", len(missing_configurations))
 
 
 # ============================================================
@@ -545,11 +709,12 @@ if missing_configurations:
 
     print("\nMISSING CONFIGURATIONS:")
 
-    for damper_idx, speed, valve_idx in sorted(
+    for damper_idx, speed_idx, valve_idx in sorted(
         missing_configurations
     ):
 
         ls, hs = valve_settings[valve_idx]
+        speed = TEST_SPEEDS[speed_idx]
 
         print(
             f"F{damper_idx + 1} | "
@@ -562,37 +727,35 @@ if missing_configurations:
 # VALIDATION
 # ============================================================
 
-if len(raw_velocity) != len(raw_force):
+if compression_pvp.shape != ARRAY_SHAPE:
 
     raise ValueError(
-        "Force and velocity arrays have different lengths."
+        "Invalid compression PVP array dimensions."
     )
 
-if len(file_start) != len(file_end):
+if rebound_pvp.shape != ARRAY_SHAPE:
 
     raise ValueError(
-        "File boundary arrays have different lengths."
+        "Invalid rebound PVP array dimensions."
     )
 
-if processed_files > 0:
+if not np.array_equal(
+    np.isnan(compression_pvp),
+    np.isnan(rebound_pvp)
+):
 
-    if file_start[0] != 0:
+    raise ValueError(
+        "Compression and rebound PVP data do not match."
+    )
 
-        raise ValueError(
-            "Invalid first measurement index."
-        )
+if not np.array_equal(
+    file_present,
+    np.isfinite(compression_pvp)
+):
 
-    if file_end[-1] != len(raw_velocity):
-
-        raise ValueError(
-            "Final measurement index does not match data length."
-        )
-
-    if not np.all(file_end > file_start):
-
-        raise ValueError(
-            "Invalid measurement boundaries."
-        )
+    raise ValueError(
+        "PVP data and file presence metadata do not match."
+    )
 
 
 # ============================================================
@@ -600,7 +763,7 @@ if processed_files > 0:
 # ============================================================
 
 report_path = (
-    DATA_FOLDER / "DHX2_PROCESSING_REPORT.txt"
+    DATA_FOLDER / "DHX2_PVP_PROCESSING_REPORT.txt"
 )
 
 with open(
@@ -609,7 +772,7 @@ with open(
     encoding="utf-8"
 ) as report:
 
-    report.write("DHX2 RAW DATA PROCESSING REPORT\n")
+    report.write("DHX2 PVP DATA PROCESSING REPORT\n")
     report.write("=" * 65 + "\n\n")
 
     report.write(
@@ -637,24 +800,14 @@ with open(
     )
 
     report.write(
-        "DAMPERS FOUND:\n"
+        f"Dampers found: {sorted(observed_dampers)}\n"
     )
 
     report.write(
-        f"{sorted(observed_dampers)}\n\n"
+        f"Speeds found: {sorted(observed_speeds)}\n\n"
     )
 
-    report.write(
-        "SPEEDS FOUND:\n"
-    )
-
-    report.write(
-        f"{sorted(observed_speeds)}\n\n"
-    )
-
-    report.write(
-        "VALVE SETTINGS FOUND:\n"
-    )
+    report.write("VALVE SETTINGS FOUND:\n")
 
     for ls, hs in sorted(observed_valves):
 
@@ -662,9 +815,21 @@ with open(
             f"LS {ls} | HS {hs}\n"
         )
 
-    report.write(
-        "\nFILE PROCESSING DETAILS:\n"
-    )
+    report.write("\nMISSING CONFIGURATIONS:\n")
+
+    for damper_idx, speed_idx, valve_idx in sorted(
+        missing_configurations
+    ):
+
+        ls, hs = valve_settings[valve_idx]
+
+        report.write(
+            f"F{damper_idx + 1} | "
+            f"{TEST_SPEEDS[speed_idx]} IPS | "
+            f"LS {ls} / HS {hs}\n"
+        )
+
+    report.write("\nFILE PROCESSING DETAILS:\n")
 
     report.write(
         "\n".join(report_lines)
@@ -687,7 +852,7 @@ root.attributes("-topmost", True)
 
 save_path = filedialog.asksaveasfilename(
 
-    title="Save DHX2 Raw Damper Model",
+    title="Save DHX2 PVP Damper Model",
 
     initialdir=str(DATA_FOLDER),
 
@@ -709,21 +874,40 @@ if save_path:
 
         save_path,
 
-        # Raw measurements
-        raw_velocity=raw_velocity,
-        raw_force=raw_force,
+        # ----------------------------------------------------
+        # PVP FORCE DATA
+        # ----------------------------------------------------
 
-        # File metadata
+        compression_pvp=compression_pvp,
+        rebound_pvp=rebound_pvp,
+
+        # ----------------------------------------------------
+        # ACTUAL PVP VELOCITIES
+        # ----------------------------------------------------
+
+        compression_velocity=compression_velocity,
+        rebound_velocity=rebound_velocity,
+
+        # ----------------------------------------------------
+        # TEST PRESENCE
+        # ----------------------------------------------------
+
+        file_present=file_present,
+        pvp_file_names=pvp_file_names,
+
+        # ----------------------------------------------------
+        # FILE METADATA
+        # ----------------------------------------------------
+
         file_damper=file_damper,
         file_speed=file_speed,
         file_valve=file_valve,
-
-        file_start=file_start,
-        file_end=file_end,
-
         file_names=file_names,
 
-        # Test metadata
+        # ----------------------------------------------------
+        # TEST METADATA
+        # ----------------------------------------------------
+
         test_speeds=np.array(
             TEST_SPEEDS,
             dtype=int
@@ -735,23 +919,40 @@ if save_path:
             [f"F{i}" for i in range(1, DAMPER_COUNT + 1)]
         ),
 
-        # Measurement metadata
+        # ----------------------------------------------------
+        # MEASUREMENT METADATA
+        # ----------------------------------------------------
+
         force_units=np.array("lbs"),
 
         velocity_units=np.array("in/s"),
 
-        velocity_convention=np.array(
-            "Original signed CSV measurements; compression and rebound retained together"
+        compression_direction=np.array(
+            "Positive velocity"
+        ),
+
+        rebound_direction=np.array(
+            "Negative velocity"
+        ),
+
+        data_type=np.array(
+            "Peak Velocity Point (PVP)"
+        ),
+
+        array_dimensions=np.array(
+            ["Damper", "Valve Configuration", "Test Speed"]
         )
     )
 
     print("\n" + "=" * 65)
-    print("MODEL SUCCESSFULLY SAVED")
+    print("PVP MODEL SUCCESSFULLY SAVED")
     print("=" * 65)
 
     print("Location:", save_path)
-    print("CSV files stored:", processed_files)
-    print("Measurements stored:", len(raw_velocity))
+    print("CSV files processed:", processed_files)
+    print("PVP points stored:", processed_files * 2)
+    print("Compression PVP shape:", compression_pvp.shape)
+    print("Rebound PVP shape:", rebound_pvp.shape)
     print("Diagnostic report:", report_path)
 
 else:
