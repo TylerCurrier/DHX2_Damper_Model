@@ -1,0 +1,9 @@
+For the dumping from the model data
+
+each file is saved as the .ctw file
+
+Naming convention will be (damper model and number) - HS - LS
+
+So F1-0-2 or O2-3-3
+
+A single damper will be grouped into its own folder (damper model and number) - Model - (Date)
