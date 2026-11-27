@@ -1,0 +1,1094 @@
+MODEL EVALUATION PVP PROCESSING REPORT
+=================================================================
+
+Manufacturer: Fox
+Shock number: 3
+HS click range: 0-8
+LS click range: 0-16
+CSV files discovered: 918
+Expected files: 918
+Processed files: 918
+Failed files: 0
+Invalid files: 0
+Missing configurations: 0
+
+Speeds found: [1, 2, 4, 6, 8, 10]
+Valve configurations found: 153
+
+VALVE SETTINGS FOUND:
+HS 0 | LS 0
+HS 0 | LS 1
+HS 0 | LS 2
+HS 0 | LS 3
+HS 0 | LS 4
+HS 0 | LS 5
+HS 0 | LS 6
+HS 0 | LS 7
+HS 0 | LS 8
+HS 0 | LS 9
+HS 0 | LS 10
+HS 0 | LS 11
+HS 0 | LS 12
+HS 0 | LS 13
+HS 0 | LS 14
+HS 0 | LS 15
+HS 0 | LS 16
+HS 1 | LS 0
+HS 1 | LS 1
+HS 1 | LS 2
+HS 1 | LS 3
+HS 1 | LS 4
+HS 1 | LS 5
+HS 1 | LS 6
+HS 1 | LS 7
+HS 1 | LS 8
+HS 1 | LS 9
+HS 1 | LS 10
+HS 1 | LS 11
+HS 1 | LS 12
+HS 1 | LS 13
+HS 1 | LS 14
+HS 1 | LS 15
+HS 1 | LS 16
+HS 2 | LS 0
+HS 2 | LS 1
+HS 2 | LS 2
+HS 2 | LS 3
+HS 2 | LS 4
+HS 2 | LS 5
+HS 2 | LS 6
+HS 2 | LS 7
+HS 2 | LS 8
+HS 2 | LS 9
+HS 2 | LS 10
+HS 2 | LS 11
+HS 2 | LS 12
+HS 2 | LS 13
+HS 2 | LS 14
+HS 2 | LS 15
+HS 2 | LS 16
+HS 3 | LS 0
+HS 3 | LS 1
+HS 3 | LS 2
+HS 3 | LS 3
+HS 3 | LS 4
+HS 3 | LS 5
+HS 3 | LS 6
+HS 3 | LS 7
+HS 3 | LS 8
+HS 3 | LS 9
+HS 3 | LS 10
+HS 3 | LS 11
+HS 3 | LS 12
+HS 3 | LS 13
+HS 3 | LS 14
+HS 3 | LS 15
+HS 3 | LS 16
+HS 4 | LS 0
+HS 4 | LS 1
+HS 4 | LS 2
+HS 4 | LS 3
+HS 4 | LS 4
+HS 4 | LS 5
+HS 4 | LS 6
+HS 4 | LS 7
+HS 4 | LS 8
+HS 4 | LS 9
+HS 4 | LS 10
+HS 4 | LS 11
+HS 4 | LS 12
+HS 4 | LS 13
+HS 4 | LS 14
+HS 4 | LS 15
+HS 4 | LS 16
+HS 5 | LS 0
+HS 5 | LS 1
+HS 5 | LS 2
+HS 5 | LS 3
+HS 5 | LS 4
+HS 5 | LS 5
+HS 5 | LS 6
+HS 5 | LS 7
+HS 5 | LS 8
+HS 5 | LS 9
+HS 5 | LS 10
+HS 5 | LS 11
+HS 5 | LS 12
+HS 5 | LS 13
+HS 5 | LS 14
+HS 5 | LS 15
+HS 5 | LS 16
+HS 6 | LS 0
+HS 6 | LS 1
+HS 6 | LS 2
+HS 6 | LS 3
+HS 6 | LS 4
+HS 6 | LS 5
+HS 6 | LS 6
+HS 6 | LS 7
+HS 6 | LS 8
+HS 6 | LS 9
+HS 6 | LS 10
+HS 6 | LS 11
+HS 6 | LS 12
+HS 6 | LS 13
+HS 6 | LS 14
+HS 6 | LS 15
+HS 6 | LS 16
+HS 7 | LS 0
+HS 7 | LS 1
+HS 7 | LS 2
+HS 7 | LS 3
+HS 7 | LS 4
+HS 7 | LS 5
+HS 7 | LS 6
+HS 7 | LS 7
+HS 7 | LS 8
+HS 7 | LS 9
+HS 7 | LS 10
+HS 7 | LS 11
+HS 7 | LS 12
+HS 7 | LS 13
+HS 7 | LS 14
+HS 7 | LS 15
+HS 7 | LS 16
+HS 8 | LS 0
+HS 8 | LS 1
+HS 8 | LS 2
+HS 8 | LS 3
+HS 8 | LS 4
+HS 8 | LS 5
+HS 8 | LS 6
+HS 8 | LS 7
+HS 8 | LS 8
+HS 8 | LS 9
+HS 8 | LS 10
+HS 8 | LS 11
+HS 8 | LS 12
+HS 8 | LS 13
+HS 8 | LS 14
+HS 8 | LS 15
+HS 8 | LS 16
+
+MISSING CONFIGURATIONS:
+
+FILE PROCESSING DETAILS:
+
+PROCESSED | F3-0-0 10ips.csv | Compression: -69.55 lbs @ 10.081 IPS | Rebound: 78.44 lbs @ -9.964 IPS | Offset: 58.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-0 1ips.csv | Compression: -20.12 lbs @ 1.005 IPS | Rebound: 20.72 lbs @ -1.008 IPS | Offset: 61.69 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-0 2ips.csv | Compression: -26.96 lbs @ 2.011 IPS | Rebound: 27.21 lbs @ -2.003 IPS | Offset: 63.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-0 4ips.csv | Compression: -37.51 lbs @ 4.020 IPS | Rebound: 40.84 lbs @ -4.005 IPS | Offset: 62.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-0 6ips.csv | Compression: -49.75 lbs @ 6.028 IPS | Rebound: 51.42 lbs @ -6.003 IPS | Offset: 63.20 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-0 8ips.csv | Compression: -60.71 lbs @ 8.021 IPS | Rebound: 64.30 lbs @ -8.076 IPS | Offset: 62.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-1 10ips.csv | Compression: -71.22 lbs @ 10.029 IPS | Rebound: 79.25 lbs @ -9.966 IPS | Offset: -72.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-1 1ips.csv | Compression: -24.35 lbs @ 1.009 IPS | Rebound: 21.45 lbs @ -1.005 IPS | Offset: -69.49 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-1 2ips.csv | Compression: -28.03 lbs @ 2.018 IPS | Rebound: 28.20 lbs @ -2.008 IPS | Offset: -67.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-1 4ips.csv | Compression: -37.81 lbs @ 4.030 IPS | Rebound: 42.85 lbs @ -4.012 IPS | Offset: -69.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-1 6ips.csv | Compression: -50.63 lbs @ 6.021 IPS | Rebound: 52.51 lbs @ -5.999 IPS | Offset: -68.33 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-1 8ips.csv | Compression: -62.78 lbs @ 8.022 IPS | Rebound: 64.11 lbs @ -7.990 IPS | Offset: -68.31 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-10 10ips.csv | Compression: -95.40 lbs @ 10.081 IPS | Rebound: 105.65 lbs @ -9.974 IPS | Offset: 15.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-10 1ips.csv | Compression: -34.86 lbs @ 1.008 IPS | Rebound: 35.20 lbs @ -1.003 IPS | Offset: 15.96 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-10 2ips.csv | Compression: -43.71 lbs @ 2.015 IPS | Rebound: 43.62 lbs @ -2.004 IPS | Offset: 19.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-10 4ips.csv | Compression: -55.20 lbs @ 4.011 IPS | Rebound: 64.34 lbs @ -3.998 IPS | Offset: 16.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-10 6ips.csv | Compression: -70.04 lbs @ 6.015 IPS | Rebound: 77.78 lbs @ -6.004 IPS | Offset: 18.16 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-10 8ips.csv | Compression: -82.46 lbs @ 7.998 IPS | Rebound: 92.79 lbs @ -8.032 IPS | Offset: 17.16 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-11 10ips.csv | Compression: -99.03 lbs @ 10.020 IPS | Rebound: 106.47 lbs @ -9.948 IPS | Offset: 17.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-11 1ips.csv | Compression: -38.28 lbs @ 1.006 IPS | Rebound: 36.14 lbs @ -1.003 IPS | Offset: 17.46 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-11 2ips.csv | Compression: -45.24 lbs @ 2.011 IPS | Rebound: 45.84 lbs @ -2.004 IPS | Offset: 21.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-11 4ips.csv | Compression: -57.06 lbs @ 4.008 IPS | Rebound: 66.58 lbs @ -4.011 IPS | Offset: 18.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-11 6ips.csv | Compression: -70.41 lbs @ 6.019 IPS | Rebound: 81.43 lbs @ -5.989 IPS | Offset: 17.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-11 8ips.csv | Compression: -83.91 lbs @ 8.007 IPS | Rebound: 94.67 lbs @ -8.043 IPS | Offset: 17.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-12 10ips.csv | Compression: -102.73 lbs @ 9.976 IPS | Rebound: 105.93 lbs @ -9.957 IPS | Offset: 19.63 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-12 1ips.csv | Compression: -37.90 lbs @ 1.006 IPS | Rebound: 38.24 lbs @ -1.001 IPS | Offset: 18.37 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-12 2ips.csv | Compression: -47.55 lbs @ 2.013 IPS | Rebound: 47.55 lbs @ -2.011 IPS | Offset: 21.87 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-12 4ips.csv | Compression: -59.21 lbs @ 4.034 IPS | Rebound: 67.33 lbs @ -4.008 IPS | Offset: 19.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-12 6ips.csv | Compression: -74.59 lbs @ 6.031 IPS | Rebound: 80.23 lbs @ -5.990 IPS | Offset: 20.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-12 8ips.csv | Compression: -86.22 lbs @ 8.032 IPS | Rebound: 95.70 lbs @ -8.030 IPS | Offset: 17.99 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-13 10ips.csv | Compression: -102.32 lbs @ 10.010 IPS | Rebound: 108.90 lbs @ -9.960 IPS | Offset: 18.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-13 1ips.csv | Compression: -39.60 lbs @ 1.002 IPS | Rebound: 39.52 lbs @ -0.999 IPS | Offset: 19.10 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-13 2ips.csv | Compression: -48.49 lbs @ 2.017 IPS | Rebound: 48.58 lbs @ -2.011 IPS | Offset: 22.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-13 4ips.csv | Compression: -61.33 lbs @ 4.015 IPS | Rebound: 67.35 lbs @ -4.002 IPS | Offset: 20.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-13 6ips.csv | Compression: -76.15 lbs @ 6.027 IPS | Rebound: 81.32 lbs @ -6.005 IPS | Offset: 20.79 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-13 8ips.csv | Compression: -88.27 lbs @ 8.025 IPS | Rebound: 96.64 lbs @ -7.997 IPS | Offset: 18.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-14 10ips.csv | Compression: -105.14 lbs @ 9.991 IPS | Rebound: 109.93 lbs @ -9.969 IPS | Offset: 18.68 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-14 1ips.csv | Compression: -40.59 lbs @ 1.004 IPS | Rebound: 41.53 lbs @ -1.005 IPS | Offset: 19.67 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-14 2ips.csv | Compression: -49.52 lbs @ 2.011 IPS | Rebound: 50.03 lbs @ -2.008 IPS | Offset: 22.79 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-14 4ips.csv | Compression: -62.18 lbs @ 4.021 IPS | Rebound: 69.15 lbs @ -3.998 IPS | Offset: 20.07 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-14 6ips.csv | Compression: -77.65 lbs @ 6.025 IPS | Rebound: 82.22 lbs @ -6.003 IPS | Offset: 21.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-14 8ips.csv | Compression: -92.62 lbs @ 8.018 IPS | Rebound: 95.10 lbs @ -7.976 IPS | Offset: 21.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-15 10ips.csv | Compression: -107.45 lbs @ 9.992 IPS | Rebound: 110.44 lbs @ -9.950 IPS | Offset: 19.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-15 1ips.csv | Compression: -41.87 lbs @ 1.009 IPS | Rebound: 41.87 lbs @ -1.000 IPS | Offset: 20.70 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-15 2ips.csv | Compression: -50.58 lbs @ 2.011 IPS | Rebound: 51.18 lbs @ -2.015 IPS | Offset: 23.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-15 4ips.csv | Compression: -63.02 lbs @ 4.026 IPS | Rebound: 70.11 lbs @ -4.011 IPS | Offset: 20.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-15 6ips.csv | Compression: -79.21 lbs @ 6.019 IPS | Rebound: 83.74 lbs @ -5.995 IPS | Offset: 21.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-15 8ips.csv | Compression: -91.98 lbs @ 8.010 IPS | Rebound: 98.05 lbs @ -7.992 IPS | Offset: 19.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-16 10ips.csv | Compression: -109.71 lbs @ 9.994 IPS | Rebound: 109.54 lbs @ -9.946 IPS | Offset: 20.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-16 1ips.csv | Compression: -42.25 lbs @ 1.005 IPS | Rebound: 42.85 lbs @ -1.002 IPS | Offset: 20.84 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-16 2ips.csv | Compression: -51.22 lbs @ 2.014 IPS | Rebound: 51.22 lbs @ -2.004 IPS | Offset: 23.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-16 4ips.csv | Compression: -64.02 lbs @ 4.030 IPS | Rebound: 69.79 lbs @ -3.998 IPS | Offset: 20.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-16 6ips.csv | Compression: -78.27 lbs @ 6.015 IPS | Rebound: 85.53 lbs @ -5.998 IPS | Offset: 20.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-16 8ips.csv | Compression: -94.99 lbs @ 8.009 IPS | Rebound: 97.52 lbs @ -8.066 IPS | Offset: 21.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-2 10ips.csv | Compression: -72.93 lbs @ 10.016 IPS | Rebound: 82.84 lbs @ -9.953 IPS | Offset: 29.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-2 1ips.csv | Compression: -25.42 lbs @ 1.004 IPS | Rebound: 23.03 lbs @ -1.005 IPS | Offset: 31.67 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-2 2ips.csv | Compression: -29.01 lbs @ 2.013 IPS | Rebound: 29.61 lbs @ -2.012 IPS | Offset: 33.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-2 4ips.csv | Compression: -38.75 lbs @ 4.029 IPS | Rebound: 44.82 lbs @ -4.012 IPS | Offset: 31.33 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-2 6ips.csv | Compression: -50.61 lbs @ 6.012 IPS | Rebound: 56.37 lbs @ -5.997 IPS | Offset: 31.39 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-2 8ips.csv | Compression: -62.70 lbs @ 8.015 IPS | Rebound: 68.89 lbs @ -8.069 IPS | Offset: 31.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-3 10ips.csv | Compression: -76.84 lbs @ 9.987 IPS | Rebound: 86.71 lbs @ -9.964 IPS | Offset: 14.31 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-3 1ips.csv | Compression: -23.97 lbs @ 1.006 IPS | Rebound: 24.57 lbs @ -1.007 IPS | Offset: 15.61 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-3 2ips.csv | Compression: -31.27 lbs @ 2.013 IPS | Rebound: 31.36 lbs @ -2.006 IPS | Offset: 17.45 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-3 4ips.csv | Compression: -40.16 lbs @ 4.017 IPS | Rebound: 47.17 lbs @ -4.002 IPS | Offset: 14.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-3 6ips.csv | Compression: -52.81 lbs @ 6.013 IPS | Rebound: 60.75 lbs @ -6.005 IPS | Offset: 14.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-3 8ips.csv | Compression: -62.91 lbs @ 8.012 IPS | Rebound: 75.60 lbs @ -8.066 IPS | Offset: 13.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-4 10ips.csv | Compression: -79.14 lbs @ 9.992 IPS | Rebound: 90.72 lbs @ -9.978 IPS | Offset: 14.68 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-4 1ips.csv | Compression: -25.38 lbs @ 1.009 IPS | Rebound: 25.89 lbs @ -0.998 IPS | Offset: 15.43 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-4 2ips.csv | Compression: -32.51 lbs @ 2.015 IPS | Rebound: 33.02 lbs @ -2.012 IPS | Offset: 17.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-4 4ips.csv | Compression: -41.53 lbs @ 4.011 IPS | Rebound: 51.01 lbs @ -4.006 IPS | Offset: 14.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-4 6ips.csv | Compression: -56.14 lbs @ 6.020 IPS | Rebound: 62.97 lbs @ -6.002 IPS | Offset: 16.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-4 8ips.csv | Compression: -67.65 lbs @ 8.024 IPS | Rebound: 77.61 lbs @ -8.066 IPS | Offset: 15.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-5 10ips.csv | Compression: -80.04 lbs @ 9.989 IPS | Rebound: 95.29 lbs @ -9.974 IPS | Offset: 13.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-5 1ips.csv | Compression: -27.09 lbs @ 1.009 IPS | Rebound: 27.51 lbs @ -1.002 IPS | Offset: 15.55 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-5 2ips.csv | Compression: -34.69 lbs @ 2.016 IPS | Rebound: 34.95 lbs @ -2.009 IPS | Offset: 17.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-5 4ips.csv | Compression: -44.05 lbs @ 4.022 IPS | Rebound: 53.79 lbs @ -4.007 IPS | Offset: 14.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-5 6ips.csv | Compression: -58.19 lbs @ 6.022 IPS | Rebound: 66.82 lbs @ -6.003 IPS | Offset: 16.58 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-5 8ips.csv | Compression: -67.93 lbs @ 8.004 IPS | Rebound: 82.80 lbs @ -7.975 IPS | Offset: 14.36 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-6 10ips.csv | Compression: -83.20 lbs @ 9.995 IPS | Rebound: 97.77 lbs @ -9.976 IPS | Offset: 14.43 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-6 1ips.csv | Compression: -29.05 lbs @ 1.006 IPS | Rebound: 28.62 lbs @ -1.001 IPS | Offset: 15.56 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-6 2ips.csv | Compression: -36.44 lbs @ 2.011 IPS | Rebound: 36.78 lbs @ -2.004 IPS | Offset: 17.74 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-6 4ips.csv | Compression: -46.03 lbs @ 4.021 IPS | Rebound: 56.76 lbs @ -4.001 IPS | Offset: 14.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-6 6ips.csv | Compression: -58.15 lbs @ 6.032 IPS | Rebound: 72.07 lbs @ -6.006 IPS | Offset: 14.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-6 8ips.csv | Compression: -70.49 lbs @ 8.020 IPS | Rebound: 86.30 lbs @ -8.054 IPS | Offset: 14.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-7 10ips.csv | Compression: -85.64 lbs @ 9.989 IPS | Rebound: 99.61 lbs @ -9.948 IPS | Offset: 14.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-7 1ips.csv | Compression: -30.38 lbs @ 1.008 IPS | Rebound: 30.72 lbs @ -1.003 IPS | Offset: 15.74 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-7 2ips.csv | Compression: -37.98 lbs @ 2.013 IPS | Rebound: 38.32 lbs @ -2.005 IPS | Offset: 18.14 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-7 4ips.csv | Compression: -49.56 lbs @ 4.013 IPS | Rebound: 57.42 lbs @ -4.006 IPS | Offset: 16.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-7 6ips.csv | Compression: -63.06 lbs @ 6.024 IPS | Rebound: 71.86 lbs @ -5.983 IPS | Offset: 17.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-7 8ips.csv | Compression: -72.37 lbs @ 8.016 IPS | Rebound: 88.52 lbs @ -8.004 IPS | Offset: 14.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-8 10ips.csv | Compression: -88.31 lbs @ 9.994 IPS | Rebound: 101.98 lbs @ -9.972 IPS | Offset: 14.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-8 1ips.csv | Compression: -31.87 lbs @ 1.005 IPS | Rebound: 31.96 lbs @ -1.001 IPS | Offset: 16.03 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-8 2ips.csv | Compression: -40.03 lbs @ 2.015 IPS | Rebound: 40.29 lbs @ -2.004 IPS | Offset: 18.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-8 4ips.csv | Compression: -50.35 lbs @ 4.015 IPS | Rebound: 61.33 lbs @ -4.006 IPS | Offset: 15.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-8 6ips.csv | Compression: -62.78 lbs @ 6.018 IPS | Rebound: 76.75 lbs @ -6.007 IPS | Offset: 15.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-8 8ips.csv | Compression: -78.12 lbs @ 8.023 IPS | Rebound: 87.13 lbs @ -7.984 IPS | Offset: 17.76 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-9 10ips.csv | Compression: -92.82 lbs @ 9.981 IPS | Rebound: 103.03 lbs @ -9.969 IPS | Offset: 16.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-9 1ips.csv | Compression: -33.24 lbs @ 1.003 IPS | Rebound: 33.75 lbs @ -1.000 IPS | Offset: 16.38 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-0-9 2ips.csv | Compression: -41.66 lbs @ 2.016 IPS | Rebound: 42.25 lbs @ -2.007 IPS | Offset: 19.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-9 4ips.csv | Compression: -53.06 lbs @ 4.049 IPS | Rebound: 63.32 lbs @ -3.994 IPS | Offset: 16.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-9 6ips.csv | Compression: -67.99 lbs @ 6.021 IPS | Rebound: 76.15 lbs @ -6.005 IPS | Offset: 18.33 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-0-9 8ips.csv | Compression: -80.70 lbs @ 8.001 IPS | Rebound: 89.08 lbs @ -7.988 IPS | Offset: 18.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-0 10ips.csv | Compression: -72.74 lbs @ 10.112 IPS | Rebound: 80.04 lbs @ -9.959 IPS | Offset: 11.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-0 1ips.csv | Compression: -22.64 lbs @ 1.005 IPS | Rebound: 22.99 lbs @ -1.007 IPS | Offset: 14.82 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-0 2ips.csv | Compression: -27.94 lbs @ 2.011 IPS | Rebound: 28.62 lbs @ -2.003 IPS | Offset: 17.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-0 4ips.csv | Compression: -38.37 lbs @ 4.023 IPS | Rebound: 42.81 lbs @ -4.004 IPS | Offset: 15.33 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-0 6ips.csv | Compression: -51.03 lbs @ 6.016 IPS | Rebound: 53.72 lbs @ -5.994 IPS | Offset: 15.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-0 8ips.csv | Compression: -61.50 lbs @ 8.005 IPS | Rebound: 66.93 lbs @ -7.998 IPS | Offset: 13.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-1 10ips.csv | Compression: -74.12 lbs @ 10.005 IPS | Rebound: 83.78 lbs @ -9.960 IPS | Offset: 11.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-1 1ips.csv | Compression: -23.54 lbs @ 1.006 IPS | Rebound: 24.14 lbs @ -1.004 IPS | Offset: 15.08 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-1 2ips.csv | Compression: -29.35 lbs @ 2.016 IPS | Rebound: 29.86 lbs @ -2.006 IPS | Offset: 17.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-1 4ips.csv | Compression: -39.28 lbs @ 4.025 IPS | Rebound: 44.71 lbs @ -3.997 IPS | Offset: 15.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-1 6ips.csv | Compression: -53.72 lbs @ 6.023 IPS | Rebound: 54.79 lbs @ -6.005 IPS | Offset: 16.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-1 8ips.csv | Compression: -61.67 lbs @ 8.013 IPS | Rebound: 72.74 lbs @ -8.010 IPS | Offset: 12.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-10 10ips.csv | Compression: -104.67 lbs @ 10.022 IPS | Rebound: 105.87 lbs @ -9.960 IPS | Offset: 16.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-10 1ips.csv | Compression: -36.83 lbs @ 1.002 IPS | Rebound: 36.31 lbs @ -1.000 IPS | Offset: 16.68 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-10 2ips.csv | Compression: -46.70 lbs @ 2.016 IPS | Rebound: 46.87 lbs @ -2.005 IPS | Offset: 19.63 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-10 4ips.csv | Compression: -60.86 lbs @ 4.021 IPS | Rebound: 65.26 lbs @ -3.998 IPS | Offset: 18.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-10 6ips.csv | Compression: -76.47 lbs @ 6.016 IPS | Rebound: 78.87 lbs @ -5.999 IPS | Offset: 18.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-10 8ips.csv | Compression: -88.82 lbs @ 8.005 IPS | Rebound: 94.20 lbs @ -7.995 IPS | Offset: 16.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-11 10ips.csv | Compression: -109.56 lbs @ 9.994 IPS | Rebound: 104.65 lbs @ -9.952 IPS | Offset: 19.20 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-11 1ips.csv | Compression: -38.15 lbs @ 1.007 IPS | Rebound: 38.92 lbs @ -0.998 IPS | Offset: 17.26 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-11 2ips.csv | Compression: -47.98 lbs @ 2.013 IPS | Rebound: 47.98 lbs @ -2.001 IPS | Offset: 20.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-11 4ips.csv | Compression: -61.52 lbs @ 4.022 IPS | Rebound: 67.50 lbs @ -4.007 IPS | Offset: 17.65 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-11 6ips.csv | Compression: -78.70 lbs @ 6.015 IPS | Rebound: 80.15 lbs @ -5.990 IPS | Offset: 19.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-11 8ips.csv | Compression: -91.17 lbs @ 8.013 IPS | Rebound: 95.53 lbs @ -7.987 IPS | Offset: 16.45 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-12 10ips.csv | Compression: -110.29 lbs @ 9.976 IPS | Rebound: 106.74 lbs @ -9.935 IPS | Offset: 18.74 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-12 1ips.csv | Compression: -39.65 lbs @ 1.004 IPS | Rebound: 40.25 lbs @ -1.001 IPS | Offset: 18.42 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-12 2ips.csv | Compression: -49.47 lbs @ 2.010 IPS | Rebound: 49.64 lbs @ -2.005 IPS | Offset: 21.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-12 4ips.csv | Compression: -62.89 lbs @ 4.020 IPS | Rebound: 68.27 lbs @ -4.002 IPS | Offset: 18.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-12 6ips.csv | Compression: -80.43 lbs @ 6.022 IPS | Rebound: 80.30 lbs @ -5.977 IPS | Offset: 19.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-12 8ips.csv | Compression: -93.35 lbs @ 8.020 IPS | Rebound: 96.77 lbs @ -7.996 IPS | Offset: 17.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-13 10ips.csv | Compression: -112.96 lbs @ 10.005 IPS | Rebound: 109.37 lbs @ -9.958 IPS | Offset: 18.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-13 1ips.csv | Compression: -40.72 lbs @ 1.006 IPS | Rebound: 41.40 lbs @ -0.996 IPS | Offset: 19.21 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-13 2ips.csv | Compression: -50.88 lbs @ 2.015 IPS | Rebound: 50.88 lbs @ -2.010 IPS | Offset: 21.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-13 4ips.csv | Compression: -66.73 lbs @ 4.020 IPS | Rebound: 67.59 lbs @ -4.003 IPS | Offset: 20.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-13 6ips.csv | Compression: -82.37 lbs @ 6.033 IPS | Rebound: 82.28 lbs @ -5.996 IPS | Offset: 20.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-13 8ips.csv | Compression: -96.00 lbs @ 8.020 IPS | Rebound: 97.45 lbs @ -7.983 IPS | Offset: 17.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-14 10ips.csv | Compression: -114.01 lbs @ 9.999 IPS | Rebound: 111.06 lbs @ -9.955 IPS | Offset: 17.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-14 1ips.csv | Compression: -41.74 lbs @ 1.003 IPS | Rebound: 42.68 lbs @ -0.999 IPS | Offset: 19.77 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-14 2ips.csv | Compression: -51.91 lbs @ 2.011 IPS | Rebound: 51.91 lbs @ -2.006 IPS | Offset: 21.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-14 4ips.csv | Compression: -66.31 lbs @ 4.027 IPS | Rebound: 71.01 lbs @ -3.999 IPS | Offset: 19.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-14 6ips.csv | Compression: -82.18 lbs @ 6.023 IPS | Rebound: 85.47 lbs @ -5.992 IPS | Offset: 18.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-14 8ips.csv | Compression: -97.88 lbs @ 8.013 IPS | Rebound: 98.65 lbs @ -7.982 IPS | Offset: 18.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-15 10ips.csv | Compression: -119.50 lbs @ 9.990 IPS | Rebound: 111.64 lbs @ -9.963 IPS | Offset: 17.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-15 1ips.csv | Compression: -45.29 lbs @ 1.003 IPS | Rebound: 46.14 lbs @ -1.001 IPS | Offset: 19.84 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-15 2ips.csv | Compression: -54.77 lbs @ 2.011 IPS | Rebound: 54.51 lbs @ -2.002 IPS | Offset: 21.63 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-15 4ips.csv | Compression: -70.79 lbs @ 4.029 IPS | Rebound: 71.05 lbs @ -4.006 IPS | Offset: 20.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-15 6ips.csv | Compression: -85.53 lbs @ 6.025 IPS | Rebound: 86.90 lbs @ -6.002 IPS | Offset: 18.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-15 8ips.csv | Compression: -103.73 lbs @ 8.029 IPS | Rebound: 98.69 lbs @ -8.056 IPS | Offset: 19.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-16 10ips.csv | Compression: -119.67 lbs @ 9.987 IPS | Rebound: 109.84 lbs @ -9.941 IPS | Offset: 18.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-16 1ips.csv | Compression: -41.83 lbs @ 1.009 IPS | Rebound: 42.42 lbs @ -1.000 IPS | Offset: 21.82 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-16 2ips.csv | Compression: -51.40 lbs @ 2.015 IPS | Rebound: 51.91 lbs @ -2.009 IPS | Offset: 23.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-16 4ips.csv | Compression: -67.97 lbs @ 4.031 IPS | Rebound: 69.85 lbs @ -4.006 IPS | Offset: 20.28 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-16 6ips.csv | Compression: -87.71 lbs @ 6.025 IPS | Rebound: 82.84 lbs @ -5.983 IPS | Offset: 21.39 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-16 8ips.csv | Compression: -105.85 lbs @ 8.014 IPS | Rebound: 94.87 lbs @ -7.998 IPS | Offset: 21.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-2 10ips.csv | Compression: -77.41 lbs @ 10.045 IPS | Rebound: 87.41 lbs @ -9.955 IPS | Offset: 12.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-2 1ips.csv | Compression: -24.78 lbs @ 1.009 IPS | Rebound: 24.52 lbs @ -0.998 IPS | Offset: 15.05 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-2 2ips.csv | Compression: -31.27 lbs @ 2.019 IPS | Rebound: 31.70 lbs @ -2.007 IPS | Offset: 17.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-2 4ips.csv | Compression: -41.44 lbs @ 4.041 IPS | Rebound: 47.76 lbs @ -3.998 IPS | Offset: 14.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-2 6ips.csv | Compression: -54.30 lbs @ 6.028 IPS | Rebound: 60.37 lbs @ -6.005 IPS | Offset: 14.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-2 8ips.csv | Compression: -67.63 lbs @ 8.019 IPS | Rebound: 72.16 lbs @ -7.980 IPS | Offset: 15.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-3 10ips.csv | Compression: -79.83 lbs @ 9.973 IPS | Rebound: 92.18 lbs @ -9.942 IPS | Offset: 12.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-3 1ips.csv | Compression: -26.45 lbs @ 1.004 IPS | Rebound: 26.45 lbs @ -1.008 IPS | Offset: 15.12 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-3 2ips.csv | Compression: -32.98 lbs @ 2.022 IPS | Rebound: 33.32 lbs @ -2.006 IPS | Offset: 17.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-3 4ips.csv | Compression: -44.56 lbs @ 4.019 IPS | Rebound: 49.09 lbs @ -4.005 IPS | Offset: 15.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-3 6ips.csv | Compression: -56.20 lbs @ 6.021 IPS | Rebound: 64.53 lbs @ -5.995 IPS | Offset: 14.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-3 8ips.csv | Compression: -68.66 lbs @ 8.045 IPS | Rebound: 79.34 lbs @ -8.072 IPS | Offset: 13.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-4 10ips.csv | Compression: -84.21 lbs @ 10.068 IPS | Rebound: 94.72 lbs @ -9.964 IPS | Offset: 13.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-4 1ips.csv | Compression: -27.94 lbs @ 1.005 IPS | Rebound: 26.74 lbs @ -0.997 IPS | Offset: 15.23 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-4 2ips.csv | Compression: -34.82 lbs @ 2.021 IPS | Rebound: 35.42 lbs @ -2.009 IPS | Offset: 17.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-4 4ips.csv | Compression: -45.07 lbs @ 4.019 IPS | Rebound: 54.13 lbs @ -4.007 IPS | Offset: 14.42 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-4 6ips.csv | Compression: -60.30 lbs @ 6.023 IPS | Rebound: 66.41 lbs @ -5.991 IPS | Offset: 16.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-4 8ips.csv | Compression: -73.70 lbs @ 8.021 IPS | Rebound: 79.08 lbs @ -8.029 IPS | Offset: 16.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-5 10ips.csv | Compression: -86.51 lbs @ 10.010 IPS | Rebound: 97.28 lbs @ -9.969 IPS | Offset: 13.05 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-5 1ips.csv | Compression: -29.22 lbs @ 1.008 IPS | Rebound: 29.56 lbs @ -1.001 IPS | Offset: 15.15 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-5 2ips.csv | Compression: -36.70 lbs @ 2.016 IPS | Rebound: 37.13 lbs @ -2.006 IPS | Offset: 17.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-5 4ips.csv | Compression: -47.23 lbs @ 4.020 IPS | Rebound: 56.50 lbs @ -3.991 IPS | Offset: 14.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-5 6ips.csv | Compression: -62.93 lbs @ 6.033 IPS | Rebound: 68.91 lbs @ -5.999 IPS | Offset: 16.47 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-5 8ips.csv | Compression: -72.99 lbs @ 8.023 IPS | Rebound: 86.96 lbs @ -8.075 IPS | Offset: 13.12 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-6 10ips.csv | Compression: -90.21 lbs @ 9.991 IPS | Rebound: 98.63 lbs @ -9.950 IPS | Offset: 14.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-6 1ips.csv | Compression: -30.38 lbs @ 1.001 IPS | Rebound: 30.89 lbs @ -0.999 IPS | Offset: 15.50 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-6 2ips.csv | Compression: -38.75 lbs @ 2.014 IPS | Rebound: 38.84 lbs @ -2.003 IPS | Offset: 17.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-6 4ips.csv | Compression: -49.88 lbs @ 4.037 IPS | Rebound: 59.06 lbs @ -4.005 IPS | Offset: 14.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-6 6ips.csv | Compression: -62.89 lbs @ 6.021 IPS | Rebound: 74.42 lbs @ -5.991 IPS | Offset: 14.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-6 8ips.csv | Compression: -75.90 lbs @ 8.012 IPS | Rebound: 87.65 lbs @ -7.994 IPS | Offset: 13.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-7 10ips.csv | Compression: -93.14 lbs @ 9.993 IPS | Rebound: 100.74 lbs @ -9.953 IPS | Offset: 14.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-7 1ips.csv | Compression: -32.17 lbs @ 1.008 IPS | Rebound: 31.66 lbs @ -1.002 IPS | Offset: 15.63 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-7 2ips.csv | Compression: -40.37 lbs @ 2.010 IPS | Rebound: 40.80 lbs @ -2.006 IPS | Offset: 18.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-7 4ips.csv | Compression: -51.97 lbs @ 4.030 IPS | Rebound: 61.07 lbs @ -3.999 IPS | Offset: 15.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-7 6ips.csv | Compression: -65.37 lbs @ 6.016 IPS | Rebound: 76.73 lbs @ -5.999 IPS | Offset: 14.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-7 8ips.csv | Compression: -81.56 lbs @ 8.007 IPS | Rebound: 86.51 lbs @ -8.029 IPS | Offset: 17.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-8 10ips.csv | Compression: -96.90 lbs @ 9.994 IPS | Rebound: 103.22 lbs @ -9.953 IPS | Offset: 15.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-8 1ips.csv | Compression: -33.71 lbs @ 1.003 IPS | Rebound: 33.71 lbs @ -1.002 IPS | Offset: 15.74 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-8 2ips.csv | Compression: -42.42 lbs @ 2.014 IPS | Rebound: 42.25 lbs @ -2.005 IPS | Offset: 18.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-8 4ips.csv | Compression: -54.98 lbs @ 4.014 IPS | Rebound: 63.36 lbs @ -3.998 IPS | Offset: 16.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-8 6ips.csv | Compression: -71.22 lbs @ 6.014 IPS | Rebound: 76.09 lbs @ -6.005 IPS | Offset: 17.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-8 8ips.csv | Compression: -82.50 lbs @ 8.017 IPS | Rebound: 92.41 lbs @ -8.045 IPS | Offset: 14.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-9 10ips.csv | Compression: -101.66 lbs @ 9.995 IPS | Rebound: 103.33 lbs @ -9.953 IPS | Offset: 16.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-9 1ips.csv | Compression: -35.33 lbs @ 1.007 IPS | Rebound: 34.65 lbs @ -0.997 IPS | Offset: 16.13 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-1-9 2ips.csv | Compression: -44.43 lbs @ 2.016 IPS | Rebound: 44.94 lbs @ -2.011 IPS | Offset: 19.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-9 4ips.csv | Compression: -57.12 lbs @ 4.028 IPS | Rebound: 64.98 lbs @ -3.995 IPS | Offset: 16.31 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-9 6ips.csv | Compression: -71.43 lbs @ 6.019 IPS | Rebound: 79.12 lbs @ -5.984 IPS | Offset: 15.58 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-1-9 8ips.csv | Compression: -85.70 lbs @ 8.014 IPS | Rebound: 94.16 lbs @ -8.049 IPS | Offset: 15.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-0 10ips.csv | Compression: -80.51 lbs @ 9.995 IPS | Rebound: 75.68 lbs @ -9.967 IPS | Offset: 13.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-0 1ips.csv | Compression: -21.28 lbs @ 1.004 IPS | Rebound: 21.96 lbs @ -1.003 IPS | Offset: 15.58 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-0 2ips.csv | Compression: -27.81 lbs @ 2.011 IPS | Rebound: 28.24 lbs @ -2.006 IPS | Offset: 18.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-0 4ips.csv | Compression: -39.18 lbs @ 4.022 IPS | Rebound: 41.91 lbs @ -3.994 IPS | Offset: 16.05 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-0 6ips.csv | Compression: -55.16 lbs @ 6.007 IPS | Rebound: 50.29 lbs @ -6.001 IPS | Offset: 17.76 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-0 8ips.csv | Compression: -68.91 lbs @ 8.018 IPS | Rebound: 62.08 lbs @ -7.986 IPS | Offset: 16.74 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-1 10ips.csv | Compression: -80.83 lbs @ 10.005 IPS | Rebound: 81.26 lbs @ -9.959 IPS | Offset: 11.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-1 1ips.csv | Compression: -21.40 lbs @ 1.007 IPS | Rebound: 22.00 lbs @ -1.000 IPS | Offset: 16.21 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-1 2ips.csv | Compression: -28.75 lbs @ 2.014 IPS | Rebound: 28.92 lbs @ -2.010 IPS | Offset: 18.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-1 4ips.csv | Compression: -40.46 lbs @ 4.015 IPS | Rebound: 42.59 lbs @ -4.007 IPS | Offset: 17.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-1 6ips.csv | Compression: -56.39 lbs @ 6.025 IPS | Rebound: 52.55 lbs @ -6.001 IPS | Offset: 18.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-1 8ips.csv | Compression: -68.27 lbs @ 8.011 IPS | Rebound: 66.39 lbs @ -8.020 IPS | Offset: 14.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-10 10ips.csv | Compression: -118.17 lbs @ 9.983 IPS | Rebound: 101.25 lbs @ -9.971 IPS | Offset: 18.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-10 1ips.csv | Compression: -35.50 lbs @ 1.011 IPS | Rebound: 36.10 lbs @ -1.001 IPS | Offset: 17.83 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-10 2ips.csv | Compression: -46.35 lbs @ 2.016 IPS | Rebound: 46.27 lbs @ -2.009 IPS | Offset: 19.71 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-10 4ips.csv | Compression: -61.73 lbs @ 4.012 IPS | Rebound: 65.58 lbs @ -3.995 IPS | Offset: 16.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-10 6ips.csv | Compression: -81.69 lbs @ 6.028 IPS | Rebound: 77.41 lbs @ -5.991 IPS | Offset: 18.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-10 8ips.csv | Compression: -96.77 lbs @ 8.013 IPS | Rebound: 93.95 lbs @ -8.005 IPS | Offset: 15.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-11 10ips.csv | Compression: -120.01 lbs @ 9.991 IPS | Rebound: 106.34 lbs @ -9.944 IPS | Offset: 15.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-11 1ips.csv | Compression: -37.00 lbs @ 1.006 IPS | Rebound: 37.00 lbs @ -1.007 IPS | Offset: 18.48 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-11 2ips.csv | Compression: -47.94 lbs @ 2.014 IPS | Rebound: 48.53 lbs @ -2.012 IPS | Offset: 20.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-11 4ips.csv | Compression: -66.26 lbs @ 4.018 IPS | Rebound: 65.75 lbs @ -4.007 IPS | Offset: 18.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-11 6ips.csv | Compression: -82.67 lbs @ 6.028 IPS | Rebound: 82.07 lbs @ -6.007 IPS | Offset: 16.47 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-11 8ips.csv | Compression: -104.16 lbs @ 7.998 IPS | Rebound: 91.09 lbs @ -7.982 IPS | Offset: 19.16 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-12 10ips.csv | Compression: -123.19 lbs @ 9.986 IPS | Rebound: 107.94 lbs @ -9.949 IPS | Offset: 15.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-12 1ips.csv | Compression: -38.15 lbs @ 1.005 IPS | Rebound: 39.69 lbs @ -1.003 IPS | Offset: 19.10 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-12 2ips.csv | Compression: -49.99 lbs @ 2.013 IPS | Rebound: 50.07 lbs @ -2.011 IPS | Offset: 20.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-12 4ips.csv | Compression: -67.27 lbs @ 4.018 IPS | Rebound: 68.34 lbs @ -4.010 IPS | Offset: 17.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-12 6ips.csv | Compression: -85.36 lbs @ 6.011 IPS | Rebound: 82.54 lbs @ -5.993 IPS | Offset: 16.93 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-12 8ips.csv | Compression: -107.36 lbs @ 8.015 IPS | Rebound: 92.67 lbs @ -7.993 IPS | Offset: 19.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-13 10ips.csv | Compression: -126.33 lbs @ 9.991 IPS | Rebound: 108.56 lbs @ -9.972 IPS | Offset: 16.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-13 1ips.csv | Compression: -39.95 lbs @ 1.008 IPS | Rebound: 39.43 lbs @ -1.000 IPS | Offset: 20.11 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-13 2ips.csv | Compression: -51.65 lbs @ 2.015 IPS | Rebound: 51.31 lbs @ -2.005 IPS | Offset: 21.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-13 4ips.csv | Compression: -68.70 lbs @ 4.021 IPS | Rebound: 69.89 lbs @ -4.003 IPS | Offset: 18.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-13 6ips.csv | Compression: -88.07 lbs @ 6.015 IPS | Rebound: 84.10 lbs @ -6.007 IPS | Offset: 17.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-13 8ips.csv | Compression: -108.52 lbs @ 8.020 IPS | Rebound: 95.87 lbs @ -8.022 IPS | Offset: 18.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-14 10ips.csv | Compression: -130.16 lbs @ 9.980 IPS | Rebound: 110.03 lbs @ -9.964 IPS | Offset: 17.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-14 1ips.csv | Compression: -40.97 lbs @ 1.009 IPS | Rebound: 42.17 lbs @ -0.999 IPS | Offset: 20.87 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-14 2ips.csv | Compression: -52.21 lbs @ 2.011 IPS | Rebound: 52.38 lbs @ -2.003 IPS | Offset: 21.34 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-14 4ips.csv | Compression: -70.86 lbs @ 4.014 IPS | Rebound: 70.73 lbs @ -3.996 IPS | Offset: 18.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-14 6ips.csv | Compression: -90.40 lbs @ 6.018 IPS | Rebound: 85.28 lbs @ -6.001 IPS | Offset: 17.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-14 8ips.csv | Compression: -110.70 lbs @ 8.019 IPS | Rebound: 99.16 lbs @ -8.071 IPS | Offset: 17.45 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-15 10ips.csv | Compression: -133.47 lbs @ 9.989 IPS | Rebound: 111.76 lbs @ -9.965 IPS | Offset: 16.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-15 1ips.csv | Compression: -42.21 lbs @ 1.004 IPS | Rebound: 42.12 lbs @ -1.004 IPS | Offset: 20.41 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-15 2ips.csv | Compression: -54.22 lbs @ 2.017 IPS | Rebound: 53.87 lbs @ -2.007 IPS | Offset: 20.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-15 4ips.csv | Compression: -72.63 lbs @ 4.016 IPS | Rebound: 72.20 lbs @ -4.002 IPS | Offset: 18.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-15 6ips.csv | Compression: -94.33 lbs @ 6.014 IPS | Rebound: 85.19 lbs @ -6.005 IPS | Offset: 18.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-15 8ips.csv | Compression: -113.28 lbs @ 8.014 IPS | Rebound: 100.59 lbs @ -8.033 IPS | Offset: 16.63 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-16 10ips.csv | Compression: -135.43 lbs @ 9.978 IPS | Rebound: 110.74 lbs @ -9.946 IPS | Offset: 17.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-16 1ips.csv | Compression: -42.64 lbs @ 1.005 IPS | Rebound: 44.26 lbs @ -1.004 IPS | Offset: 20.20 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-16 2ips.csv | Compression: -54.64 lbs @ 2.022 IPS | Rebound: 54.73 lbs @ -2.010 IPS | Offset: 20.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-16 4ips.csv | Compression: -73.87 lbs @ 4.041 IPS | Rebound: 72.76 lbs @ -4.014 IPS | Offset: 17.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-16 6ips.csv | Compression: -93.31 lbs @ 6.010 IPS | Rebound: 86.90 lbs @ -5.988 IPS | Offset: 16.79 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-16 8ips.csv | Compression: -114.05 lbs @ 8.015 IPS | Rebound: 100.85 lbs @ -8.086 IPS | Offset: 16.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-2 10ips.csv | Compression: -82.78 lbs @ 9.994 IPS | Rebound: 85.47 lbs @ -9.953 IPS | Offset: 11.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-2 1ips.csv | Compression: -22.60 lbs @ 1.009 IPS | Rebound: 22.94 lbs @ -0.998 IPS | Offset: 16.32 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-2 2ips.csv | Compression: -29.95 lbs @ 2.015 IPS | Rebound: 30.12 lbs @ -2.006 IPS | Offset: 18.45 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-2 4ips.csv | Compression: -41.23 lbs @ 4.026 IPS | Rebound: 45.50 lbs @ -4.006 IPS | Offset: 15.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-2 6ips.csv | Compression: -56.95 lbs @ 6.041 IPS | Rebound: 57.12 lbs @ -6.006 IPS | Offset: 16.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-2 8ips.csv | Compression: -67.63 lbs @ 8.029 IPS | Rebound: 73.53 lbs @ -8.018 IPS | Offset: 11.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-3 10ips.csv | Compression: -89.08 lbs @ 10.002 IPS | Rebound: 87.28 lbs @ -9.944 IPS | Offset: 14.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-3 1ips.csv | Compression: -23.63 lbs @ 1.004 IPS | Rebound: 24.57 lbs @ -1.003 IPS | Offset: 16.46 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-3 2ips.csv | Compression: -31.87 lbs @ 2.009 IPS | Rebound: 32.04 lbs @ -2.006 IPS | Offset: 18.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-3 4ips.csv | Compression: -43.56 lbs @ 4.041 IPS | Rebound: 48.73 lbs @ -4.006 IPS | Offset: 15.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-3 6ips.csv | Compression: -58.79 lbs @ 6.035 IPS | Rebound: 62.29 lbs @ -6.000 IPS | Offset: 15.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-3 8ips.csv | Compression: -76.09 lbs @ 8.026 IPS | Rebound: 73.44 lbs @ -8.053 IPS | Offset: 17.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-4 10ips.csv | Compression: -91.28 lbs @ 10.062 IPS | Rebound: 92.86 lbs @ -9.939 IPS | Offset: 12.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-4 1ips.csv | Compression: -25.42 lbs @ 0.999 IPS | Rebound: 25.16 lbs @ -1.002 IPS | Offset: 16.28 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-4 2ips.csv | Compression: -33.49 lbs @ 2.019 IPS | Rebound: 33.15 lbs @ -2.007 IPS | Offset: 18.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-4 4ips.csv | Compression: -45.74 lbs @ 4.037 IPS | Rebound: 52.36 lbs @ -4.002 IPS | Offset: 15.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-4 6ips.csv | Compression: -61.14 lbs @ 6.017 IPS | Rebound: 65.92 lbs @ -5.990 IPS | Offset: 15.34 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-4 8ips.csv | Compression: -78.33 lbs @ 8.012 IPS | Rebound: 77.86 lbs @ -8.086 IPS | Offset: 16.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-5 10ips.csv | Compression: -94.46 lbs @ 10.005 IPS | Rebound: 95.06 lbs @ -9.959 IPS | Offset: 13.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-5 1ips.csv | Compression: -26.70 lbs @ 1.005 IPS | Rebound: 27.81 lbs @ -1.004 IPS | Offset: 16.28 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-5 2ips.csv | Compression: -35.63 lbs @ 2.014 IPS | Rebound: 35.89 lbs @ -2.008 IPS | Offset: 18.28 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-5 4ips.csv | Compression: -49.35 lbs @ 4.024 IPS | Rebound: 53.10 lbs @ -3.997 IPS | Offset: 16.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-5 6ips.csv | Compression: -65.92 lbs @ 6.017 IPS | Rebound: 66.35 lbs @ -5.987 IPS | Offset: 17.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-5 8ips.csv | Compression: -78.18 lbs @ 8.024 IPS | Rebound: 83.65 lbs @ -8.024 IPS | Offset: 13.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-6 10ips.csv | Compression: -98.90 lbs @ 10.012 IPS | Rebound: 96.51 lbs @ -9.959 IPS | Offset: 13.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-6 1ips.csv | Compression: -28.45 lbs @ 1.008 IPS | Rebound: 28.54 lbs @ -0.998 IPS | Offset: 15.82 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-6 2ips.csv | Compression: -37.60 lbs @ 2.012 IPS | Rebound: 37.68 lbs @ -2.013 IPS | Offset: 17.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-6 4ips.csv | Compression: -49.99 lbs @ 4.020 IPS | Rebound: 57.33 lbs @ -4.002 IPS | Offset: 14.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-6 6ips.csv | Compression: -66.03 lbs @ 6.024 IPS | Rebound: 71.45 lbs @ -5.999 IPS | Offset: 14.43 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-6 8ips.csv | Compression: -81.28 lbs @ 8.009 IPS | Rebound: 84.57 lbs @ -7.981 IPS | Offset: 13.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-7 10ips.csv | Compression: -103.11 lbs @ 10.082 IPS | Rebound: 98.54 lbs @ -9.939 IPS | Offset: 14.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-7 1ips.csv | Compression: -30.29 lbs @ 1.010 IPS | Rebound: 30.80 lbs @ -1.004 IPS | Offset: 16.43 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-7 2ips.csv | Compression: -39.90 lbs @ 2.014 IPS | Rebound: 39.90 lbs @ -2.006 IPS | Offset: 18.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-7 4ips.csv | Compression: -53.32 lbs @ 4.017 IPS | Rebound: 60.07 lbs @ -4.005 IPS | Offset: 15.28 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-7 6ips.csv | Compression: -71.97 lbs @ 6.031 IPS | Rebound: 71.67 lbs @ -5.995 IPS | Offset: 17.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-7 8ips.csv | Compression: -85.75 lbs @ 8.020 IPS | Rebound: 86.51 lbs @ -8.001 IPS | Offset: 14.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-8 10ips.csv | Compression: -106.49 lbs @ 9.998 IPS | Rebound: 100.98 lbs @ -9.958 IPS | Offset: 14.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-8 1ips.csv | Compression: -31.83 lbs @ 1.003 IPS | Rebound: 31.66 lbs @ -1.006 IPS | Offset: 16.63 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-8 2ips.csv | Compression: -41.48 lbs @ 2.012 IPS | Rebound: 42.17 lbs @ -2.004 IPS | Offset: 18.68 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-8 4ips.csv | Compression: -56.67 lbs @ 4.043 IPS | Rebound: 62.18 lbs @ -4.000 IPS | Offset: 15.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-8 6ips.csv | Compression: -72.44 lbs @ 6.017 IPS | Rebound: 77.01 lbs @ -5.997 IPS | Offset: 15.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-8 8ips.csv | Compression: -91.49 lbs @ 8.018 IPS | Rebound: 86.75 lbs @ -7.993 IPS | Offset: 17.34 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-9 10ips.csv | Compression: -111.06 lbs @ 9.995 IPS | Rebound: 102.90 lbs @ -9.959 IPS | Offset: 15.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-9 1ips.csv | Compression: -33.58 lbs @ 1.003 IPS | Rebound: 33.15 lbs @ -1.000 IPS | Offset: 17.26 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-2-9 2ips.csv | Compression: -44.22 lbs @ 2.013 IPS | Rebound: 44.47 lbs @ -2.006 IPS | Offset: 19.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-9 4ips.csv | Compression: -59.49 lbs @ 4.027 IPS | Rebound: 64.32 lbs @ -4.010 IPS | Offset: 16.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-9 6ips.csv | Compression: -78.59 lbs @ 6.027 IPS | Rebound: 75.90 lbs @ -5.999 IPS | Offset: 18.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-2-9 8ips.csv | Compression: -94.03 lbs @ 8.023 IPS | Rebound: 90.79 lbs @ -8.061 IPS | Offset: 15.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-0 10ips.csv | Compression: -77.80 lbs @ 9.995 IPS | Rebound: 78.65 lbs @ -9.969 IPS | Offset: 10.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-0 1ips.csv | Compression: -20.64 lbs @ 1.007 IPS | Rebound: 20.64 lbs @ -1.005 IPS | Offset: 15.87 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-0 2ips.csv | Compression: -27.68 lbs @ 2.015 IPS | Rebound: 28.28 lbs @ -2.005 IPS | Offset: 18.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-0 4ips.csv | Compression: -39.35 lbs @ 4.039 IPS | Rebound: 41.40 lbs @ -4.005 IPS | Offset: 16.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-0 6ips.csv | Compression: -55.60 lbs @ 6.023 IPS | Rebound: 50.61 lbs @ -6.012 IPS | Offset: 17.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-0 8ips.csv | Compression: -63.47 lbs @ 8.015 IPS | Rebound: 68.72 lbs @ -8.065 IPS | Offset: 10.94 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-1 10ips.csv | Compression: -80.28 lbs @ 10.005 IPS | Rebound: 80.79 lbs @ -9.961 IPS | Offset: 12.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-1 1ips.csv | Compression: -20.93 lbs @ 1.003 IPS | Rebound: 21.79 lbs @ -1.006 IPS | Offset: 16.91 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-1 2ips.csv | Compression: -28.50 lbs @ 2.022 IPS | Rebound: 28.84 lbs @ -2.010 IPS | Offset: 19.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-1 4ips.csv | Compression: -39.90 lbs @ 4.017 IPS | Rebound: 42.72 lbs @ -4.006 IPS | Offset: 16.74 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-1 6ips.csv | Compression: -56.74 lbs @ 6.018 IPS | Rebound: 51.95 lbs @ -6.009 IPS | Offset: 18.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-1 8ips.csv | Compression: -64.94 lbs @ 8.008 IPS | Rebound: 70.75 lbs @ -8.068 IPS | Offset: 11.87 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-10 10ips.csv | Compression: -115.59 lbs @ 9.979 IPS | Rebound: 104.86 lbs @ -9.947 IPS | Offset: 14.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-10 1ips.csv | Compression: -34.14 lbs @ 1.008 IPS | Rebound: 33.71 lbs @ -1.005 IPS | Offset: 17.83 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-10 2ips.csv | Compression: -45.71 lbs @ 2.013 IPS | Rebound: 45.71 lbs @ -2.009 IPS | Offset: 19.24 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-10 4ips.csv | Compression: -61.76 lbs @ 4.022 IPS | Rebound: 65.39 lbs @ -4.004 IPS | Offset: 16.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-10 6ips.csv | Compression: -79.66 lbs @ 6.027 IPS | Rebound: 79.87 lbs @ -5.998 IPS | Offset: 15.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-10 8ips.csv | Compression: -100.23 lbs @ 8.008 IPS | Rebound: 91.00 lbs @ -8.055 IPS | Offset: 17.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-11 10ips.csv | Compression: -123.45 lbs @ 10.007 IPS | Rebound: 104.61 lbs @ -9.956 IPS | Offset: 16.58 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-11 1ips.csv | Compression: -35.55 lbs @ 1.004 IPS | Rebound: 35.89 lbs @ -0.999 IPS | Offset: 18.06 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-11 2ips.csv | Compression: -47.42 lbs @ 2.011 IPS | Rebound: 47.76 lbs @ -2.003 IPS | Offset: 19.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-11 4ips.csv | Compression: -65.32 lbs @ 4.044 IPS | Rebound: 67.03 lbs @ -4.007 IPS | Offset: 16.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-11 6ips.csv | Compression: -85.32 lbs @ 6.014 IPS | Rebound: 79.34 lbs @ -5.994 IPS | Offset: 17.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-11 8ips.csv | Compression: -105.01 lbs @ 8.018 IPS | Rebound: 91.94 lbs @ -8.077 IPS | Offset: 18.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-12 10ips.csv | Compression: -126.18 lbs @ 9.990 IPS | Rebound: 106.74 lbs @ -9.954 IPS | Offset: 18.21 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-12 1ips.csv | Compression: -37.77 lbs @ 1.005 IPS | Rebound: 38.19 lbs @ -1.002 IPS | Offset: 20.88 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-12 2ips.csv | Compression: -49.52 lbs @ 2.016 IPS | Rebound: 49.69 lbs @ -2.005 IPS | Offset: 21.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-12 4ips.csv | Compression: -67.25 lbs @ 4.021 IPS | Rebound: 68.70 lbs @ -4.008 IPS | Offset: 18.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-12 6ips.csv | Compression: -86.62 lbs @ 6.034 IPS | Rebound: 82.39 lbs @ -5.998 IPS | Offset: 17.95 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-12 8ips.csv | Compression: -105.44 lbs @ 8.009 IPS | Rebound: 95.53 lbs @ -7.984 IPS | Offset: 17.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-13 10ips.csv | Compression: -128.87 lbs @ 9.999 IPS | Rebound: 109.18 lbs @ -9.941 IPS | Offset: 16.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-13 1ips.csv | Compression: -39.13 lbs @ 1.005 IPS | Rebound: 39.05 lbs @ -1.008 IPS | Offset: 20.11 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-13 2ips.csv | Compression: -50.50 lbs @ 2.011 IPS | Rebound: 51.27 lbs @ -2.004 IPS | Offset: 20.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-13 4ips.csv | Compression: -69.25 lbs @ 4.016 IPS | Rebound: 69.68 lbs @ -4.011 IPS | Offset: 18.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-13 6ips.csv | Compression: -90.08 lbs @ 6.021 IPS | Rebound: 82.18 lbs @ -5.996 IPS | Offset: 19.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-13 8ips.csv | Compression: -108.30 lbs @ 8.014 IPS | Rebound: 96.34 lbs @ -7.992 IPS | Offset: 16.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-14 10ips.csv | Compression: -132.83 lbs @ 9.973 IPS | Rebound: 110.27 lbs @ -9.965 IPS | Offset: 17.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-14 1ips.csv | Compression: -40.33 lbs @ 1.000 IPS | Rebound: 41.61 lbs @ -1.001 IPS | Offset: 20.72 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-14 2ips.csv | Compression: -52.44 lbs @ 2.015 IPS | Rebound: 52.31 lbs @ -2.004 IPS | Offset: 21.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-14 4ips.csv | Compression: -71.77 lbs @ 4.015 IPS | Rebound: 69.89 lbs @ -4.006 IPS | Offset: 19.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-14 6ips.csv | Compression: -92.92 lbs @ 6.022 IPS | Rebound: 83.44 lbs @ -5.993 IPS | Offset: 19.31 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-14 8ips.csv | Compression: -111.57 lbs @ 8.033 IPS | Rebound: 97.86 lbs @ -7.991 IPS | Offset: 17.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-15 10ips.csv | Compression: -137.40 lbs @ 10.026 IPS | Rebound: 110.40 lbs @ -9.941 IPS | Offset: 21.47 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-15 1ips.csv | Compression: -41.53 lbs @ 1.003 IPS | Rebound: 42.30 lbs @ -1.006 IPS | Offset: 24.80 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-15 2ips.csv | Compression: -52.76 lbs @ 2.007 IPS | Rebound: 53.70 lbs @ -2.002 IPS | Offset: 24.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-15 4ips.csv | Compression: -72.69 lbs @ 4.014 IPS | Rebound: 71.71 lbs @ -4.001 IPS | Offset: 21.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-15 6ips.csv | Compression: -95.06 lbs @ 6.029 IPS | Rebound: 84.29 lbs @ -5.998 IPS | Offset: 22.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-15 8ips.csv | Compression: -113.73 lbs @ 8.000 IPS | Rebound: 98.60 lbs @ -7.988 IPS | Offset: 20.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-16 10ips.csv | Compression: -138.04 lbs @ 9.971 IPS | Rebound: 112.49 lbs @ -9.953 IPS | Offset: 17.07 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-16 1ips.csv | Compression: -41.74 lbs @ 1.004 IPS | Rebound: 43.02 lbs @ -0.999 IPS | Offset: 21.35 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-16 2ips.csv | Compression: -54.26 lbs @ 2.016 IPS | Rebound: 54.34 lbs @ -2.004 IPS | Offset: 21.05 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-16 4ips.csv | Compression: -73.83 lbs @ 4.027 IPS | Rebound: 72.54 lbs @ -4.008 IPS | Offset: 18.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-16 6ips.csv | Compression: -94.48 lbs @ 6.016 IPS | Rebound: 86.92 lbs @ -5.996 IPS | Offset: 17.44 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-16 8ips.csv | Compression: -116.01 lbs @ 8.014 IPS | Rebound: 100.42 lbs @ -8.030 IPS | Offset: 17.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-2 10ips.csv | Compression: -83.80 lbs @ 10.103 IPS | Rebound: 85.30 lbs @ -9.960 IPS | Offset: 11.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-2 1ips.csv | Compression: -21.79 lbs @ 1.005 IPS | Rebound: 22.81 lbs @ -1.003 IPS | Offset: 16.84 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-2 2ips.csv | Compression: -29.91 lbs @ 2.012 IPS | Rebound: 29.91 lbs @ -2.002 IPS | Offset: 18.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-2 4ips.csv | Compression: -41.42 lbs @ 4.025 IPS | Rebound: 45.39 lbs @ -4.006 IPS | Offset: 16.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-2 6ips.csv | Compression: -56.86 lbs @ 6.035 IPS | Rebound: 57.12 lbs @ -5.992 IPS | Offset: 16.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-2 8ips.csv | Compression: -72.84 lbs @ 8.016 IPS | Rebound: 69.08 lbs @ -8.079 IPS | Offset: 17.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-3 10ips.csv | Compression: -89.08 lbs @ 9.991 IPS | Rebound: 87.28 lbs @ -9.959 IPS | Offset: 14.44 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-3 1ips.csv | Compression: -23.11 lbs @ 1.008 IPS | Rebound: 23.88 lbs @ -1.001 IPS | Offset: 16.67 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-3 2ips.csv | Compression: -31.49 lbs @ 2.011 IPS | Rebound: 31.83 lbs @ -2.001 IPS | Offset: 18.63 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-3 4ips.csv | Compression: -43.45 lbs @ 4.026 IPS | Rebound: 48.32 lbs @ -4.009 IPS | Offset: 15.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-3 6ips.csv | Compression: -59.30 lbs @ 6.023 IPS | Rebound: 61.95 lbs @ -5.997 IPS | Offset: 15.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-3 8ips.csv | Compression: -77.31 lbs @ 8.024 IPS | Rebound: 71.71 lbs @ -7.993 IPS | Offset: 18.14 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-4 10ips.csv | Compression: -91.02 lbs @ 9.990 IPS | Rebound: 92.86 lbs @ -9.961 IPS | Offset: 11.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-4 1ips.csv | Compression: -24.65 lbs @ 1.004 IPS | Rebound: 24.74 lbs @ -0.997 IPS | Offset: 16.51 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-4 2ips.csv | Compression: -33.67 lbs @ 2.020 IPS | Rebound: 34.01 lbs @ -2.009 IPS | Offset: 18.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-4 4ips.csv | Compression: -46.01 lbs @ 4.021 IPS | Rebound: 51.91 lbs @ -4.005 IPS | Offset: 15.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-4 6ips.csv | Compression: -64.13 lbs @ 6.025 IPS | Rebound: 63.61 lbs @ -6.009 IPS | Offset: 17.28 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-4 8ips.csv | Compression: -80.47 lbs @ 8.017 IPS | Rebound: 75.73 lbs @ -7.986 IPS | Offset: 17.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-5 10ips.csv | Compression: -94.59 lbs @ 9.988 IPS | Rebound: 95.61 lbs @ -9.965 IPS | Offset: 12.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-5 1ips.csv | Compression: -26.27 lbs @ 1.008 IPS | Rebound: 25.93 lbs @ -0.999 IPS | Offset: 17.30 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-5 2ips.csv | Compression: -35.50 lbs @ 2.013 IPS | Rebound: 35.50 lbs @ -2.011 IPS | Offset: 18.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-5 4ips.csv | Compression: -49.71 lbs @ 4.017 IPS | Rebound: 53.08 lbs @ -3.996 IPS | Offset: 17.07 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-5 6ips.csv | Compression: -64.51 lbs @ 6.021 IPS | Rebound: 68.87 lbs @ -6.003 IPS | Offset: 15.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-5 8ips.csv | Compression: -82.86 lbs @ 8.006 IPS | Rebound: 79.83 lbs @ -8.068 IPS | Offset: 17.92 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-6 10ips.csv | Compression: -98.52 lbs @ 9.988 IPS | Rebound: 97.49 lbs @ -9.938 IPS | Offset: 13.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-6 1ips.csv | Compression: -27.60 lbs @ 1.005 IPS | Rebound: 28.45 lbs @ -0.999 IPS | Offset: 17.53 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-6 2ips.csv | Compression: -37.00 lbs @ 2.014 IPS | Rebound: 37.85 lbs @ -2.010 IPS | Offset: 18.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-6 4ips.csv | Compression: -50.41 lbs @ 4.016 IPS | Rebound: 57.59 lbs @ -4.000 IPS | Offset: 15.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-6 6ips.csv | Compression: -67.08 lbs @ 6.019 IPS | Rebound: 71.09 lbs @ -5.993 IPS | Offset: 15.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-6 8ips.csv | Compression: -81.17 lbs @ 8.020 IPS | Rebound: 86.56 lbs @ -8.035 IPS | Offset: 13.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-7 10ips.csv | Compression: -104.20 lbs @ 9.992 IPS | Rebound: 98.22 lbs @ -9.970 IPS | Offset: 14.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-7 1ips.csv | Compression: -29.18 lbs @ 1.007 IPS | Rebound: 29.95 lbs @ -0.999 IPS | Offset: 16.83 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-7 2ips.csv | Compression: -39.52 lbs @ 2.018 IPS | Rebound: 39.86 lbs @ -2.010 IPS | Offset: 18.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-7 4ips.csv | Compression: -53.57 lbs @ 4.022 IPS | Rebound: 59.90 lbs @ -4.004 IPS | Offset: 15.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-7 6ips.csv | Compression: -72.99 lbs @ 6.023 IPS | Rebound: 71.75 lbs @ -5.995 IPS | Offset: 17.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-7 8ips.csv | Compression: -87.20 lbs @ 8.040 IPS | Rebound: 86.94 lbs @ -8.041 IPS | Offset: 14.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-8 10ips.csv | Compression: -107.41 lbs @ 9.992 IPS | Rebound: 100.66 lbs @ -9.958 IPS | Offset: 15.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-8 1ips.csv | Compression: -30.93 lbs @ 1.006 IPS | Rebound: 30.85 lbs @ -0.998 IPS | Offset: 17.63 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-8 2ips.csv | Compression: -41.53 lbs @ 2.013 IPS | Rebound: 41.27 lbs @ -2.009 IPS | Offset: 19.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-8 4ips.csv | Compression: -56.74 lbs @ 4.048 IPS | Rebound: 61.95 lbs @ -4.003 IPS | Offset: 16.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-8 6ips.csv | Compression: -72.63 lbs @ 6.028 IPS | Rebound: 76.39 lbs @ -5.997 IPS | Offset: 15.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-8 8ips.csv | Compression: -92.82 lbs @ 8.011 IPS | Rebound: 85.77 lbs @ -7.989 IPS | Offset: 18.42 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-9 10ips.csv | Compression: -111.38 lbs @ 9.988 IPS | Rebound: 103.60 lbs @ -9.956 IPS | Offset: 14.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-9 1ips.csv | Compression: -32.55 lbs @ 1.006 IPS | Rebound: 33.75 lbs @ -0.999 IPS | Offset: 17.50 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-3-9 2ips.csv | Compression: -44.13 lbs @ 2.016 IPS | Rebound: 44.05 lbs @ -2.008 IPS | Offset: 19.25 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-9 4ips.csv | Compression: -59.68 lbs @ 4.032 IPS | Rebound: 63.79 lbs @ -4.008 IPS | Offset: 16.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-9 6ips.csv | Compression: -78.87 lbs @ 6.026 IPS | Rebound: 75.96 lbs @ -6.002 IPS | Offset: 17.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-3-9 8ips.csv | Compression: -93.99 lbs @ 8.020 IPS | Rebound: 91.60 lbs @ -8.047 IPS | Offset: 14.94 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-0 10ips.csv | Compression: -82.84 lbs @ 10.002 IPS | Rebound: 78.57 lbs @ -9.967 IPS | Offset: 10.65 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-0 1ips.csv | Compression: -20.55 lbs @ 1.010 IPS | Rebound: 20.38 lbs @ -1.001 IPS | Offset: 16.20 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-0 2ips.csv | Compression: -27.94 lbs @ 2.019 IPS | Rebound: 28.37 lbs @ -2.005 IPS | Offset: 18.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-0 4ips.csv | Compression: -41.53 lbs @ 4.026 IPS | Rebound: 41.10 lbs @ -4.010 IPS | Offset: 16.93 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-0 6ips.csv | Compression: -58.15 lbs @ 6.026 IPS | Rebound: 50.63 lbs @ -6.012 IPS | Offset: 17.74 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-0 8ips.csv | Compression: -66.14 lbs @ 8.040 IPS | Rebound: 68.78 lbs @ -8.030 IPS | Offset: 10.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-1 10ips.csv | Compression: -91.60 lbs @ 9.988 IPS | Rebound: 76.47 lbs @ -9.946 IPS | Offset: 19.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-1 1ips.csv | Compression: -21.32 lbs @ 1.006 IPS | Rebound: 21.40 lbs @ -1.000 IPS | Offset: 19.55 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-1 2ips.csv | Compression: -29.31 lbs @ 2.023 IPS | Rebound: 29.39 lbs @ -2.011 IPS | Offset: 21.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-1 4ips.csv | Compression: -42.19 lbs @ 4.027 IPS | Rebound: 43.43 lbs @ -4.003 IPS | Offset: 18.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-1 6ips.csv | Compression: -58.70 lbs @ 6.021 IPS | Rebound: 54.77 lbs @ -6.009 IPS | Offset: 18.65 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-1 8ips.csv | Compression: -72.07 lbs @ 8.017 IPS | Rebound: 69.25 lbs @ -8.061 IPS | Offset: 15.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-10 10ips.csv | Compression: -128.53 lbs @ 9.981 IPS | Rebound: 103.20 lbs @ -9.962 IPS | Offset: 17.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-10 1ips.csv | Compression: -34.56 lbs @ 1.006 IPS | Rebound: 34.56 lbs @ -1.000 IPS | Offset: 17.90 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-10 2ips.csv | Compression: -47.00 lbs @ 2.013 IPS | Rebound: 47.00 lbs @ -2.011 IPS | Offset: 17.94 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-10 4ips.csv | Compression: -65.28 lbs @ 4.018 IPS | Rebound: 66.65 lbs @ -4.002 IPS | Offset: 15.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-10 6ips.csv | Compression: -87.37 lbs @ 6.022 IPS | Rebound: 79.17 lbs @ -6.006 IPS | Offset: 16.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-10 8ips.csv | Compression: -105.18 lbs @ 8.014 IPS | Rebound: 93.73 lbs @ -7.983 IPS | Offset: 14.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-11 10ips.csv | Compression: -130.24 lbs @ 9.987 IPS | Rebound: 107.56 lbs @ -9.942 IPS | Offset: -1.44 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-11 1ips.csv | Compression: -36.14 lbs @ 1.006 IPS | Rebound: 36.66 lbs @ -0.999 IPS | Offset: 2.30 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-11 2ips.csv | Compression: -48.83 lbs @ 2.010 IPS | Rebound: 49.17 lbs @ -2.004 IPS | Offset: 2.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-11 4ips.csv | Compression: -67.91 lbs @ 4.019 IPS | Rebound: 67.95 lbs @ -4.012 IPS | Offset: -0.28 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-11 6ips.csv | Compression: -88.16 lbs @ 6.026 IPS | Rebound: 81.96 lbs @ -5.998 IPS | Offset: -1.05 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-11 8ips.csv | Compression: -111.38 lbs @ 7.996 IPS | Rebound: 92.32 lbs @ -7.994 IPS | Offset: 1.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-12 10ips.csv | Compression: -133.87 lbs @ 9.971 IPS | Rebound: 108.62 lbs @ -9.944 IPS | Offset: 14.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-12 1ips.csv | Compression: -37.60 lbs @ 1.006 IPS | Rebound: 38.28 lbs @ -1.000 IPS | Offset: 18.76 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-12 2ips.csv | Compression: -50.50 lbs @ 2.017 IPS | Rebound: 50.16 lbs @ -2.012 IPS | Offset: 18.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-12 4ips.csv | Compression: -70.62 lbs @ 4.022 IPS | Rebound: 68.06 lbs @ -4.004 IPS | Offset: 16.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-12 6ips.csv | Compression: -90.34 lbs @ 6.009 IPS | Rebound: 83.20 lbs @ -6.000 IPS | Offset: 15.36 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-12 8ips.csv | Compression: -114.18 lbs @ 8.011 IPS | Rebound: 94.14 lbs @ -7.995 IPS | Offset: 17.16 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-13 10ips.csv | Compression: -138.47 lbs @ 9.984 IPS | Rebound: 110.10 lbs @ -9.971 IPS | Offset: 15.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-13 1ips.csv | Compression: -39.86 lbs @ 1.009 IPS | Rebound: 39.01 lbs @ -0.999 IPS | Offset: 19.45 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-13 2ips.csv | Compression: -52.16 lbs @ 2.011 IPS | Rebound: 52.16 lbs @ -2.009 IPS | Offset: 18.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-13 4ips.csv | Compression: -71.95 lbs @ 4.018 IPS | Rebound: 70.41 lbs @ -4.012 IPS | Offset: 16.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-13 6ips.csv | Compression: -94.97 lbs @ 6.013 IPS | Rebound: 83.10 lbs @ -6.002 IPS | Offset: 17.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-13 8ips.csv | Compression: -117.55 lbs @ 8.021 IPS | Rebound: 95.38 lbs @ -7.986 IPS | Offset: 17.68 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-14 10ips.csv | Compression: -143.23 lbs @ 9.977 IPS | Rebound: 112.43 lbs @ -9.961 IPS | Offset: 15.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-14 1ips.csv | Compression: -41.23 lbs @ 1.008 IPS | Rebound: 41.91 lbs @ -0.999 IPS | Offset: 19.41 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-14 2ips.csv | Compression: -53.87 lbs @ 2.017 IPS | Rebound: 53.10 lbs @ -2.003 IPS | Offset: 18.65 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-14 4ips.csv | Compression: -74.87 lbs @ 4.016 IPS | Rebound: 71.67 lbs @ -4.001 IPS | Offset: 16.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-14 6ips.csv | Compression: -97.02 lbs @ 6.018 IPS | Rebound: 86.51 lbs @ -5.995 IPS | Offset: 15.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-14 8ips.csv | Compression: -120.61 lbs @ 8.024 IPS | Rebound: 98.99 lbs @ -7.994 IPS | Offset: 15.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-15 10ips.csv | Compression: -147.35 lbs @ 9.992 IPS | Rebound: 111.98 lbs @ -9.969 IPS | Offset: 16.20 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-15 1ips.csv | Compression: -41.78 lbs @ 1.006 IPS | Rebound: 41.01 lbs @ -1.002 IPS | Offset: 19.66 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-15 2ips.csv | Compression: -54.77 lbs @ 2.021 IPS | Rebound: 54.26 lbs @ -1.998 IPS | Offset: 18.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-15 4ips.csv | Compression: -75.98 lbs @ 4.014 IPS | Rebound: 72.35 lbs @ -4.002 IPS | Offset: 16.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-15 6ips.csv | Compression: -100.63 lbs @ 6.027 IPS | Rebound: 85.38 lbs @ -6.010 IPS | Offset: 17.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-15 8ips.csv | Compression: -122.36 lbs @ 8.013 IPS | Rebound: 101.34 lbs @ -8.079 IPS | Offset: 15.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-16 10ips.csv | Compression: -147.29 lbs @ 10.063 IPS | Rebound: 112.98 lbs @ -9.938 IPS | Offset: 15.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-16 1ips.csv | Compression: -42.04 lbs @ 1.009 IPS | Rebound: 41.10 lbs @ -1.001 IPS | Offset: 20.10 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-16 2ips.csv | Compression: -54.94 lbs @ 2.013 IPS | Rebound: 54.77 lbs @ -2.004 IPS | Offset: 19.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-16 4ips.csv | Compression: -76.58 lbs @ 4.013 IPS | Rebound: 72.95 lbs @ -4.002 IPS | Offset: 16.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-16 6ips.csv | Compression: -99.05 lbs @ 6.024 IPS | Rebound: 87.30 lbs @ -6.000 IPS | Offset: 15.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-16 8ips.csv | Compression: -122.36 lbs @ 8.012 IPS | Rebound: 99.63 lbs @ -7.988 IPS | Offset: 16.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-2 10ips.csv | Compression: -89.89 lbs @ 9.990 IPS | Rebound: 85.96 lbs @ -9.941 IPS | Offset: 11.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-2 1ips.csv | Compression: -22.64 lbs @ 1.009 IPS | Rebound: 23.41 lbs @ -1.005 IPS | Offset: 16.92 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-2 2ips.csv | Compression: -31.19 lbs @ 2.014 IPS | Rebound: 31.19 lbs @ -2.007 IPS | Offset: 18.12 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-2 4ips.csv | Compression: -44.60 lbs @ 4.036 IPS | Rebound: 46.65 lbs @ -4.011 IPS | Offset: 15.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-2 6ips.csv | Compression: -63.02 lbs @ 6.025 IPS | Rebound: 56.18 lbs @ -5.989 IPS | Offset: 17.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-2 8ips.csv | Compression: -72.95 lbs @ 8.017 IPS | Rebound: 75.04 lbs @ -7.998 IPS | Offset: 10.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-3 10ips.csv | Compression: -94.25 lbs @ 9.978 IPS | Rebound: 90.91 lbs @ -9.970 IPS | Offset: 11.39 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-3 1ips.csv | Compression: -24.18 lbs @ 1.008 IPS | Rebound: 24.01 lbs @ -1.002 IPS | Offset: 17.11 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-3 2ips.csv | Compression: -33.24 lbs @ 2.013 IPS | Rebound: 33.15 lbs @ -2.008 IPS | Offset: 17.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-3 4ips.csv | Compression: -46.87 lbs @ 4.019 IPS | Rebound: 49.52 lbs @ -4.007 IPS | Offset: 15.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-3 6ips.csv | Compression: -65.79 lbs @ 6.014 IPS | Rebound: 60.92 lbs @ -6.007 IPS | Offset: 17.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-3 8ips.csv | Compression: -81.00 lbs @ 8.015 IPS | Rebound: 76.13 lbs @ -8.085 IPS | Offset: 15.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-4 10ips.csv | Compression: -98.43 lbs @ 10.010 IPS | Rebound: 94.25 lbs @ -9.961 IPS | Offset: 11.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-4 1ips.csv | Compression: -25.29 lbs @ 1.003 IPS | Rebound: 26.40 lbs @ -1.003 IPS | Offset: 16.93 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-4 2ips.csv | Compression: -34.95 lbs @ 2.017 IPS | Rebound: 35.03 lbs @ -2.008 IPS | Offset: 17.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-4 4ips.csv | Compression: -49.00 lbs @ 4.018 IPS | Rebound: 53.02 lbs @ -4.010 IPS | Offset: 14.58 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-4 6ips.csv | Compression: -68.29 lbs @ 6.026 IPS | Rebound: 64.92 lbs @ -6.013 IPS | Offset: 16.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-4 8ips.csv | Compression: -80.36 lbs @ 8.015 IPS | Rebound: 83.35 lbs @ -8.052 IPS | Offset: 11.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-5 10ips.csv | Compression: -102.30 lbs @ 9.989 IPS | Rebound: 96.53 lbs @ -9.942 IPS | Offset: 11.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-5 1ips.csv | Compression: -26.74 lbs @ 1.009 IPS | Rebound: 27.77 lbs @ -1.004 IPS | Offset: 16.58 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-5 2ips.csv | Compression: -36.57 lbs @ 2.012 IPS | Rebound: 36.74 lbs @ -2.009 IPS | Offset: 17.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-5 4ips.csv | Compression: -51.55 lbs @ 4.040 IPS | Rebound: 55.86 lbs @ -4.005 IPS | Offset: 14.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-5 6ips.csv | Compression: -68.74 lbs @ 6.021 IPS | Rebound: 69.77 lbs @ -6.001 IPS | Offset: 14.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-5 8ips.csv | Compression: -86.17 lbs @ 8.015 IPS | Rebound: 82.84 lbs @ -8.020 IPS | Offset: 13.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-6 10ips.csv | Compression: -107.60 lbs @ 9.968 IPS | Rebound: 98.07 lbs @ -9.959 IPS | Offset: 12.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-6 1ips.csv | Compression: -28.33 lbs @ 1.006 IPS | Rebound: 29.01 lbs @ -1.005 IPS | Offset: 16.70 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-6 2ips.csv | Compression: -39.13 lbs @ 2.013 IPS | Rebound: 38.88 lbs @ -2.006 IPS | Offset: 17.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-6 4ips.csv | Compression: -54.07 lbs @ 4.034 IPS | Rebound: 58.64 lbs @ -4.007 IPS | Offset: 13.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-6 6ips.csv | Compression: -74.00 lbs @ 6.020 IPS | Rebound: 70.07 lbs @ -5.994 IPS | Offset: 16.05 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-6 8ips.csv | Compression: -89.25 lbs @ 8.022 IPS | Rebound: 86.00 lbs @ -7.996 IPS | Offset: 13.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-7 10ips.csv | Compression: -110.99 lbs @ 9.982 IPS | Rebound: 100.74 lbs @ -9.950 IPS | Offset: 12.79 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-7 1ips.csv | Compression: -30.25 lbs @ 1.011 IPS | Rebound: 30.25 lbs @ -1.002 IPS | Offset: 17.15 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-7 2ips.csv | Compression: -40.93 lbs @ 2.016 IPS | Rebound: 40.59 lbs @ -2.013 IPS | Offset: 17.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-7 4ips.csv | Compression: -56.59 lbs @ 4.030 IPS | Rebound: 61.16 lbs @ -4.000 IPS | Offset: 14.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-7 6ips.csv | Compression: -74.64 lbs @ 6.014 IPS | Rebound: 75.41 lbs @ -6.004 IPS | Offset: 13.95 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-7 8ips.csv | Compression: -92.79 lbs @ 8.009 IPS | Rebound: 87.75 lbs @ -7.974 IPS | Offset: 13.65 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-8 10ips.csv | Compression: -115.86 lbs @ 9.972 IPS | Rebound: 102.62 lbs @ -9.951 IPS | Offset: 13.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-8 1ips.csv | Compression: -31.49 lbs @ 1.008 IPS | Rebound: 31.91 lbs @ -0.997 IPS | Offset: 17.50 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-8 2ips.csv | Compression: -42.89 lbs @ 2.016 IPS | Rebound: 43.24 lbs @ -2.014 IPS | Offset: 17.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-8 4ips.csv | Compression: -59.96 lbs @ 4.034 IPS | Rebound: 63.25 lbs @ -4.007 IPS | Offset: 14.87 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-8 6ips.csv | Compression: -80.32 lbs @ 6.025 IPS | Rebound: 75.53 lbs @ -5.998 IPS | Offset: 16.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-8 8ips.csv | Compression: -99.42 lbs @ 8.029 IPS | Rebound: 88.22 lbs @ -7.995 IPS | Offset: 16.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-9 10ips.csv | Compression: -124.00 lbs @ 9.989 IPS | Rebound: 101.15 lbs @ -9.939 IPS | Offset: 1.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-9 1ips.csv | Compression: -32.68 lbs @ 1.008 IPS | Rebound: 33.28 lbs @ -0.999 IPS | Offset: 1.91 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-4-9 2ips.csv | Compression: -44.94 lbs @ 2.015 IPS | Rebound: 45.12 lbs @ -2.012 IPS | Offset: 2.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-9 4ips.csv | Compression: -62.42 lbs @ 4.025 IPS | Rebound: 64.81 lbs @ -4.006 IPS | Offset: -0.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-9 6ips.csv | Compression: -83.31 lbs @ 6.018 IPS | Rebound: 77.07 lbs @ -5.987 IPS | Offset: 0.93 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-4-9 8ips.csv | Compression: -103.60 lbs @ 8.033 IPS | Rebound: 90.19 lbs @ -8.027 IPS | Offset: 1.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-0 10ips.csv | Compression: -85.45 lbs @ 10.044 IPS | Rebound: 77.93 lbs @ -9.972 IPS | Offset: 14.05 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-0 1ips.csv | Compression: -19.44 lbs @ 1.009 IPS | Rebound: 20.12 lbs @ -1.001 IPS | Offset: 20.33 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-0 2ips.csv | Compression: -26.92 lbs @ 2.016 IPS | Rebound: 27.09 lbs @ -2.009 IPS | Offset: 22.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-0 4ips.csv | Compression: -40.48 lbs @ 4.018 IPS | Rebound: 40.01 lbs @ -4.006 IPS | Offset: 20.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-0 6ips.csv | Compression: -59.09 lbs @ 6.025 IPS | Rebound: 48.92 lbs @ -6.008 IPS | Offset: 21.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-0 8ips.csv | Compression: -71.28 lbs @ 8.025 IPS | Rebound: 64.32 lbs @ -7.990 IPS | Offset: 17.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-1 10ips.csv | Compression: -87.75 lbs @ 10.109 IPS | Rebound: 81.34 lbs @ -9.948 IPS | Offset: 10.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-1 1ips.csv | Compression: -19.65 lbs @ 1.003 IPS | Rebound: 19.65 lbs @ -1.000 IPS | Offset: 17.03 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-1 2ips.csv | Compression: -27.51 lbs @ 2.019 IPS | Rebound: 27.94 lbs @ -2.010 IPS | Offset: 18.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-1 4ips.csv | Compression: -41.61 lbs @ 4.031 IPS | Rebound: 41.53 lbs @ -4.011 IPS | Offset: 16.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-1 6ips.csv | Compression: -58.87 lbs @ 6.017 IPS | Rebound: 51.95 lbs @ -6.007 IPS | Offset: 16.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-1 8ips.csv | Compression: -75.75 lbs @ 8.019 IPS | Rebound: 63.44 lbs @ -7.998 IPS | Offset: 16.99 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-10 10ips.csv | Compression: -130.18 lbs @ 9.989 IPS | Rebound: 103.95 lbs @ -9.950 IPS | Offset: 13.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-10 1ips.csv | Compression: -34.39 lbs @ 1.008 IPS | Rebound: 34.48 lbs @ -1.001 IPS | Offset: 16.61 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-10 2ips.csv | Compression: -46.40 lbs @ 2.018 IPS | Rebound: 46.65 lbs @ -2.013 IPS | Offset: 16.14 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-10 4ips.csv | Compression: -66.39 lbs @ 4.016 IPS | Rebound: 65.45 lbs @ -4.002 IPS | Offset: 13.92 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-10 6ips.csv | Compression: -88.48 lbs @ 6.012 IPS | Rebound: 78.57 lbs @ -5.996 IPS | Offset: 14.99 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-10 8ips.csv | Compression: -107.70 lbs @ 8.018 IPS | Rebound: 94.12 lbs @ -8.077 IPS | Offset: 13.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-11 10ips.csv | Compression: -137.74 lbs @ 9.992 IPS | Rebound: 104.76 lbs @ -9.956 IPS | Offset: 15.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-11 1ips.csv | Compression: -36.27 lbs @ 1.010 IPS | Rebound: 36.27 lbs @ -0.999 IPS | Offset: 16.65 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-11 2ips.csv | Compression: -48.62 lbs @ 2.014 IPS | Rebound: 49.05 lbs @ -2.010 IPS | Offset: 16.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-11 4ips.csv | Compression: -69.55 lbs @ 4.011 IPS | Rebound: 67.67 lbs @ -4.003 IPS | Offset: 13.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-11 6ips.csv | Compression: -91.17 lbs @ 6.024 IPS | Rebound: 82.28 lbs @ -6.006 IPS | Offset: 13.36 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-11 8ips.csv | Compression: -113.32 lbs @ 8.031 IPS | Rebound: 95.51 lbs @ -8.017 IPS | Offset: 13.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-12 10ips.csv | Compression: -143.06 lbs @ 10.093 IPS | Rebound: 109.26 lbs @ -9.945 IPS | Offset: 14.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-12 1ips.csv | Compression: -38.19 lbs @ 1.002 IPS | Rebound: 38.19 lbs @ -0.999 IPS | Offset: 18.31 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-12 2ips.csv | Compression: -50.88 lbs @ 2.012 IPS | Rebound: 50.97 lbs @ -2.007 IPS | Offset: 17.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-12 4ips.csv | Compression: -72.84 lbs @ 4.037 IPS | Rebound: 69.08 lbs @ -4.003 IPS | Offset: 15.36 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-12 6ips.csv | Compression: -94.70 lbs @ 6.017 IPS | Rebound: 84.48 lbs @ -5.998 IPS | Offset: 14.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-12 8ips.csv | Compression: -117.08 lbs @ 8.011 IPS | Rebound: 97.73 lbs @ -8.055 IPS | Offset: 14.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-13 10ips.csv | Compression: -144.57 lbs @ 9.974 IPS | Rebound: 111.25 lbs @ -9.947 IPS | Offset: 14.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-13 1ips.csv | Compression: -39.26 lbs @ 1.003 IPS | Rebound: 40.37 lbs @ -1.003 IPS | Offset: 18.63 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-13 2ips.csv | Compression: -52.98 lbs @ 2.014 IPS | Rebound: 52.63 lbs @ -2.012 IPS | Offset: 17.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-13 4ips.csv | Compression: -75.15 lbs @ 4.031 IPS | Rebound: 70.62 lbs @ -4.009 IPS | Offset: 15.39 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-13 6ips.csv | Compression: -97.20 lbs @ 6.017 IPS | Rebound: 85.15 lbs @ -5.994 IPS | Offset: 14.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-13 8ips.csv | Compression: -120.61 lbs @ 8.021 IPS | Rebound: 98.05 lbs @ -7.991 IPS | Offset: 14.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-14 10ips.csv | Compression: -150.53 lbs @ 9.992 IPS | Rebound: 112.04 lbs @ -9.956 IPS | Offset: 18.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-14 1ips.csv | Compression: -41.40 lbs @ 1.004 IPS | Rebound: 41.66 lbs @ -1.003 IPS | Offset: 22.85 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-14 2ips.csv | Compression: -54.34 lbs @ 2.011 IPS | Rebound: 54.34 lbs @ -2.004 IPS | Offset: 21.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-14 4ips.csv | Compression: -77.35 lbs @ 4.041 IPS | Rebound: 72.27 lbs @ -4.000 IPS | Offset: 19.24 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-14 6ips.csv | Compression: -100.87 lbs @ 6.023 IPS | Rebound: 86.86 lbs @ -6.011 IPS | Offset: 18.58 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-14 8ips.csv | Compression: -125.86 lbs @ 8.008 IPS | Rebound: 98.78 lbs @ -8.022 IPS | Offset: 19.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-15 10ips.csv | Compression: -155.08 lbs @ 10.055 IPS | Rebound: 113.73 lbs @ -9.955 IPS | Offset: 14.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-15 1ips.csv | Compression: -42.30 lbs @ 1.001 IPS | Rebound: 42.72 lbs @ -1.004 IPS | Offset: 19.57 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-15 2ips.csv | Compression: -55.71 lbs @ 2.016 IPS | Rebound: 55.63 lbs @ -2.007 IPS | Offset: 17.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-15 4ips.csv | Compression: -79.10 lbs @ 4.031 IPS | Rebound: 73.33 lbs @ -4.013 IPS | Offset: 15.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-15 6ips.csv | Compression: -104.84 lbs @ 6.022 IPS | Rebound: 86.56 lbs @ -6.003 IPS | Offset: 16.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-15 8ips.csv | Compression: -129.66 lbs @ 8.001 IPS | Rebound: 98.73 lbs @ -7.981 IPS | Offset: 16.79 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-16 10ips.csv | Compression: -158.72 lbs @ 9.979 IPS | Rebound: 112.49 lbs @ -9.953 IPS | Offset: 17.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-16 1ips.csv | Compression: -43.45 lbs @ 1.005 IPS | Rebound: 43.36 lbs @ -1.005 IPS | Offset: 20.13 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-16 2ips.csv | Compression: -56.48 lbs @ 2.009 IPS | Rebound: 56.48 lbs @ -2.004 IPS | Offset: 18.12 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-16 4ips.csv | Compression: -80.85 lbs @ 4.016 IPS | Rebound: 74.32 lbs @ -4.012 IPS | Offset: 16.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-16 6ips.csv | Compression: -105.31 lbs @ 6.019 IPS | Rebound: 88.65 lbs @ -5.995 IPS | Offset: 15.43 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-16 8ips.csv | Compression: -130.39 lbs @ 8.020 IPS | Rebound: 101.68 lbs @ -7.988 IPS | Offset: 15.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-2 10ips.csv | Compression: -89.38 lbs @ 9.979 IPS | Rebound: 85.53 lbs @ -9.949 IPS | Offset: 9.21 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-2 1ips.csv | Compression: -20.51 lbs @ 1.008 IPS | Rebound: 21.62 lbs @ -1.002 IPS | Offset: 16.13 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-2 2ips.csv | Compression: -29.18 lbs @ 2.019 IPS | Rebound: 29.61 lbs @ -2.016 IPS | Offset: 17.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-2 4ips.csv | Compression: -43.56 lbs @ 4.023 IPS | Rebound: 43.77 lbs @ -4.013 IPS | Offset: 15.51 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-2 6ips.csv | Compression: -61.37 lbs @ 6.018 IPS | Rebound: 55.18 lbs @ -5.991 IPS | Offset: 15.81 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-2 8ips.csv | Compression: -79.93 lbs @ 8.028 IPS | Rebound: 66.09 lbs @ -7.999 IPS | Offset: 17.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-3 10ips.csv | Compression: -94.16 lbs @ 9.979 IPS | Rebound: 90.32 lbs @ -9.962 IPS | Offset: 10.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-3 1ips.csv | Compression: -22.00 lbs @ 1.007 IPS | Rebound: 22.60 lbs @ -1.002 IPS | Offset: 16.99 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-3 2ips.csv | Compression: -31.15 lbs @ 2.019 IPS | Rebound: 31.32 lbs @ -2.010 IPS | Offset: 17.93 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-3 4ips.csv | Compression: -45.84 lbs @ 4.016 IPS | Rebound: 46.87 lbs @ -4.004 IPS | Offset: 15.63 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-3 6ips.csv | Compression: -65.22 lbs @ 6.015 IPS | Rebound: 58.42 lbs @ -6.009 IPS | Offset: 17.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-3 8ips.csv | Compression: -78.55 lbs @ 8.010 IPS | Rebound: 76.97 lbs @ -8.095 IPS | Offset: 12.87 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-4 10ips.csv | Compression: -99.31 lbs @ 9.990 IPS | Rebound: 93.71 lbs @ -9.971 IPS | Offset: 9.81 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-4 1ips.csv | Compression: -23.75 lbs @ 1.007 IPS | Rebound: 24.27 lbs @ -0.997 IPS | Offset: 16.37 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-4 2ips.csv | Compression: -32.68 lbs @ 2.012 IPS | Rebound: 33.28 lbs @ -2.012 IPS | Offset: 17.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-4 4ips.csv | Compression: -48.53 lbs @ 4.031 IPS | Rebound: 50.33 lbs @ -4.004 IPS | Offset: 14.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-4 6ips.csv | Compression: -68.49 lbs @ 6.023 IPS | Rebound: 62.76 lbs @ -6.008 IPS | Offset: 16.24 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-4 8ips.csv | Compression: -80.06 lbs @ 8.013 IPS | Rebound: 82.28 lbs @ -8.049 IPS | Offset: 9.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-5 10ips.csv | Compression: -102.73 lbs @ 9.997 IPS | Rebound: 95.93 lbs @ -9.939 IPS | Offset: 10.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-5 1ips.csv | Compression: -24.86 lbs @ 1.004 IPS | Rebound: 25.46 lbs @ -1.000 IPS | Offset: 16.38 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-5 2ips.csv | Compression: -35.08 lbs @ 2.019 IPS | Rebound: 35.25 lbs @ -2.012 IPS | Offset: 16.94 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-5 4ips.csv | Compression: -51.12 lbs @ 4.039 IPS | Rebound: 53.21 lbs @ -4.011 IPS | Offset: 14.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-5 6ips.csv | Compression: -70.79 lbs @ 6.026 IPS | Rebound: 65.67 lbs @ -6.014 IPS | Offset: 16.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-5 8ips.csv | Compression: -90.12 lbs @ 8.012 IPS | Rebound: 77.52 lbs @ -7.990 IPS | Offset: 16.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-6 10ips.csv | Compression: -107.04 lbs @ 9.969 IPS | Rebound: 98.54 lbs @ -9.946 IPS | Offset: 10.07 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-6 1ips.csv | Compression: -26.70 lbs @ 1.004 IPS | Rebound: 27.39 lbs @ -1.003 IPS | Offset: 15.94 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-6 2ips.csv | Compression: -37.25 lbs @ 2.011 IPS | Rebound: 37.43 lbs @ -2.012 IPS | Offset: 16.33 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-6 4ips.csv | Compression: -53.72 lbs @ 4.025 IPS | Rebound: 56.33 lbs @ -4.007 IPS | Offset: 13.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-6 6ips.csv | Compression: -72.63 lbs @ 6.023 IPS | Rebound: 69.89 lbs @ -5.993 IPS | Offset: 13.76 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-6 8ips.csv | Compression: -91.60 lbs @ 8.020 IPS | Rebound: 83.65 lbs @ -8.032 IPS | Offset: 13.76 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-7 10ips.csv | Compression: -112.47 lbs @ 9.982 IPS | Rebound: 100.46 lbs @ -9.962 IPS | Offset: 10.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-7 1ips.csv | Compression: -28.28 lbs @ 1.005 IPS | Rebound: 28.80 lbs @ -1.002 IPS | Offset: 15.77 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-7 2ips.csv | Compression: -39.39 lbs @ 2.014 IPS | Rebound: 39.56 lbs @ -2.009 IPS | Offset: 16.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-7 4ips.csv | Compression: -57.27 lbs @ 4.031 IPS | Rebound: 58.94 lbs @ -4.007 IPS | Offset: 13.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-7 6ips.csv | Compression: -77.03 lbs @ 6.019 IPS | Rebound: 71.22 lbs @ -5.999 IPS | Offset: 15.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-7 8ips.csv | Compression: -95.87 lbs @ 8.010 IPS | Rebound: 85.28 lbs @ -8.057 IPS | Offset: 14.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-8 10ips.csv | Compression: -119.07 lbs @ 9.984 IPS | Rebound: 101.72 lbs @ -9.961 IPS | Offset: 12.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-8 1ips.csv | Compression: -30.08 lbs @ 1.007 IPS | Rebound: 29.31 lbs @ -1.005 IPS | Offset: 16.26 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-8 2ips.csv | Compression: -41.66 lbs @ 2.018 IPS | Rebound: 42.08 lbs @ -2.013 IPS | Offset: 16.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-8 4ips.csv | Compression: -59.94 lbs @ 4.031 IPS | Rebound: 61.65 lbs @ -4.006 IPS | Offset: 14.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-8 6ips.csv | Compression: -81.07 lbs @ 6.015 IPS | Rebound: 74.44 lbs @ -6.006 IPS | Offset: 15.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-8 8ips.csv | Compression: -99.46 lbs @ 8.017 IPS | Rebound: 89.55 lbs @ -8.010 IPS | Offset: 14.12 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-9 10ips.csv | Compression: -123.77 lbs @ 9.981 IPS | Rebound: 104.54 lbs @ -9.938 IPS | Offset: 11.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-9 1ips.csv | Compression: -31.91 lbs @ 1.004 IPS | Rebound: 33.20 lbs @ -0.999 IPS | Offset: 15.74 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-5-9 2ips.csv | Compression: -44.47 lbs @ 2.014 IPS | Rebound: 44.47 lbs @ -2.003 IPS | Offset: 16.43 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-9 4ips.csv | Compression: -63.49 lbs @ 4.014 IPS | Rebound: 64.17 lbs @ -4.010 IPS | Offset: 13.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-9 6ips.csv | Compression: -85.25 lbs @ 6.023 IPS | Rebound: 77.01 lbs @ -5.999 IPS | Offset: 15.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-5-9 8ips.csv | Compression: -106.51 lbs @ 8.023 IPS | Rebound: 89.16 lbs @ -8.003 IPS | Offset: 15.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-0 10ips.csv | Compression: -90.44 lbs @ 10.015 IPS | Rebound: 80.11 lbs @ -9.965 IPS | Offset: 7.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-0 1ips.csv | Compression: -18.54 lbs @ 1.007 IPS | Rebound: 18.11 lbs @ -1.004 IPS | Offset: 15.86 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-0 2ips.csv | Compression: -26.79 lbs @ 2.015 IPS | Rebound: 27.30 lbs @ -2.013 IPS | Offset: 18.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-0 4ips.csv | Compression: -43.53 lbs @ 4.020 IPS | Rebound: 39.35 lbs @ -4.014 IPS | Offset: 17.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-0 6ips.csv | Compression: -62.59 lbs @ 6.021 IPS | Rebound: 48.83 lbs @ -6.011 IPS | Offset: 17.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-0 8ips.csv | Compression: -75.90 lbs @ 8.018 IPS | Rebound: 65.69 lbs @ -8.064 IPS | Offset: 12.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-1 10ips.csv | Compression: -101.98 lbs @ 10.004 IPS | Rebound: 73.10 lbs @ -9.967 IPS | Offset: 17.39 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-1 1ips.csv | Compression: -18.71 lbs @ 1.009 IPS | Rebound: 20.59 lbs @ -1.000 IPS | Offset: 15.64 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-1 2ips.csv | Compression: -27.39 lbs @ 2.014 IPS | Rebound: 27.64 lbs @ -2.006 IPS | Offset: 17.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-1 4ips.csv | Compression: -44.35 lbs @ 4.042 IPS | Rebound: 40.50 lbs @ -4.007 IPS | Offset: 16.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-1 6ips.csv | Compression: -63.57 lbs @ 6.027 IPS | Rebound: 51.18 lbs @ -6.003 IPS | Offset: 16.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-1 8ips.csv | Compression: -73.63 lbs @ 8.001 IPS | Rebound: 71.11 lbs @ -8.045 IPS | Offset: 8.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-10 10ips.csv | Compression: -140.24 lbs @ 9.989 IPS | Rebound: 105.25 lbs @ -9.950 IPS | Offset: 14.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-10 1ips.csv | Compression: -34.86 lbs @ 1.009 IPS | Rebound: 34.09 lbs @ -1.001 IPS | Offset: 17.24 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-10 2ips.csv | Compression: -47.68 lbs @ 2.015 IPS | Rebound: 47.76 lbs @ -2.004 IPS | Offset: 16.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-10 4ips.csv | Compression: -69.72 lbs @ 4.023 IPS | Rebound: 67.16 lbs @ -4.008 IPS | Offset: 13.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-10 6ips.csv | Compression: -92.24 lbs @ 6.015 IPS | Rebound: 82.16 lbs @ -6.011 IPS | Offset: 13.09 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-10 8ips.csv | Compression: -117.15 lbs @ 8.005 IPS | Rebound: 92.45 lbs @ -7.996 IPS | Offset: 15.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-11 10ips.csv | Compression: -146.95 lbs @ 9.989 IPS | Rebound: 108.28 lbs @ -9.941 IPS | Offset: 14.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-11 1ips.csv | Compression: -36.78 lbs @ 1.005 IPS | Rebound: 36.96 lbs @ -1.002 IPS | Offset: 17.34 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-11 2ips.csv | Compression: -50.11 lbs @ 2.011 IPS | Rebound: 50.29 lbs @ -2.004 IPS | Offset: 16.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-11 4ips.csv | Compression: -73.65 lbs @ 4.034 IPS | Rebound: 69.21 lbs @ -4.013 IPS | Offset: 13.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-11 6ips.csv | Compression: -97.79 lbs @ 6.021 IPS | Rebound: 82.67 lbs @ -6.000 IPS | Offset: 14.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-11 8ips.csv | Compression: -122.57 lbs @ 8.010 IPS | Rebound: 95.23 lbs @ -7.994 IPS | Offset: 15.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-12 10ips.csv | Compression: -149.36 lbs @ 9.963 IPS | Rebound: 111.17 lbs @ -9.944 IPS | Offset: 12.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-12 1ips.csv | Compression: -38.84 lbs @ 1.006 IPS | Rebound: 38.75 lbs @ -1.001 IPS | Offset: 16.72 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-12 2ips.csv | Compression: -52.72 lbs @ 2.016 IPS | Rebound: 52.55 lbs @ -2.014 IPS | Offset: 15.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-12 4ips.csv | Compression: -76.13 lbs @ 4.034 IPS | Rebound: 70.92 lbs @ -4.012 IPS | Offset: 13.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-12 6ips.csv | Compression: -100.48 lbs @ 6.015 IPS | Rebound: 85.62 lbs @ -6.004 IPS | Offset: 12.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-12 8ips.csv | Compression: -126.87 lbs @ 8.006 IPS | Rebound: 97.52 lbs @ -8.032 IPS | Offset: 14.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-13 10ips.csv | Compression: -154.53 lbs @ 9.976 IPS | Rebound: 113.09 lbs @ -9.955 IPS | Offset: 12.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-13 1ips.csv | Compression: -40.42 lbs @ 1.009 IPS | Rebound: 40.93 lbs @ -0.998 IPS | Offset: 17.18 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-13 2ips.csv | Compression: -54.09 lbs @ 2.013 IPS | Rebound: 53.83 lbs @ -2.008 IPS | Offset: 15.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-13 4ips.csv | Compression: -78.70 lbs @ 4.019 IPS | Rebound: 72.20 lbs @ -4.006 IPS | Offset: 13.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-13 6ips.csv | Compression: -103.13 lbs @ 6.030 IPS | Rebound: 87.16 lbs @ -6.010 IPS | Offset: 12.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-13 8ips.csv | Compression: -130.69 lbs @ 8.014 IPS | Rebound: 97.96 lbs @ -7.979 IPS | Offset: 14.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-14 10ips.csv | Compression: -160.21 lbs @ 9.974 IPS | Rebound: 114.84 lbs @ -9.969 IPS | Offset: 0.31 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-14 1ips.csv | Compression: -42.42 lbs @ 1.005 IPS | Rebound: 42.51 lbs @ -1.001 IPS | Offset: 5.14 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-14 2ips.csv | Compression: -56.31 lbs @ 2.013 IPS | Rebound: 56.22 lbs @ -2.009 IPS | Offset: 3.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-14 4ips.csv | Compression: -81.28 lbs @ 4.011 IPS | Rebound: 74.15 lbs @ -4.008 IPS | Offset: 1.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-14 6ips.csv | Compression: -107.79 lbs @ 6.022 IPS | Rebound: 87.37 lbs @ -6.001 IPS | Offset: 1.81 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-14 8ips.csv | Compression: -132.80 lbs @ 8.013 IPS | Rebound: 102.77 lbs @ -8.007 IPS | Offset: 0.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-15 10ips.csv | Compression: -166.53 lbs @ 9.985 IPS | Rebound: 116.29 lbs @ -9.950 IPS | Offset: 13.12 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-15 1ips.csv | Compression: -44.00 lbs @ 1.003 IPS | Rebound: 43.24 lbs @ -1.002 IPS | Offset: 17.82 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-15 2ips.csv | Compression: -58.10 lbs @ 2.017 IPS | Rebound: 57.76 lbs @ -2.006 IPS | Offset: 15.43 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-15 4ips.csv | Compression: -84.16 lbs @ 4.012 IPS | Rebound: 75.88 lbs @ -4.005 IPS | Offset: 13.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-15 6ips.csv | Compression: -110.50 lbs @ 6.017 IPS | Rebound: 90.89 lbs @ -6.016 IPS | Offset: 12.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-15 8ips.csv | Compression: -139.55 lbs @ 8.005 IPS | Rebound: 102.51 lbs @ -8.063 IPS | Offset: 14.76 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-16 10ips.csv | Compression: -169.42 lbs @ 9.976 IPS | Rebound: 118.02 lbs @ -9.959 IPS | Offset: 12.00 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-16 1ips.csv | Compression: -44.52 lbs @ 1.004 IPS | Rebound: 42.81 lbs @ -1.005 IPS | Offset: 16.80 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-16 2ips.csv | Compression: -59.09 lbs @ 2.009 IPS | Rebound: 58.83 lbs @ -2.004 IPS | Offset: 14.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-16 4ips.csv | Compression: -86.04 lbs @ 4.015 IPS | Rebound: 76.39 lbs @ -4.007 IPS | Offset: 13.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-16 6ips.csv | Compression: -114.35 lbs @ 6.010 IPS | Rebound: 90.47 lbs @ -6.000 IPS | Offset: 13.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-16 8ips.csv | Compression: -142.27 lbs @ 8.007 IPS | Rebound: 102.62 lbs @ -7.998 IPS | Offset: 14.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-2 10ips.csv | Compression: -95.83 lbs @ 9.979 IPS | Rebound: 86.69 lbs @ -9.933 IPS | Offset: -7.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-2 1ips.csv | Compression: -20.76 lbs @ 1.007 IPS | Rebound: 20.85 lbs @ -1.003 IPS | Offset: 0.94 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-2 2ips.csv | Compression: -28.84 lbs @ 2.011 IPS | Rebound: 29.18 lbs @ -2.003 IPS | Offset: 1.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-2 4ips.csv | Compression: -45.76 lbs @ 4.017 IPS | Rebound: 43.36 lbs @ -4.016 IPS | Offset: 0.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-2 6ips.csv | Compression: -66.07 lbs @ 6.023 IPS | Rebound: 53.98 lbs @ -5.998 IPS | Offset: 1.39 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-2 8ips.csv | Compression: -76.22 lbs @ 8.001 IPS | Rebound: 75.19 lbs @ -7.993 IPS | Offset: -7.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-3 10ips.csv | Compression: -100.98 lbs @ 9.974 IPS | Rebound: 91.36 lbs @ -9.975 IPS | Offset: 7.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-3 1ips.csv | Compression: -22.09 lbs @ 1.006 IPS | Rebound: 22.52 lbs @ -1.004 IPS | Offset: 15.38 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-3 2ips.csv | Compression: -31.23 lbs @ 2.013 IPS | Rebound: 31.40 lbs @ -2.016 IPS | Offset: 15.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-3 4ips.csv | Compression: -48.28 lbs @ 4.018 IPS | Rebound: 46.74 lbs @ -4.005 IPS | Offset: 14.14 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-3 6ips.csv | Compression: -69.62 lbs @ 6.012 IPS | Rebound: 58.72 lbs @ -6.004 IPS | Offset: 15.57 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-3 8ips.csv | Compression: -84.31 lbs @ 8.007 IPS | Rebound: 77.26 lbs @ -8.085 IPS | Offset: 11.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-4 10ips.csv | Compression: -106.59 lbs @ 9.990 IPS | Rebound: 95.06 lbs @ -9.972 IPS | Offset: 8.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-4 1ips.csv | Compression: -23.84 lbs @ 1.012 IPS | Rebound: 23.58 lbs @ -1.000 IPS | Offset: 16.02 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-4 2ips.csv | Compression: -33.41 lbs @ 2.014 IPS | Rebound: 33.32 lbs @ -2.011 IPS | Offset: 16.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-4 4ips.csv | Compression: -51.40 lbs @ 4.046 IPS | Rebound: 50.37 lbs @ -4.002 IPS | Offset: 14.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-4 6ips.csv | Compression: -70.96 lbs @ 6.005 IPS | Rebound: 64.98 lbs @ -6.014 IPS | Offset: 14.01 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-4 8ips.csv | Compression: -91.26 lbs @ 8.010 IPS | Rebound: 76.99 lbs @ -7.987 IPS | Offset: 14.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-5 10ips.csv | Compression: -112.62 lbs @ 9.999 IPS | Rebound: 96.04 lbs @ -9.958 IPS | Offset: 10.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-5 1ips.csv | Compression: -25.04 lbs @ 1.002 IPS | Rebound: 25.72 lbs @ -1.001 IPS | Offset: 15.94 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-5 2ips.csv | Compression: -35.29 lbs @ 2.020 IPS | Rebound: 35.55 lbs @ -2.010 IPS | Offset: 15.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-5 4ips.csv | Compression: -53.92 lbs @ 4.038 IPS | Rebound: 53.23 lbs @ -4.010 IPS | Offset: 13.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-5 6ips.csv | Compression: -75.47 lbs @ 6.020 IPS | Rebound: 66.03 lbs @ -6.004 IPS | Offset: 15.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-5 8ips.csv | Compression: -94.93 lbs @ 8.010 IPS | Rebound: 80.75 lbs @ -8.015 IPS | Offset: 14.32 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-6 10ips.csv | Compression: -120.35 lbs @ 9.979 IPS | Rebound: 95.57 lbs @ -9.941 IPS | Offset: -2.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-6 1ips.csv | Compression: -26.79 lbs @ 1.004 IPS | Rebound: 27.81 lbs @ -1.004 IPS | Offset: -0.55 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-6 2ips.csv | Compression: -37.72 lbs @ 2.014 IPS | Rebound: 37.98 lbs @ -2.007 IPS | Offset: -0.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-6 4ips.csv | Compression: -56.69 lbs @ 4.019 IPS | Rebound: 56.78 lbs @ -4.015 IPS | Offset: -3.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-6 6ips.csv | Compression: -78.63 lbs @ 6.025 IPS | Rebound: 69.62 lbs @ -6.000 IPS | Offset: -1.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-6 8ips.csv | Compression: -94.25 lbs @ 8.015 IPS | Rebound: 88.95 lbs @ -8.040 IPS | Offset: -7.09 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-7 10ips.csv | Compression: -124.62 lbs @ 9.974 IPS | Rebound: 98.39 lbs @ -9.945 IPS | Offset: -1.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-7 1ips.csv | Compression: -28.75 lbs @ 1.005 IPS | Rebound: 29.61 lbs @ -1.006 IPS | Offset: 1.14 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-7 2ips.csv | Compression: -40.50 lbs @ 2.012 IPS | Rebound: 40.50 lbs @ -2.009 IPS | Offset: 0.59 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-7 4ips.csv | Compression: -60.13 lbs @ 4.028 IPS | Rebound: 60.00 lbs @ -4.012 IPS | Offset: -1.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-7 6ips.csv | Compression: -82.11 lbs @ 6.013 IPS | Rebound: 72.71 lbs @ -6.003 IPS | Offset: -0.44 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-7 8ips.csv | Compression: -101.85 lbs @ 8.011 IPS | Rebound: 87.92 lbs @ -8.064 IPS | Offset: -1.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-8 10ips.csv | Compression: -128.25 lbs @ 9.984 IPS | Rebound: 102.36 lbs @ -9.959 IPS | Offset: 12.07 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-8 1ips.csv | Compression: -30.89 lbs @ 1.008 IPS | Rebound: 31.06 lbs @ -1.004 IPS | Offset: 15.62 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-8 2ips.csv | Compression: -43.36 lbs @ 2.020 IPS | Rebound: 43.02 lbs @ -2.012 IPS | Offset: 15.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-8 4ips.csv | Compression: -62.74 lbs @ 4.017 IPS | Rebound: 62.70 lbs @ -4.010 IPS | Offset: 12.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-8 6ips.csv | Compression: -84.12 lbs @ 6.029 IPS | Rebound: 77.29 lbs @ -6.006 IPS | Offset: 12.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-8 8ips.csv | Compression: -108.43 lbs @ 8.020 IPS | Rebound: 88.69 lbs @ -8.050 IPS | Offset: 14.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-9 10ips.csv | Compression: -132.10 lbs @ 9.981 IPS | Rebound: 106.55 lbs @ -9.954 IPS | Offset: 11.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-9 1ips.csv | Compression: -32.85 lbs @ 1.012 IPS | Rebound: 32.77 lbs @ -1.000 IPS | Offset: 16.60 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-6-9 2ips.csv | Compression: -45.63 lbs @ 2.014 IPS | Rebound: 45.46 lbs @ -2.019 IPS | Offset: 15.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-9 4ips.csv | Compression: -66.01 lbs @ 4.014 IPS | Rebound: 65.15 lbs @ -4.012 IPS | Offset: 13.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-9 6ips.csv | Compression: -87.84 lbs @ 6.009 IPS | Rebound: 80.06 lbs @ -6.004 IPS | Offset: 12.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-6-9 8ips.csv | Compression: -109.11 lbs @ 8.009 IPS | Rebound: 93.82 lbs @ -7.979 IPS | Offset: 11.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-0 10ips.csv | Compression: -91.77 lbs @ 9.983 IPS | Rebound: 79.46 lbs @ -9.971 IPS | Offset: -3.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-0 1ips.csv | Compression: -19.35 lbs @ 1.006 IPS | Rebound: 20.46 lbs @ -1.000 IPS | Offset: 4.32 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-0 2ips.csv | Compression: -27.73 lbs @ 2.016 IPS | Rebound: 28.07 lbs @ -2.007 IPS | Offset: 5.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-0 4ips.csv | Compression: -44.41 lbs @ 4.026 IPS | Rebound: 39.92 lbs @ -4.008 IPS | Offset: 4.94 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-0 6ips.csv | Compression: -63.66 lbs @ 6.008 IPS | Rebound: 49.56 lbs @ -6.004 IPS | Offset: 5.30 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-0 8ips.csv | Compression: -73.08 lbs @ 8.024 IPS | Rebound: 69.02 lbs @ -8.002 IPS | Offset: -3.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-1 10ips.csv | Compression: -104.46 lbs @ 9.992 IPS | Rebound: 74.89 lbs @ -9.962 IPS | Offset: 17.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-1 1ips.csv | Compression: -20.68 lbs @ 1.004 IPS | Rebound: 20.51 lbs @ -0.999 IPS | Offset: 17.32 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-1 2ips.csv | Compression: -29.01 lbs @ 2.015 IPS | Rebound: 29.35 lbs @ -2.011 IPS | Offset: 18.14 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-1 4ips.csv | Compression: -46.74 lbs @ 4.021 IPS | Rebound: 41.53 lbs @ -4.002 IPS | Offset: 17.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-1 6ips.csv | Compression: -66.31 lbs @ 6.006 IPS | Rebound: 52.12 lbs @ -6.017 IPS | Offset: 17.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-1 8ips.csv | Compression: -79.89 lbs @ 8.011 IPS | Rebound: 68.87 lbs @ -8.076 IPS | Offset: 12.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-10 10ips.csv | Compression: -144.47 lbs @ 9.971 IPS | Rebound: 109.22 lbs @ -9.959 IPS | Offset: 11.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-10 1ips.csv | Compression: -35.97 lbs @ 1.003 IPS | Rebound: 35.63 lbs @ -1.002 IPS | Offset: 15.86 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-10 2ips.csv | Compression: -49.43 lbs @ 2.017 IPS | Rebound: 49.77 lbs @ -2.011 IPS | Offset: 14.54 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-10 4ips.csv | Compression: -73.65 lbs @ 4.016 IPS | Rebound: 68.02 lbs @ -4.003 IPS | Offset: 12.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-10 6ips.csv | Compression: -98.18 lbs @ 6.008 IPS | Rebound: 82.28 lbs @ -6.009 IPS | Offset: 13.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-10 8ips.csv | Compression: -120.52 lbs @ 7.997 IPS | Rebound: 97.62 lbs @ -7.995 IPS | Offset: 11.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-11 10ips.csv | Compression: -150.09 lbs @ 9.964 IPS | Rebound: 111.46 lbs @ -9.946 IPS | Offset: 13.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-11 1ips.csv | Compression: -37.60 lbs @ 1.004 IPS | Rebound: 38.19 lbs @ -1.001 IPS | Offset: 18.78 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-11 2ips.csv | Compression: -51.61 lbs @ 2.013 IPS | Rebound: 51.78 lbs @ -2.010 IPS | Offset: 17.15 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-11 4ips.csv | Compression: -76.65 lbs @ 4.038 IPS | Rebound: 70.66 lbs @ -4.016 IPS | Offset: 15.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-11 6ips.csv | Compression: -100.57 lbs @ 6.012 IPS | Rebound: 84.93 lbs @ -5.991 IPS | Offset: 14.50 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-11 8ips.csv | Compression: -125.22 lbs @ 8.003 IPS | Rebound: 99.50 lbs @ -8.040 IPS | Offset: 14.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-12 10ips.csv | Compression: -158.69 lbs @ 9.974 IPS | Rebound: 110.12 lbs @ -9.969 IPS | Offset: 15.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-12 1ips.csv | Compression: -39.52 lbs @ 1.007 IPS | Rebound: 39.78 lbs @ -0.999 IPS | Offset: 17.50 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-12 2ips.csv | Compression: -54.00 lbs @ 2.015 IPS | Rebound: 53.49 lbs @ -2.012 IPS | Offset: 15.58 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-12 4ips.csv | Compression: -78.27 lbs @ 4.013 IPS | Rebound: 71.77 lbs @ -4.006 IPS | Offset: 13.70 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-12 6ips.csv | Compression: -105.42 lbs @ 6.026 IPS | Rebound: 85.38 lbs @ -6.007 IPS | Offset: 14.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-12 8ips.csv | Compression: -129.49 lbs @ 8.020 IPS | Rebound: 101.30 lbs @ -8.067 IPS | Offset: 12.71 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-13 10ips.csv | Compression: -160.38 lbs @ 9.972 IPS | Rebound: 114.50 lbs @ -9.955 IPS | Offset: 10.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-13 1ips.csv | Compression: -41.31 lbs @ 1.007 IPS | Rebound: 41.74 lbs @ -1.000 IPS | Offset: 15.18 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-13 2ips.csv | Compression: -55.41 lbs @ 2.009 IPS | Rebound: 55.16 lbs @ -2.000 IPS | Offset: 13.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-13 4ips.csv | Compression: -81.54 lbs @ 4.019 IPS | Rebound: 73.89 lbs @ -4.010 IPS | Offset: 11.23 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-13 6ips.csv | Compression: -108.99 lbs @ 6.012 IPS | Rebound: 87.37 lbs @ -6.012 IPS | Offset: 12.11 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-13 8ips.csv | Compression: -133.49 lbs @ 8.006 IPS | Rebound: 102.94 lbs @ -8.004 IPS | Offset: 10.46 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-14 10ips.csv | Compression: -167.92 lbs @ 9.963 IPS | Rebound: 115.50 lbs @ -9.941 IPS | Offset: 13.62 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-14 1ips.csv | Compression: -43.19 lbs @ 1.004 IPS | Rebound: 43.88 lbs @ -0.998 IPS | Offset: 17.49 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-14 2ips.csv | Compression: -57.46 lbs @ 2.006 IPS | Rebound: 57.63 lbs @ -2.006 IPS | Offset: 14.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-14 4ips.csv | Compression: -84.81 lbs @ 4.029 IPS | Rebound: 75.58 lbs @ -4.006 IPS | Offset: 12.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-14 6ips.csv | Compression: -112.79 lbs @ 6.019 IPS | Rebound: 89.29 lbs @ -5.999 IPS | Offset: 13.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-14 8ips.csv | Compression: -138.17 lbs @ 8.004 IPS | Rebound: 103.90 lbs @ -7.997 IPS | Offset: 11.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-15 10ips.csv | Compression: -170.74 lbs @ 9.964 IPS | Rebound: 117.81 lbs @ -9.940 IPS | Offset: 12.03 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-15 1ips.csv | Compression: -44.39 lbs @ 1.006 IPS | Rebound: 44.99 lbs @ -1.000 IPS | Offset: 17.09 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-15 2ips.csv | Compression: -59.13 lbs @ 2.014 IPS | Rebound: 58.62 lbs @ -2.007 IPS | Offset: 14.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-15 4ips.csv | Compression: -86.96 lbs @ 4.022 IPS | Rebound: 76.92 lbs @ -4.015 IPS | Offset: 12.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-15 6ips.csv | Compression: -115.65 lbs @ 6.013 IPS | Rebound: 90.44 lbs @ -5.993 IPS | Offset: 13.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-15 8ips.csv | Compression: -142.44 lbs @ 8.018 IPS | Rebound: 105.10 lbs @ -8.005 IPS | Offset: 11.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-16 10ips.csv | Compression: -175.08 lbs @ 10.104 IPS | Rebound: 118.17 lbs @ -9.960 IPS | Offset: 14.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-16 1ips.csv | Compression: -44.26 lbs @ 1.006 IPS | Rebound: 44.35 lbs @ -1.002 IPS | Offset: 20.41 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-16 2ips.csv | Compression: -59.56 lbs @ 2.011 IPS | Rebound: 59.13 lbs @ -2.010 IPS | Offset: 17.68 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-16 4ips.csv | Compression: -86.73 lbs @ 4.016 IPS | Rebound: 77.07 lbs @ -4.000 IPS | Offset: 15.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-16 6ips.csv | Compression: -115.91 lbs @ 6.017 IPS | Rebound: 90.62 lbs @ -6.006 IPS | Offset: 16.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-16 8ips.csv | Compression: -142.48 lbs @ 8.005 IPS | Rebound: 105.14 lbs @ -7.990 IPS | Offset: 15.07 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-2 10ips.csv | Compression: -108.71 lbs @ 9.992 IPS | Rebound: 80.04 lbs @ -9.937 IPS | Offset: 16.09 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-2 1ips.csv | Compression: -21.83 lbs @ 1.005 IPS | Rebound: 22.34 lbs @ -1.004 IPS | Offset: 17.56 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-2 2ips.csv | Compression: -30.85 lbs @ 2.008 IPS | Rebound: 30.76 lbs @ -2.003 IPS | Offset: 17.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-2 4ips.csv | Compression: -48.30 lbs @ 4.047 IPS | Rebound: 45.01 lbs @ -4.013 IPS | Offset: 15.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-2 6ips.csv | Compression: -67.95 lbs @ 6.023 IPS | Rebound: 56.63 lbs @ -6.004 IPS | Offset: 15.75 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-2 8ips.csv | Compression: -80.64 lbs @ 8.005 IPS | Rebound: 75.38 lbs @ -7.996 IPS | Offset: 8.95 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-3 10ips.csv | Compression: -105.31 lbs @ 9.971 IPS | Rebound: 91.64 lbs @ -9.943 IPS | Offset: 8.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-3 1ips.csv | Compression: -23.28 lbs @ 1.008 IPS | Rebound: 23.80 lbs @ -1.002 IPS | Offset: 16.20 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-3 2ips.csv | Compression: -33.20 lbs @ 2.021 IPS | Rebound: 32.85 lbs @ -2.010 IPS | Offset: 16.20 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-3 4ips.csv | Compression: -50.84 lbs @ 4.021 IPS | Rebound: 48.62 lbs @ -4.017 IPS | Offset: 13.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-3 6ips.csv | Compression: -71.07 lbs @ 6.019 IPS | Rebound: 61.80 lbs @ -6.002 IPS | Offset: 13.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-3 8ips.csv | Compression: -88.50 lbs @ 8.013 IPS | Rebound: 77.26 lbs @ -7.999 IPS | Offset: 11.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-4 10ips.csv | Compression: -110.57 lbs @ 9.976 IPS | Rebound: 95.87 lbs @ -9.966 IPS | Offset: 8.34 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-4 1ips.csv | Compression: -24.91 lbs @ 1.010 IPS | Rebound: 25.33 lbs @ -1.003 IPS | Offset: 16.24 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-4 2ips.csv | Compression: -35.16 lbs @ 2.017 IPS | Rebound: 35.16 lbs @ -2.010 IPS | Offset: 15.81 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-4 4ips.csv | Compression: -53.30 lbs @ 4.016 IPS | Rebound: 51.97 lbs @ -4.001 IPS | Offset: 13.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-4 6ips.csv | Compression: -75.66 lbs @ 6.017 IPS | Rebound: 63.96 lbs @ -6.000 IPS | Offset: 15.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-4 8ips.csv | Compression: -95.02 lbs @ 8.011 IPS | Rebound: 79.38 lbs @ -8.103 IPS | Offset: 13.81 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-5 10ips.csv | Compression: -115.22 lbs @ 9.985 IPS | Rebound: 98.48 lbs @ -9.967 IPS | Offset: 9.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-5 1ips.csv | Compression: -26.32 lbs @ 1.005 IPS | Rebound: 26.66 lbs @ -1.001 IPS | Offset: 17.04 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-5 2ips.csv | Compression: -36.96 lbs @ 2.013 IPS | Rebound: 37.04 lbs @ -2.011 IPS | Offset: 16.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-5 4ips.csv | Compression: -56.03 lbs @ 4.025 IPS | Rebound: 55.05 lbs @ -3.998 IPS | Offset: 13.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-5 6ips.csv | Compression: -77.12 lbs @ 6.024 IPS | Rebound: 69.34 lbs @ -6.026 IPS | Offset: 13.92 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-5 8ips.csv | Compression: -93.86 lbs @ 8.017 IPS | Rebound: 87.45 lbs @ -8.068 IPS | Offset: 9.47 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-6 10ips.csv | Compression: -123.66 lbs @ 9.983 IPS | Rebound: 98.16 lbs @ -9.960 IPS | Offset: -3.35 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-6 1ips.csv | Compression: -28.41 lbs @ 1.009 IPS | Rebound: 28.07 lbs @ -1.002 IPS | Offset: 0.86 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-6 2ips.csv | Compression: -39.48 lbs @ 2.020 IPS | Rebound: 39.73 lbs @ -2.010 IPS | Offset: -0.04 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-6 4ips.csv | Compression: -58.85 lbs @ 4.011 IPS | Rebound: 58.98 lbs @ -4.018 IPS | Offset: -2.97 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-6 6ips.csv | Compression: -82.63 lbs @ 6.024 IPS | Rebound: 71.43 lbs @ -6.016 IPS | Offset: -0.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-6 8ips.csv | Compression: -104.27 lbs @ 8.018 IPS | Rebound: 83.12 lbs @ -7.992 IPS | Offset: -0.36 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-7 10ips.csv | Compression: -126.57 lbs @ 9.970 IPS | Rebound: 102.94 lbs @ -9.957 IPS | Offset: 4.99 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-7 1ips.csv | Compression: -30.16 lbs @ 1.004 IPS | Rebound: 30.42 lbs @ -1.002 IPS | Offset: 10.78 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-7 2ips.csv | Compression: -41.95 lbs @ 2.012 IPS | Rebound: 41.95 lbs @ -2.006 IPS | Offset: 9.84 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-7 4ips.csv | Compression: -63.10 lbs @ 4.013 IPS | Rebound: 60.37 lbs @ -4.006 IPS | Offset: 8.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-7 6ips.csv | Compression: -83.65 lbs @ 6.028 IPS | Rebound: 76.13 lbs @ -6.004 IPS | Offset: 6.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-7 8ips.csv | Compression: -104.91 lbs @ 8.015 IPS | Rebound: 89.83 lbs @ -7.999 IPS | Offset: 6.06 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-8 10ips.csv | Compression: -132.42 lbs @ 10.027 IPS | Rebound: 106.06 lbs @ -9.974 IPS | Offset: 9.88 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-8 1ips.csv | Compression: -32.17 lbs @ 1.005 IPS | Rebound: 31.74 lbs @ -1.003 IPS | Offset: 15.67 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-8 2ips.csv | Compression: -44.30 lbs @ 2.011 IPS | Rebound: 44.82 lbs @ -2.008 IPS | Offset: 14.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-8 4ips.csv | Compression: -65.58 lbs @ 4.030 IPS | Rebound: 64.81 lbs @ -4.010 IPS | Offset: 11.82 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-8 6ips.csv | Compression: -89.50 lbs @ 6.012 IPS | Rebound: 77.20 lbs @ -6.003 IPS | Offset: 13.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-8 8ips.csv | Compression: -108.73 lbs @ 8.017 IPS | Rebound: 94.72 lbs @ -8.064 IPS | Offset: 9.86 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-9 10ips.csv | Compression: -138.76 lbs @ 10.005 IPS | Rebound: 106.89 lbs @ -9.964 IPS | Offset: 11.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-9 1ips.csv | Compression: -33.71 lbs @ 1.003 IPS | Rebound: 34.05 lbs @ -0.997 IPS | Offset: 16.11 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-7-9 2ips.csv | Compression: -47.04 lbs @ 2.018 IPS | Rebound: 47.21 lbs @ -2.012 IPS | Offset: 15.08 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-9 4ips.csv | Compression: -68.91 lbs @ 4.013 IPS | Rebound: 66.52 lbs @ -4.012 IPS | Offset: 12.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-9 6ips.csv | Compression: -94.10 lbs @ 6.021 IPS | Rebound: 79.70 lbs @ -6.006 IPS | Offset: 13.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-7-9 8ips.csv | Compression: -114.95 lbs @ 7.998 IPS | Rebound: 94.57 lbs @ -7.985 IPS | Offset: 11.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-0 10ips.csv | Compression: -96.60 lbs @ 9.985 IPS | Rebound: 74.64 lbs @ -9.950 IPS | Offset: 12.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-0 1ips.csv | Compression: -18.88 lbs @ 1.007 IPS | Rebound: 19.91 lbs @ -1.003 IPS | Offset: 16.58 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-0 2ips.csv | Compression: -27.09 lbs @ 2.021 IPS | Rebound: 27.26 lbs @ -2.010 IPS | Offset: 18.29 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-0 4ips.csv | Compression: -43.34 lbs @ 4.030 IPS | Rebound: 40.57 lbs @ -4.001 IPS | Offset: 16.17 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-0 6ips.csv | Compression: -62.44 lbs @ 6.014 IPS | Rebound: 50.35 lbs @ -6.007 IPS | Offset: 16.47 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-0 8ips.csv | Compression: -73.23 lbs @ 8.015 IPS | Rebound: 69.04 lbs @ -8.054 IPS | Offset: 8.20 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-1 10ips.csv | Compression: -93.71 lbs @ 9.976 IPS | Rebound: 82.99 lbs @ -9.953 IPS | Offset: 7.44 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-1 1ips.csv | Compression: -19.35 lbs @ 1.012 IPS | Rebound: 20.12 lbs @ -1.005 IPS | Offset: 16.56 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-1 2ips.csv | Compression: -27.94 lbs @ 2.021 IPS | Rebound: 27.77 lbs @ -2.006 IPS | Offset: 17.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-1 4ips.csv | Compression: -44.22 lbs @ 4.042 IPS | Rebound: 41.31 lbs @ -4.008 IPS | Offset: 15.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-1 6ips.csv | Compression: -64.75 lbs @ 6.024 IPS | Rebound: 50.69 lbs @ -6.024 IPS | Offset: 17.52 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-1 8ips.csv | Compression: -74.04 lbs @ 8.001 IPS | Rebound: 72.07 lbs @ -8.063 IPS | Offset: 7.76 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-10 10ips.csv | Compression: -144.62 lbs @ 9.980 IPS | Rebound: 108.13 lbs @ -9.957 IPS | Offset: 11.92 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-10 1ips.csv | Compression: -34.69 lbs @ 1.004 IPS | Rebound: 35.29 lbs @ -1.003 IPS | Offset: 16.41 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-10 2ips.csv | Compression: -48.28 lbs @ 2.012 IPS | Rebound: 48.36 lbs @ -2.005 IPS | Offset: 15.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-10 4ips.csv | Compression: -71.60 lbs @ 4.023 IPS | Rebound: 67.93 lbs @ -4.012 IPS | Offset: 12.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-10 6ips.csv | Compression: -96.08 lbs @ 6.009 IPS | Rebound: 80.53 lbs @ -6.002 IPS | Offset: 13.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-10 8ips.csv | Compression: -120.44 lbs @ 7.995 IPS | Rebound: 94.38 lbs @ -8.050 IPS | Offset: 13.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-11 10ips.csv | Compression: -149.17 lbs @ 9.964 IPS | Rebound: 111.61 lbs @ -9.951 IPS | Offset: 10.98 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-11 1ips.csv | Compression: -37.30 lbs @ 1.003 IPS | Rebound: 37.47 lbs @ -1.000 IPS | Offset: 16.51 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-11 2ips.csv | Compression: -51.22 lbs @ 2.014 IPS | Rebound: 51.22 lbs @ -2.009 IPS | Offset: 14.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-11 4ips.csv | Compression: -75.79 lbs @ 4.044 IPS | Rebound: 70.66 lbs @ -4.012 IPS | Offset: 12.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-11 6ips.csv | Compression: -102.07 lbs @ 6.011 IPS | Rebound: 83.10 lbs @ -6.002 IPS | Offset: 13.87 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-11 8ips.csv | Compression: -127.02 lbs @ 8.005 IPS | Rebound: 96.08 lbs @ -8.005 IPS | Offset: 13.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-12 10ips.csv | Compression: -157.29 lbs @ 9.974 IPS | Rebound: 112.21 lbs @ -9.974 IPS | Offset: -3.55 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-12 1ips.csv | Compression: -39.09 lbs @ 1.007 IPS | Rebound: 39.43 lbs @ -1.002 IPS | Offset: 1.13 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-12 2ips.csv | Compression: -53.70 lbs @ 2.015 IPS | Rebound: 53.70 lbs @ -2.010 IPS | Offset: -0.66 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-12 4ips.csv | Compression: -79.29 lbs @ 4.033 IPS | Rebound: 72.80 lbs @ -4.013 IPS | Offset: -3.10 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-12 6ips.csv | Compression: -106.08 lbs @ 6.016 IPS | Rebound: 85.23 lbs @ -6.023 IPS | Offset: -1.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-12 8ips.csv | Compression: -129.96 lbs @ 8.006 IPS | Rebound: 100.14 lbs @ -7.997 IPS | Offset: -3.95 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-13 10ips.csv | Compression: -161.96 lbs @ 9.976 IPS | Rebound: 115.14 lbs @ -9.961 IPS | Offset: 11.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-13 1ips.csv | Compression: -40.89 lbs @ 1.006 IPS | Rebound: 41.23 lbs @ -1.002 IPS | Offset: 17.14 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-13 2ips.csv | Compression: -55.75 lbs @ 2.016 IPS | Rebound: 55.50 lbs @ -2.003 IPS | Offset: 14.83 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-13 4ips.csv | Compression: -82.22 lbs @ 4.010 IPS | Rebound: 73.21 lbs @ -4.008 IPS | Offset: 13.44 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-13 6ips.csv | Compression: -110.55 lbs @ 6.026 IPS | Rebound: 86.92 lbs @ -6.019 IPS | Offset: 13.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-13 8ips.csv | Compression: -137.31 lbs @ 7.995 IPS | Rebound: 99.54 lbs @ -7.984 IPS | Offset: 14.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-14 10ips.csv | Compression: -172.20 lbs @ 9.965 IPS | Rebound: 115.59 lbs @ -9.944 IPS | Offset: -8.93 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-14 1ips.csv | Compression: -43.24 lbs @ 1.008 IPS | Rebound: 43.49 lbs @ -1.001 IPS | Offset: -4.68 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-14 2ips.csv | Compression: -57.98 lbs @ 2.015 IPS | Rebound: 57.89 lbs @ -2.006 IPS | Offset: -7.71 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-14 4ips.csv | Compression: -85.28 lbs @ 4.010 IPS | Rebound: 76.13 lbs @ -4.013 IPS | Offset: -9.64 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-14 6ips.csv | Compression: -114.58 lbs @ 6.020 IPS | Rebound: 89.38 lbs @ -5.995 IPS | Offset: -8.87 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-14 8ips.csv | Compression: -141.50 lbs @ 8.010 IPS | Rebound: 104.07 lbs @ -7.992 IPS | Offset: -10.49 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-15 10ips.csv | Compression: -177.22 lbs @ 9.963 IPS | Rebound: 118.68 lbs @ -9.956 IPS | Offset: 5.95 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-15 1ips.csv | Compression: -44.94 lbs @ 1.008 IPS | Rebound: 44.52 lbs @ -1.001 IPS | Offset: 11.59 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-15 2ips.csv | Compression: -59.51 lbs @ 2.018 IPS | Rebound: 59.43 lbs @ -2.010 IPS | Offset: 8.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-15 4ips.csv | Compression: -88.35 lbs @ 4.019 IPS | Rebound: 77.76 lbs @ -4.016 IPS | Offset: 6.37 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-15 6ips.csv | Compression: -118.21 lbs @ 6.006 IPS | Rebound: 90.53 lbs @ -6.012 IPS | Offset: 7.27 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-15 8ips.csv | Compression: -147.84 lbs @ 8.007 IPS | Rebound: 104.39 lbs @ -8.025 IPS | Offset: 7.51 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-16 10ips.csv | Compression: -177.79 lbs @ 9.978 IPS | Rebound: 118.79 lbs @ -9.982 IPS | Offset: 12.43 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-16 1ips.csv | Compression: -44.65 lbs @ 1.010 IPS | Rebound: 44.22 lbs @ -0.999 IPS | Offset: 17.96 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-16 2ips.csv | Compression: -60.07 lbs @ 2.014 IPS | Rebound: 59.64 lbs @ -2.010 IPS | Offset: 14.92 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-16 4ips.csv | Compression: -88.69 lbs @ 4.012 IPS | Rebound: 77.76 lbs @ -4.005 IPS | Offset: 13.13 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-16 6ips.csv | Compression: -119.15 lbs @ 6.021 IPS | Rebound: 90.44 lbs @ -6.009 IPS | Offset: 13.94 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-16 8ips.csv | Compression: -146.41 lbs @ 8.002 IPS | Rebound: 105.40 lbs @ -7.984 IPS | Offset: 12.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-2 10ips.csv | Compression: -99.65 lbs @ 10.042 IPS | Rebound: 86.45 lbs @ -9.948 IPS | Offset: -6.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-2 1ips.csv | Compression: -20.21 lbs @ 1.004 IPS | Rebound: 21.32 lbs @ -1.005 IPS | Offset: 1.87 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-2 2ips.csv | Compression: -29.48 lbs @ 2.016 IPS | Rebound: 29.56 lbs @ -2.007 IPS | Offset: 2.77 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-2 4ips.csv | Compression: -45.93 lbs @ 4.016 IPS | Rebound: 43.88 lbs @ -4.013 IPS | Offset: 0.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-2 6ips.csv | Compression: -67.05 lbs @ 6.024 IPS | Rebound: 54.54 lbs @ -6.010 IPS | Offset: 2.24 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-2 8ips.csv | Compression: -82.11 lbs @ 8.029 IPS | Rebound: 71.01 lbs @ -7.998 IPS | Offset: -2.78 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-3 10ips.csv | Compression: -104.97 lbs @ 10.075 IPS | Rebound: 91.64 lbs @ -9.949 IPS | Offset: 9.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-3 1ips.csv | Compression: -21.66 lbs @ 1.002 IPS | Rebound: 22.26 lbs @ -0.998 IPS | Offset: 18.07 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-3 2ips.csv | Compression: -30.97 lbs @ 2.015 IPS | Rebound: 31.40 lbs @ -2.008 IPS | Offset: 18.41 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-3 4ips.csv | Compression: -48.45 lbs @ 4.035 IPS | Rebound: 47.08 lbs @ -4.010 IPS | Offset: 15.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-3 6ips.csv | Compression: -68.66 lbs @ 6.017 IPS | Rebound: 60.54 lbs @ -6.007 IPS | Offset: 16.19 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-3 8ips.csv | Compression: -85.55 lbs @ 8.010 IPS | Rebound: 75.94 lbs @ -8.004 IPS | Offset: 12.92 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-4 10ips.csv | Compression: -112.15 lbs @ 9.967 IPS | Rebound: 91.64 lbs @ -9.964 IPS | Offset: 15.14 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-4 1ips.csv | Compression: -23.45 lbs @ 1.005 IPS | Rebound: 23.71 lbs @ -1.003 IPS | Offset: 20.26 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-4 2ips.csv | Compression: -33.54 lbs @ 2.012 IPS | Rebound: 33.37 lbs @ -2.011 IPS | Offset: 20.18 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-4 4ips.csv | Compression: -51.18 lbs @ 4.020 IPS | Rebound: 50.67 lbs @ -4.002 IPS | Offset: 17.40 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-4 6ips.csv | Compression: -72.07 lbs @ 6.020 IPS | Rebound: 64.30 lbs @ -6.005 IPS | Offset: 17.53 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-4 8ips.csv | Compression: -93.99 lbs @ 8.011 IPS | Rebound: 76.73 lbs @ -8.040 IPS | Offset: 18.60 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-5 10ips.csv | Compression: -114.54 lbs @ 9.987 IPS | Rebound: 98.39 lbs @ -9.978 IPS | Offset: 8.48 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-5 1ips.csv | Compression: -25.04 lbs @ 1.006 IPS | Rebound: 25.80 lbs @ -1.003 IPS | Offset: 16.64 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-5 2ips.csv | Compression: -35.37 lbs @ 2.011 IPS | Rebound: 35.72 lbs @ -2.009 IPS | Offset: 16.38 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-5 4ips.csv | Compression: -54.64 lbs @ 4.040 IPS | Rebound: 53.87 lbs @ -4.015 IPS | Offset: 13.69 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-5 6ips.csv | Compression: -77.35 lbs @ 6.020 IPS | Rebound: 66.11 lbs @ -6.014 IPS | Offset: 15.72 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-5 8ips.csv | Compression: -98.69 lbs @ 8.000 IPS | Rebound: 78.61 lbs @ -7.986 IPS | Offset: 15.95 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-6 10ips.csv | Compression: -120.95 lbs @ 10.089 IPS | Rebound: 100.70 lbs @ -9.952 IPS | Offset: 8.56 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-6 1ips.csv | Compression: -27.21 lbs @ 1.003 IPS | Rebound: 27.13 lbs @ -0.999 IPS | Offset: 16.50 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-6 2ips.csv | Compression: -38.15 lbs @ 2.018 IPS | Rebound: 38.07 lbs @ -2.011 IPS | Offset: 15.90 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-6 4ips.csv | Compression: -58.23 lbs @ 4.013 IPS | Rebound: 55.75 lbs @ -4.011 IPS | Offset: 14.28 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-6 6ips.csv | Compression: -80.92 lbs @ 6.025 IPS | Rebound: 69.55 lbs @ -6.006 IPS | Offset: 15.26 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-6 8ips.csv | Compression: -96.64 lbs @ 8.023 IPS | Rebound: 88.27 lbs @ -7.991 IPS | Offset: 8.85 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-7 10ips.csv | Compression: -127.27 lbs @ 9.974 IPS | Rebound: 100.53 lbs @ -9.953 IPS | Offset: 12.22 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-7 1ips.csv | Compression: -28.84 lbs @ 1.003 IPS | Rebound: 29.44 lbs @ -1.004 IPS | Offset: 16.66 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-7 2ips.csv | Compression: -40.50 lbs @ 2.019 IPS | Rebound: 40.50 lbs @ -2.008 IPS | Offset: 16.02 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-7 4ips.csv | Compression: -60.35 lbs @ 4.026 IPS | Rebound: 60.56 lbs @ -4.010 IPS | Offset: 12.96 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-7 6ips.csv | Compression: -83.61 lbs @ 6.009 IPS | Rebound: 72.76 lbs @ -5.992 IPS | Offset: 14.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-7 8ips.csv | Compression: -101.64 lbs @ 8.008 IPS | Rebound: 90.36 lbs @ -7.996 IPS | Offset: 9.91 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-8 10ips.csv | Compression: -135.73 lbs @ 9.978 IPS | Rebound: 100.44 lbs @ -9.978 IPS | Offset: 20.21 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-8 1ips.csv | Compression: -30.38 lbs @ 1.007 IPS | Rebound: 30.80 lbs @ -0.999 IPS | Offset: 21.74 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-8 2ips.csv | Compression: -43.28 lbs @ 2.010 IPS | Rebound: 43.11 lbs @ -2.015 IPS | Offset: 20.80 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-8 4ips.csv | Compression: -63.36 lbs @ 4.013 IPS | Rebound: 63.27 lbs @ -3.998 IPS | Offset: 17.73 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-8 6ips.csv | Compression: -87.86 lbs @ 6.026 IPS | Rebound: 75.51 lbs @ -6.002 IPS | Offset: 19.67 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-8 8ips.csv | Compression: -106.51 lbs @ 8.015 IPS | Rebound: 92.75 lbs @ -7.982 IPS | Offset: 15.34 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-9 10ips.csv | Compression: -136.29 lbs @ 9.973 IPS | Rebound: 107.15 lbs @ -9.953 IPS | Offset: 9.36 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-9 1ips.csv | Compression: -32.90 lbs @ 1.007 IPS | Rebound: 32.98 lbs @ -1.003 IPS | Offset: 15.68 lbs | Reference: +/-1.0 IPS
+PROCESSED | F3-8-9 2ips.csv | Compression: -46.10 lbs @ 2.016 IPS | Rebound: 45.50 lbs @ -2.004 IPS | Offset: 14.61 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-9 4ips.csv | Compression: -68.96 lbs @ 4.014 IPS | Rebound: 64.51 lbs @ -4.014 IPS | Offset: 13.20 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-9 6ips.csv | Compression: -89.80 lbs @ 6.016 IPS | Rebound: 80.92 lbs @ -6.010 IPS | Offset: 10.89 lbs | Reference: +/-2.0 IPS
+PROCESSED | F3-8-9 8ips.csv | Compression: -114.63 lbs @ 7.996 IPS | Rebound: 92.07 lbs @ -7.991 IPS | Offset: 12.39 lbs | Reference: +/-2.0 IPS
