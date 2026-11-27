@@ -1,32 +1,4 @@
 
-"""
-MODEL_EVAL_VIEWER.py
-
-Displays compression and rebound PVP data on one shared graph.
-
-Compression:
-    Positive velocity side
-    Independent quadratic regression through (0, 0)
-
-Rebound:
-    Negative velocity side
-    Independent quadratic regression through (0, 0)
-
-Expected NPZ keys:
-    compression_pvp
-    rebound_pvp
-    compression_velocity
-    rebound_velocity
-    valve_settings
-    test_speeds
-
-Expected valve_settings format:
-    [LS clicks, HS clicks]
-
-Expected PVP array shape:
-    [Valve Configuration, Test Speed]
-"""
-
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
@@ -34,7 +6,6 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from matplotlib.figure import Figure
 
 
 # ============================================================
@@ -46,8 +17,8 @@ WINDOW_SIZE = "1500x900"
 COMPRESSION_COLOR = "#2878C8"
 REBOUND_COLOR = "#E28B32"
 
-GRAPH_BACKGROUND = "#FFFFFF"
 WINDOW_BACKGROUND = "#F2F3F5"
+GRAPH_BACKGROUND = "#FFFFFF"
 TEXT_COLOR = "#30343B"
 GRID_COLOR = "#D9DDE3"
 
@@ -55,7 +26,7 @@ GRAPH_POINTS = 300
 
 
 # ============================================================
-# MAIN VIEWER
+# MODEL EVALUATION VIEWER
 # ============================================================
 
 class ModelEvalViewer:
@@ -63,12 +34,17 @@ class ModelEvalViewer:
     def __init__(self, root):
 
         self.root = root
-        self.root.title("MODEL EVAL - PVP Viewer")
+        self.root.title("MODEL EVAL Viewer")
         self.root.geometry(WINDOW_SIZE)
-        self.root.minsize(1100, 700)
         self.root.configure(bg=WINDOW_BACKGROUND)
 
-        # Data
+        # ----------------------------------------------------
+        # DATA
+        # ----------------------------------------------------
+
+        self.data = None
+        self.current_file = None
+
         self.compression_pvp = None
         self.rebound_pvp = None
 
@@ -78,32 +54,32 @@ class ModelEvalViewer:
         self.valve_settings = None
         self.test_speeds = None
 
-        self.shock_model = ""
-        self.shock_number = ""
+        self.fixed_y_limits = None
 
-        self.available_hs = []
-        self.available_ls = []
+        # ----------------------------------------------------
+        # DISPLAY SETTINGS
+        # ----------------------------------------------------
 
-        self.current_file = None
+        self.display_mode = tk.StringVar(value="Regression")
 
-        # Dropdown variables
-        self.comp_hs_var = tk.StringVar()
-        self.comp_ls_var = tk.StringVar()
+        self.compression_ls = tk.StringVar()
+        self.compression_hs = tk.StringVar()
 
-        self.reb_hs_var = tk.StringVar()
-        self.reb_ls_var = tk.StringVar()
+        self.rebound_ls = tk.StringVar()
+        self.rebound_hs = tk.StringVar()
 
-        # Configure styling
-        self.configure_styles()
+        # ----------------------------------------------------
+        # INITIALIZE UI
+        # ----------------------------------------------------
 
-        # Build interface
-        self.build_interface()
+        self.setup_style()
+        self.create_widgets()
 
     # ========================================================
-    # STYLING
+    # STYLE
     # ========================================================
 
-    def configure_styles(self):
+    def setup_style(self):
 
         style = ttk.Style()
 
@@ -122,342 +98,201 @@ class ModelEvalViewer:
         )
 
         style.configure(
-            "Title.TLabel",
+            "Header.TLabel",
             background=WINDOW_BACKGROUND,
             foreground=TEXT_COLOR,
-            font=("Segoe UI", 17, "bold")
+            font=("Segoe UI", 16, "bold")
         )
 
         style.configure(
             "Section.TLabel",
             background=WINDOW_BACKGROUND,
             foreground=TEXT_COLOR,
-            font=("Segoe UI", 12, "bold")
+            font=("Segoe UI", 11, "bold")
         )
 
         style.configure(
             "TButton",
             font=("Segoe UI", 10),
-            padding=6
+            padding=(10, 5)
         )
 
         style.configure(
             "TCombobox",
             font=("Segoe UI", 10),
-            padding=5,
-            fieldbackground="#FFFFFF",
-            background="#FFFFFF"
-        )
-
-        style.configure(
-            "TLabelframe",
-            background=WINDOW_BACKGROUND
-        )
-
-        style.configure(
-            "TLabelframe.Label",
-            background=WINDOW_BACKGROUND,
-            foreground=TEXT_COLOR,
-            font=("Segoe UI", 11, "bold")
+            padding=4
         )
 
     # ========================================================
-    # INTERFACE
+    # UI CREATION
     # ========================================================
 
-    def build_interface(self):
+    def create_widgets(self):
 
         # ----------------------------------------------------
         # TOP BAR
         # ----------------------------------------------------
 
-        top_frame = ttk.Frame(self.root, padding=(15, 12))
-        top_frame.pack(fill=tk.X)
+        top_frame = ttk.Frame(self.root)
+        top_frame.pack(fill="x", padx=15, pady=(12, 5))
 
         title = ttk.Label(
             top_frame,
-            text="MODEL EVAL - PVP Viewer",
-            style="Title.TLabel"
+            text="MODEL EVAL VIEWER",
+            style="Header.TLabel"
         )
-
-        title.pack(side=tk.LEFT)
+        title.pack(side="left")
 
         self.file_label = ttk.Label(
             top_frame,
             text="No file loaded"
         )
-
-        self.file_label.pack(side=tk.LEFT, padx=25)
+        self.file_label.pack(side="left", padx=25)
 
         load_button = ttk.Button(
             top_frame,
-            text="Load NPZ File",
+            text="Load File",
             command=self.load_file
         )
-
-        load_button.pack(side=tk.RIGHT)
-
-        # ----------------------------------------------------
-        # MAIN CONTENT
-        # ----------------------------------------------------
-
-        main_frame = ttk.Frame(self.root, padding=(12, 5))
-        main_frame.pack(fill=tk.BOTH, expand=True)
-
-        main_frame.columnconfigure(0, weight=5)
-        main_frame.columnconfigure(1, weight=1)
-        main_frame.rowconfigure(0, weight=1)
+        load_button.pack(side="right")
 
         # ----------------------------------------------------
-        # GRAPH FRAME
+        # CONTROL PANEL
         # ----------------------------------------------------
 
-        graph_frame = ttk.Frame(main_frame)
-        graph_frame.grid(
-            row=0,
-            column=0,
-            sticky="nsew",
-            padx=(0, 10)
-        )
-
-        self.figure = Figure(
-            figsize=(10, 8),
-            dpi=100,
-            facecolor=GRAPH_BACKGROUND
-        )
-
-        self.ax = self.figure.add_subplot(111)
-
-        self.configure_graph()
-
-        self.canvas = FigureCanvasTkAgg(
-            self.figure,
-            master=graph_frame
-        )
-
-        self.canvas_widget = self.canvas.get_tk_widget()
-
-        self.canvas_widget.pack(
-            fill=tk.BOTH,
-            expand=True
-        )
-
-        # ----------------------------------------------------
-        # CONTROL FRAME
-        # ----------------------------------------------------
-
-        control_frame = ttk.Frame(
-            main_frame,
-            padding=(8, 5)
-        )
-
-        control_frame.grid(
-            row=0,
-            column=1,
-            sticky="nsew"
-        )
-
-        control_frame.columnconfigure(0, weight=1)
+        control_frame = ttk.Frame(self.root)
+        control_frame.pack(fill="x", padx=15, pady=10)
 
         # Compression controls
-        self.build_direction_controls(
-            control_frame,
-            "COMPRESSION",
-            COMPRESSION_COLOR,
-            self.comp_hs_var,
-            self.comp_ls_var,
-            0
+
+        compression_frame = ttk.Frame(control_frame)
+        compression_frame.pack(side="left", padx=(0, 35))
+
+        ttk.Label(
+            compression_frame,
+            text="COMPRESSION",
+            style="Section.TLabel"
+        ).grid(row=0, column=0, columnspan=4, sticky="w", pady=(0, 5))
+
+        ttk.Label(
+            compression_frame,
+            text="LS"
+        ).grid(row=1, column=0, padx=(0, 5))
+
+        self.compression_ls_dropdown = ttk.Combobox(
+            compression_frame,
+            textvariable=self.compression_ls,
+            state="readonly",
+            width=6
+        )
+        self.compression_ls_dropdown.grid(row=1, column=1, padx=(0, 12))
+        self.compression_ls_dropdown.bind(
+            "<<ComboboxSelected>>",
+            lambda event: self.update_graph()
+        )
+
+        ttk.Label(
+            compression_frame,
+            text="HS"
+        ).grid(row=1, column=2, padx=(0, 5))
+
+        self.compression_hs_dropdown = ttk.Combobox(
+            compression_frame,
+            textvariable=self.compression_hs,
+            state="readonly",
+            width=6
+        )
+        self.compression_hs_dropdown.grid(row=1, column=3)
+        self.compression_hs_dropdown.bind(
+            "<<ComboboxSelected>>",
+            lambda event: self.update_graph()
         )
 
         # Rebound controls
-        self.build_direction_controls(
-            control_frame,
-            "REBOUND",
-            REBOUND_COLOR,
-            self.reb_hs_var,
-            self.reb_ls_var,
-            1
+
+        rebound_frame = ttk.Frame(control_frame)
+        rebound_frame.pack(side="left", padx=(0, 35))
+
+        ttk.Label(
+            rebound_frame,
+            text="REBOUND",
+            style="Section.TLabel"
+        ).grid(row=0, column=0, columnspan=4, sticky="w", pady=(0, 5))
+
+        ttk.Label(
+            rebound_frame,
+            text="LS"
+        ).grid(row=1, column=0, padx=(0, 5))
+
+        self.rebound_ls_dropdown = ttk.Combobox(
+            rebound_frame,
+            textvariable=self.rebound_ls,
+            state="readonly",
+            width=6
         )
-
-        # ----------------------------------------------------
-        # INFORMATION
-        # ----------------------------------------------------
-
-        info_frame = ttk.LabelFrame(
-            control_frame,
-            text="Model Information",
-            padding=10
-        )
-
-        info_frame.grid(
-            row=2,
-            column=0,
-            sticky="ew",
-            pady=(20, 0)
-        )
-
-        self.info_label = ttk.Label(
-            info_frame,
-            text="Load an NPZ file to begin.",
-            justify=tk.LEFT,
-            wraplength=220
-        )
-
-        self.info_label.pack(
-            anchor=tk.W,
-            fill=tk.X
-        )
-
-    # ========================================================
-    # DIRECTION CONTROLS
-    # ========================================================
-
-    def build_direction_controls(
-        self,
-        parent,
-        title,
-        color,
-        hs_variable,
-        ls_variable,
-        row
-    ):
-
-        frame = ttk.LabelFrame(
-            parent,
-            text=title,
-            padding=12
-        )
-
-        frame.grid(
-            row=row,
-            column=0,
-            sticky="ew",
-            pady=(5, 10)
-        )
-
-        frame.columnconfigure(0, weight=1)
-
-        title_label = tk.Label(
-            frame,
-            text=title,
-            bg=WINDOW_BACKGROUND,
-            fg=color,
-            font=("Segoe UI", 13, "bold")
-        )
-
-        title_label.grid(
-            row=0,
-            column=0,
-            sticky="w",
-            pady=(0, 12)
+        self.rebound_ls_dropdown.grid(row=1, column=1, padx=(0, 12))
+        self.rebound_ls_dropdown.bind(
+            "<<ComboboxSelected>>",
+            lambda event: self.update_graph()
         )
 
         ttk.Label(
-            frame,
-            text="High Speed (clicks)"
-        ).grid(
-            row=1,
-            column=0,
-            sticky="w"
-        )
+            rebound_frame,
+            text="HS"
+        ).grid(row=1, column=2, padx=(0, 5))
 
-        hs_dropdown = ttk.Combobox(
-            frame,
-            textvariable=hs_variable,
+        self.rebound_hs_dropdown = ttk.Combobox(
+            rebound_frame,
+            textvariable=self.rebound_hs,
             state="readonly",
-            width=15
+            width=6
+        )
+        self.rebound_hs_dropdown.grid(row=1, column=3)
+        self.rebound_hs_dropdown.bind(
+            "<<ComboboxSelected>>",
+            lambda event: self.update_graph()
         )
 
-        hs_dropdown.grid(
-            row=2,
-            column=0,
-            sticky="ew",
-            pady=(3, 10)
-        )
+        # Display mode
+
+        mode_frame = ttk.Frame(control_frame)
+        mode_frame.pack(side="right")
 
         ttk.Label(
-            frame,
-            text="Low Speed (clicks)"
-        ).grid(
-            row=3,
-            column=0,
-            sticky="w"
-        )
+            mode_frame,
+            text="Display:"
+        ).pack(side="left", padx=(0, 6))
 
-        ls_dropdown = ttk.Combobox(
-            frame,
-            textvariable=ls_variable,
+        self.display_dropdown = ttk.Combobox(
+            mode_frame,
+            textvariable=self.display_mode,
+            values=["Regression", "Connect Points"],
             state="readonly",
             width=15
         )
+        self.display_dropdown.pack(side="left")
 
-        ls_dropdown.grid(
-            row=4,
-            column=0,
-            sticky="ew",
-            pady=(3, 5)
+        self.display_dropdown.bind(
+            "<<ComboboxSelected>>",
+            lambda event: self.update_graph()
         )
 
-        # Store dropdown references
-        if title == "COMPRESSION":
+        # ----------------------------------------------------
+        # GRAPH
+        # ----------------------------------------------------
 
-            self.comp_hs_dropdown = hs_dropdown
-            self.comp_ls_dropdown = ls_dropdown
+        graph_frame = ttk.Frame(self.root)
+        graph_frame.pack(
+            fill="both",
+            expand=True,
+            padx=15,
+            pady=(5, 15)
+        )
 
-            hs_dropdown.bind(
-                "<<ComboboxSelected>>",
-                lambda event: self.update_graph()
-            )
+        self.fig, self.ax = plt.subplots(figsize=(12, 7))
 
-            ls_dropdown.bind(
-                "<<ComboboxSelected>>",
-                lambda event: self.update_graph()
-            )
-
-        else:
-
-            self.reb_hs_dropdown = hs_dropdown
-            self.reb_ls_dropdown = ls_dropdown
-
-            hs_dropdown.bind(
-                "<<ComboboxSelected>>",
-                lambda event: self.update_graph()
-            )
-
-            ls_dropdown.bind(
-                "<<ComboboxSelected>>",
-                lambda event: self.update_graph()
-            )
-
-    # ========================================================
-    # GRAPH CONFIGURATION
-    # ========================================================
-
-    def configure_graph(self):
-
-        self.ax.clear()
-
+        self.fig.patch.set_facecolor(GRAPH_BACKGROUND)
         self.ax.set_facecolor(GRAPH_BACKGROUND)
-
-        self.ax.set_title(
-            "Damper Peak Velocity Point Characteristics",
-            fontsize=15,
-            fontweight="bold",
-            color=TEXT_COLOR,
-            pad=15
-        )
-
-        self.ax.set_xlabel(
-            "Velocity (in/s)",
-            fontsize=12,
-            color=TEXT_COLOR
-        )
-
-        self.ax.set_ylabel(
-            "Force (lbs)",
-            fontsize=12,
-            color=TEXT_COLOR
-        )
 
         self.ax.grid(
             True,
@@ -468,42 +303,55 @@ class ModelEvalViewer:
 
         self.ax.axhline(
             0,
-            color="#606770",
+            color="#555555",
             linewidth=1.0
         )
 
         self.ax.axvline(
             0,
-            color="#606770",
+            color="#555555",
             linewidth=1.0
         )
 
+        self.ax.set_xlabel(
+            "Velocity (in/s)",
+            fontsize=11,
+            color=TEXT_COLOR
+        )
+
+        self.ax.set_ylabel(
+            "Force (lbs)",
+            fontsize=11,
+            color=TEXT_COLOR
+        )
+
         self.ax.tick_params(
-            colors=TEXT_COLOR,
-            labelsize=10
+            colors=TEXT_COLOR
         )
 
         for spine in self.ax.spines.values():
             spine.set_color(GRID_COLOR)
 
-        self.figure.tight_layout()
+        self.canvas = FigureCanvasTkAgg(
+            self.fig,
+            master=graph_frame
+        )
+
+        self.canvas_widget = self.canvas.get_tk_widget()
+        self.canvas_widget.pack(fill="both", expand=True)
+
+        self.fig.tight_layout()
+
+        self.canvas.draw()
 
     # ========================================================
-    # FILE LOADING
+    # LOAD FILE
     # ========================================================
 
     def load_file(self):
 
-        initial_directory = (
-            Path(__file__).resolve().parent / "DATA_MODEL_EVAL"
-        )
-
-        if not initial_directory.exists():
-            initial_directory = Path(__file__).resolve().parent
-
         file_path = filedialog.askopenfilename(
-            title="Select MODEL EVAL NPZ File",
-            initialdir=initial_directory,
+            title="Select MODEL EVAL File",
             filetypes=[
                 ("NumPy Archive", "*.npz"),
                 ("All Files", "*.*")
@@ -515,82 +363,26 @@ class ModelEvalViewer:
 
         try:
 
-            data = np.load(
+            loaded_data = np.load(
                 file_path,
                 allow_pickle=False
             )
 
-            required_keys = [
-                "compression_pvp",
-                "rebound_pvp",
-                "compression_velocity",
-                "rebound_velocity",
-                "valve_settings",
-                "test_speeds"
-            ]
+            self.data = loaded_data
 
-            missing_keys = [
-                key for key in required_keys
-                if key not in data
-            ]
+            self.compression_pvp = loaded_data["compression_pvp"]
+            self.rebound_pvp = loaded_data["rebound_pvp"]
 
-            if missing_keys:
+            self.compression_velocity = loaded_data["compression_velocity"]
+            self.rebound_velocity = loaded_data["rebound_velocity"]
 
-                raise ValueError(
-                    "The NPZ file is missing these required arrays:\n"
-                    + "\n".join(missing_keys)
-                )
-
-            self.compression_pvp = np.asarray(
-                data["compression_pvp"],
-                dtype=float
-            )
-
-            self.rebound_pvp = np.asarray(
-                data["rebound_pvp"],
-                dtype=float
-            )
-
-            self.compression_velocity = np.asarray(
-                data["compression_velocity"],
-                dtype=float
-            )
-
-            self.rebound_velocity = np.asarray(
-                data["rebound_velocity"],
-                dtype=float
-            )
-
-            self.valve_settings = np.asarray(
-                data["valve_settings"],
-                dtype=int
-            )
-
-            self.test_speeds = np.asarray(
-                data["test_speeds"],
-                dtype=float
-            )
-
-            # Optional metadata
-            self.shock_model = self.read_optional_string(
-                data,
-                "shock_model"
-            )
-
-            if not self.shock_model:
-                self.shock_model = self.read_optional_string(
-                    data,
-                    "manufacturer"
-                )
-
-            self.shock_number = self.read_optional_string(
-                data,
-                "shock_number"
-            )
-
-            data.close()
+            self.valve_settings = loaded_data["valve_settings"]
+            self.test_speeds = loaded_data["test_speeds"]
 
             self.validate_data()
+
+            # Calculate Y-axis limits once for the loaded file.
+            self.calculate_fixed_y_limits()
 
             self.current_file = file_path
 
@@ -606,41 +398,14 @@ class ModelEvalViewer:
 
             messagebox.showerror(
                 "File Loading Error",
-                str(error)
+                f"Unable to load file:\n\n{error}"
             )
 
     # ========================================================
-    # OPTIONAL METADATA
-    # ========================================================
-
-    @staticmethod
-    def read_optional_string(data, key):
-
-        if key not in data:
-            return ""
-
-        value = np.asarray(data[key])
-
-        if value.size == 0:
-            return ""
-
-        return str(value.item())
-
-    # ========================================================
-    # DATA VALIDATION
+    # VALIDATE DATA
     # ========================================================
 
     def validate_data(self):
-
-        if self.valve_settings.ndim != 2:
-            raise ValueError(
-                "valve_settings must be a 2D array."
-            )
-
-        if self.valve_settings.shape[1] != 2:
-            raise ValueError(
-                "valve_settings must contain [LS, HS] columns."
-            )
 
         expected_shape = (
             len(self.valve_settings),
@@ -659,53 +424,97 @@ class ModelEvalViewer:
             if array.shape != expected_shape:
 
                 raise ValueError(
-                    f"{name} has shape {array.shape}, "
-                    f"but expected {expected_shape}."
+                    f"{name} has an unexpected shape.\n"
+                    f"Expected: {expected_shape}\n"
+                    f"Received: {array.shape}"
                 )
 
-        self.available_ls = sorted(
-            np.unique(self.valve_settings[:, 0]).tolist()
+        if self.valve_settings.ndim != 2 or self.valve_settings.shape[1] != 2:
+
+            raise ValueError(
+                "valve_settings must have two columns: [LS, HS]."
+            )
+
+    # ========================================================
+    # FIXED Y-AXIS LIMITS
+    # ========================================================
+
+    def calculate_fixed_y_limits(self):
+
+        all_forces = []
+
+        for pvp_array in [
+            self.compression_pvp,
+            self.rebound_pvp
+        ]:
+
+            valid_forces = pvp_array[np.isfinite(pvp_array)]
+
+            if len(valid_forces):
+
+                all_forces.extend(
+                    valid_forces.tolist()
+                )
+
+        if not all_forces:
+
+            self.fixed_y_limits = (-100, 100)
+            return
+
+        max_force = max(
+            abs(value) for value in all_forces
         )
 
-        self.available_hs = sorted(
-            np.unique(self.valve_settings[:, 1]).tolist()
+        if max_force == 0:
+
+            max_force = 1
+
+        padding = max_force * 0.10
+
+        self.fixed_y_limits = (
+            -(max_force + padding),
+            max_force + padding
         )
 
     # ========================================================
-    # DROPDOWN POPULATION
+    # POPULATE DROPDOWNS
     # ========================================================
 
     def populate_dropdowns(self):
 
-        hs_values = [
-            str(value) for value in self.available_hs
-        ]
+        ls_values = sorted(
+            set(self.valve_settings[:, 0].tolist())
+        )
 
-        ls_values = [
-            str(value) for value in self.available_ls
-        ]
+        hs_values = sorted(
+            set(self.valve_settings[:, 1].tolist())
+        )
 
-        self.comp_hs_dropdown["values"] = hs_values
-        self.comp_ls_dropdown["values"] = ls_values
+        ls_strings = [str(value) for value in ls_values]
+        hs_strings = [str(value) for value in hs_values]
 
-        self.reb_hs_dropdown["values"] = hs_values
-        self.reb_ls_dropdown["values"] = ls_values
+        self.compression_ls_dropdown["values"] = ls_strings
+        self.compression_hs_dropdown["values"] = hs_strings
 
-        # Default to the lowest HS and LS settings
-        default_hs = str(self.available_hs[0])
-        default_ls = str(self.available_ls[0])
+        self.rebound_ls_dropdown["values"] = ls_strings
+        self.rebound_hs_dropdown["values"] = hs_strings
 
-        self.comp_hs_var.set(default_hs)
-        self.comp_ls_var.set(default_ls)
+        # Default both directions to the first available configuration.
 
-        self.reb_hs_var.set(default_hs)
-        self.reb_ls_var.set(default_ls)
+        first_ls = str(self.valve_settings[0, 0])
+        first_hs = str(self.valve_settings[0, 1])
+
+        self.compression_ls.set(first_ls)
+        self.compression_hs.set(first_hs)
+
+        self.rebound_ls.set(first_ls)
+        self.rebound_hs.set(first_hs)
 
     # ========================================================
-    # VALVE CONFIGURATION LOOKUP
+    # FIND VALVE CONFIGURATION
     # ========================================================
 
-    def get_valve_index(self, hs, ls):
+    def get_valve_index(self, ls, hs):
 
         matches = np.where(
             (self.valve_settings[:, 0] == ls) &
@@ -715,220 +524,166 @@ class ModelEvalViewer:
         if len(matches) == 0:
             return None
 
-        return int(matches[0])
+        return matches[0]
 
     # ========================================================
-    # REGRESSION
-    # ========================================================
-
-    @staticmethod
-    def calculate_regression(velocity, force):
-
-        """
-        Fits:
-
-            F(v) = a*v^2 + b*v
-
-        There is intentionally no constant term.
-        Therefore, the regression always passes through (0, 0).
-        """
-
-        velocity = np.asarray(velocity, dtype=float)
-        force = np.asarray(force, dtype=float)
-
-        valid = (
-            np.isfinite(velocity) &
-            np.isfinite(force)
-        )
-
-        velocity = velocity[valid]
-        force = force[valid]
-
-        if len(velocity) < 2:
-            return None
-
-        if np.unique(velocity).size < 2:
-            return None
-
-        matrix = np.column_stack([
-            velocity ** 2,
-            velocity
-        ])
-
-        coefficients, _, _, _ = np.linalg.lstsq(
-            matrix,
-            force,
-            rcond=None
-        )
-
-        a, b = coefficients
-
-        predicted = matrix @ coefficients
-
-        ss_res = np.sum((force - predicted) ** 2)
-        ss_tot = np.sum((force - np.mean(force)) ** 2)
-
-        if ss_tot > 0:
-            r_squared = 1 - (ss_res / ss_tot)
-        else:
-            r_squared = np.nan
-
-        return a, b, r_squared
-
-    # ========================================================
-    # PLOT DIRECTION
+    # PLOT ONE DIRECTION
     # ========================================================
 
     def plot_direction(
         self,
-        direction,
-        hs,
-        ls,
         pvp_array,
         velocity_array,
-        color,
-        label
+        valve_index,
+        direction
     ):
 
-        valve_index = self.get_valve_index(hs, ls)
-
         if valve_index is None:
-
-            self.ax.text(
-                0.5,
-                0.5,
-                f"{label}: Configuration HS {hs} / LS {ls} unavailable",
-                transform=self.ax.transAxes,
-                ha="center",
-                va="center",
-                color=color,
-                fontsize=10
-            )
-
             return
 
-        force = pvp_array[valve_index, :]
+        if direction == "Compression":
 
-        raw_velocity = velocity_array[valve_index, :]
+            color = COMPRESSION_COLOR
+            signed_direction = 1
 
-        # Keep the two directions on opposite sides of the origin.
-        # This also handles archives that store velocity magnitudes.
-        if direction == "compression":
-            velocity = np.abs(raw_velocity)
         else:
-            velocity = -np.abs(raw_velocity)
 
-        valid = (
-            np.isfinite(force) &
-            np.isfinite(velocity)
+            color = REBOUND_COLOR
+            signed_direction = -1
+
+        raw_force = np.asarray(
+            pvp_array[valve_index],
+            dtype=float
         )
 
-        valid_force = force[valid]
-        valid_velocity = velocity[valid]
-        valid_speeds = self.test_speeds[valid]
+        raw_velocity = np.asarray(
+            velocity_array[valve_index],
+            dtype=float
+        )
 
-        if len(valid_velocity) == 0:
+        valid_mask = (
+            np.isfinite(raw_force) &
+            np.isfinite(raw_velocity)
+        )
+
+        valid_force = raw_force[valid_mask]
+        valid_velocity = raw_velocity[valid_mask]
+
+        if len(valid_force) == 0:
             return
 
+        # Compression is plotted to the right of zero.
+        # Rebound is plotted to the left of zero.
+
+        if signed_direction == 1:
+
+            plot_velocity = np.abs(valid_velocity)
+
+        else:
+
+            plot_velocity = -np.abs(valid_velocity)
+
         # ----------------------------------------------------
-        # PVP DATA POINTS
+        # SCATTER POINTS
         # ----------------------------------------------------
 
         self.ax.scatter(
-            valid_velocity,
+            plot_velocity,
             valid_force,
-            s=100,
             color=color,
-            edgecolors="#333333",
-            linewidths=0.7,
-            alpha=0.95,
-            label=f"{label} PVP"
+            s=85,
+            zorder=5,
+            edgecolors="white",
+            linewidths=0.8,
+            label=f"{direction} PVP"
         )
 
-        # Speed labels
-        for x, y, speed in zip(
-            valid_velocity,
-            valid_force,
-            valid_speeds
-        ):
+        # ----------------------------------------------------
+        # CONNECT POINTS MODE
+        # ----------------------------------------------------
 
-            self.ax.annotate(
-                f"{speed:g}",
-                (x, y),
-                xytext=(5, 6),
-                textcoords="offset points",
-                fontsize=8,
+        if self.display_mode.get() == "Connect Points":
+
+            sort_indices = np.argsort(
+                np.abs(valid_velocity)
+            )
+
+            sorted_velocity = plot_velocity[sort_indices]
+            sorted_force = valid_force[sort_indices]
+
+            # Start the line at the origin.
+
+            line_velocity = np.concatenate(
+                ([0.0], sorted_velocity)
+            )
+
+            line_force = np.concatenate(
+                ([0.0], sorted_force)
+            )
+
+            self.ax.plot(
+                line_velocity,
+                line_force,
                 color=color,
-                alpha=0.9
+                linewidth=2.0,
+                alpha=0.8,
+                label=f"{direction} Connected"
             )
 
         # ----------------------------------------------------
-        # QUADRATIC REGRESSION
+        # REGRESSION MODE
         # ----------------------------------------------------
-
-        regression = self.calculate_regression(
-            valid_velocity,
-            valid_force
-        )
-
-        if regression is None:
-            return
-
-        a, b, r_squared = regression
-
-        if direction == "compression":
-
-            x_curve = np.linspace(
-                0,
-                max(valid_velocity),
-                GRAPH_POINTS
-            )
 
         else:
 
-            x_curve = np.linspace(
-                min(valid_velocity),
+            # Fit:
+            # F(v) = a*v^2 + b*v
+            #
+            # No intercept; the regression passes through zero.
+
+            fit_velocity = np.abs(valid_velocity)
+
+            if len(fit_velocity) < 2:
+                return
+
+            regression_matrix = np.column_stack((
+                fit_velocity ** 2,
+                fit_velocity
+            ))
+
+            coefficients, _, _, _ = np.linalg.lstsq(
+                regression_matrix,
+                valid_force,
+                rcond=None
+            )
+
+            a, b = coefficients
+
+            max_velocity = np.max(fit_velocity)
+
+            regression_velocity = np.linspace(
                 0,
+                max_velocity,
                 GRAPH_POINTS
             )
 
-        y_curve = (
-            a * x_curve ** 2 +
-            b * x_curve
-        )
+            regression_force = (
+                a * regression_velocity ** 2 +
+                b * regression_velocity
+            )
 
-        self.ax.plot(
-            x_curve,
-            y_curve,
-            color=color,
-            linewidth=2.5,
-            alpha=0.55,
-            label=f"{label} Regression"
-        )
+            if signed_direction == -1:
 
-        # ----------------------------------------------------
-        # EQUATION INFORMATION
-        # ----------------------------------------------------
+                regression_velocity = -regression_velocity
 
-        equation_text = (
-            f"{label}  HS {hs} / LS {ls}\n"
-            f"F(v) = {a:.4f}v² + {b:.4f}v\n"
-            f"R² = {r_squared:.4f}"
-            if np.isfinite(r_squared)
-            else
-            f"{label}  HS {hs} / LS {ls}\n"
-            f"F(v) = {a:.4f}v² + {b:.4f}v\n"
-            f"R² = N/A"
-        )
-
-        self.ax.plot(
-            [],
-            [],
-            color=color,
-            linewidth=2.5,
-            alpha=0.55,
-            label=equation_text
-        )
+            self.ax.plot(
+                regression_velocity,
+                regression_force,
+                color=color,
+                linewidth=2.5,
+                alpha=0.45,
+                label=f"{direction} Regression"
+            )
 
     # ========================================================
     # UPDATE GRAPH
@@ -939,148 +694,176 @@ class ModelEvalViewer:
         if self.compression_pvp is None:
             return
 
-        self.configure_graph()
+        self.ax.clear()
+
+        self.ax.set_facecolor(GRAPH_BACKGROUND)
+
+        self.ax.grid(
+            True,
+            color=GRID_COLOR,
+            linewidth=0.8,
+            alpha=0.8
+        )
+
+        self.ax.axhline(
+            0,
+            color="#555555",
+            linewidth=1.0
+        )
+
+        self.ax.axvline(
+            0,
+            color="#555555",
+            linewidth=1.0
+        )
+
+        self.ax.set_xlabel(
+            "Velocity (in/s)",
+            fontsize=11,
+            color=TEXT_COLOR
+        )
+
+        self.ax.set_ylabel(
+            "Force (lbs)",
+            fontsize=11,
+            color=TEXT_COLOR
+        )
+
+        self.ax.tick_params(
+            colors=TEXT_COLOR
+        )
+
+        for spine in self.ax.spines.values():
+            spine.set_color(GRID_COLOR)
 
         # ----------------------------------------------------
-        # COMPRESSION SELECTION
+        # GET SELECTED VALVE SETTINGS
         # ----------------------------------------------------
 
         try:
 
-            comp_hs = int(self.comp_hs_var.get())
-            comp_ls = int(self.comp_ls_var.get())
+            compression_ls = int(self.compression_ls.get())
+            compression_hs = int(self.compression_hs.get())
 
-            reb_hs = int(self.reb_hs_var.get())
-            reb_ls = int(self.reb_ls_var.get())
+            rebound_ls = int(self.rebound_ls.get())
+            rebound_hs = int(self.rebound_hs.get())
 
         except ValueError:
+
+            self.canvas.draw()
             return
 
-        # ----------------------------------------------------
-        # COMPRESSION
-        # ----------------------------------------------------
+        compression_index = self.get_valve_index(
+            compression_ls,
+            compression_hs
+        )
 
-        self.plot_direction(
-            direction="compression",
-            hs=comp_hs,
-            ls=comp_ls,
-            pvp_array=self.compression_pvp,
-            velocity_array=self.compression_velocity,
-            color=COMPRESSION_COLOR,
-            label="Compression"
+        rebound_index = self.get_valve_index(
+            rebound_ls,
+            rebound_hs
         )
 
         # ----------------------------------------------------
-        # REBOUND
+        # PLOT COMPRESSION
         # ----------------------------------------------------
 
         self.plot_direction(
-            direction="rebound",
-            hs=reb_hs,
-            ls=reb_ls,
-            pvp_array=self.rebound_pvp,
-            velocity_array=self.rebound_velocity,
-            color=REBOUND_COLOR,
-            label="Rebound"
+            self.compression_pvp,
+            self.compression_velocity,
+            compression_index,
+            "Compression"
         )
 
         # ----------------------------------------------------
-        # AXIS LIMITS
+        # PLOT REBOUND
         # ----------------------------------------------------
 
-        all_velocity = []
+        self.plot_direction(
+            self.rebound_pvp,
+            self.rebound_velocity,
+            rebound_index,
+            "Rebound"
+        )
 
-        for direction, hs, ls, velocity_array in [
-            (
-                "compression",
-                comp_hs,
-                comp_ls,
-                self.compression_velocity
-            ),
-            (
-                "rebound",
-                reb_hs,
-                reb_ls,
-                self.rebound_velocity
-            )
+        # ----------------------------------------------------
+        # X-AXIS LIMITS
+        # ----------------------------------------------------
+
+        selected_velocities = []
+
+        for array, index in [
+            (self.compression_velocity, compression_index),
+            (self.rebound_velocity, rebound_index)
         ]:
 
-            index = self.get_valve_index(hs, ls)
+            if index is not None:
 
-            if index is None:
-                continue
+                values = np.asarray(
+                    array[index],
+                    dtype=float
+                )
 
-            values = velocity_array[index, :]
-            values = values[np.isfinite(values)]
+                values = values[np.isfinite(values)]
 
-            if len(values):
-                all_velocity.extend(np.abs(values).tolist())
+                if len(values):
 
-        if all_velocity:
+                    selected_velocities.extend(
+                        np.abs(values).tolist()
+                    )
 
-            maximum_velocity = max(all_velocity) * 1.15
+        if selected_velocities:
 
-            if maximum_velocity == 0:
-                maximum_velocity = 1
+            max_velocity = max(selected_velocities)
+
+            if max_velocity == 0:
+                max_velocity = 1
+
+            x_padding = max_velocity * 0.10
 
             self.ax.set_xlim(
-                -maximum_velocity,
-                maximum_velocity
+                -(max_velocity + x_padding),
+                max_velocity + x_padding
+            )
+
+            self.ax.set_xticks([
+                -10, -8, -6, -4, -2, -1,
+                0,
+                1, 2, 4, 6, 8, 10
+            ])
+
+        else:
+
+            self.ax.set_xlim(-10, 10)
+
+        # ----------------------------------------------------
+        # FIXED Y-AXIS LIMITS
+        # ----------------------------------------------------
+
+        if self.fixed_y_limits is not None:
+
+            self.ax.set_ylim(
+                self.fixed_y_limits[0],
+                self.fixed_y_limits[1]
             )
 
         # ----------------------------------------------------
-        # TITLE / LEGEND
+        # LEGEND AND LAYOUT
         # ----------------------------------------------------
-
-        title = "Damper PVP Characteristics"
-
-        if self.shock_model:
-            title += f" - {self.shock_model}"
-
-        if self.shock_number:
-            title += f" {self.shock_number}"
-
-        self.ax.set_title(
-            title,
-            fontsize=15,
-            fontweight="bold",
-            color=TEXT_COLOR,
-            pad=15
-        )
 
         self.ax.legend(
             loc="best",
-            fontsize=8,
-            framealpha=0.95,
-            facecolor="#FFFFFF",
+            frameon=True,
+            facecolor=GRAPH_BACKGROUND,
             edgecolor=GRID_COLOR
         )
 
-        self.figure.tight_layout()
+        self.fig.tight_layout()
 
-        self.canvas.draw_idle()
-
-        # ----------------------------------------------------
-        # MODEL INFORMATION
-        # ----------------------------------------------------
-
-        self.info_label.config(
-            text=(
-                f"File:\n{Path(self.current_file).name}\n\n"
-                f"Test speeds:\n"
-                f"{', '.join(str(x) for x in self.test_speeds)} IPS\n\n"
-                f"Compression:\n"
-                f"HS {comp_hs} / LS {comp_ls}\n\n"
-                f"Rebound:\n"
-                f"HS {reb_hs} / LS {reb_ls}\n\n"
-                f"Valve configurations:\n"
-                f"{len(self.valve_settings)}"
-            )
-        )
+        self.canvas.draw()
 
 
 # ============================================================
-# RUN
+# MAIN
 # ============================================================
 
 if __name__ == "__main__":
