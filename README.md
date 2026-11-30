@@ -5,6 +5,8 @@ September 2026
 UNC Charlotte - 49ers Racing - Formula SAE IC
 Vehicle Dynamics
 
+*This model works with both Fox DHX2 and Ohlins TTX, but the name is going to stay the way it is, because I dont feel like changing it.*
+
 ==========
 
 This is the code for baselining and creating a model from the new Fox DHX2 dampers
