@@ -12,18 +12,18 @@ Vehicle Dynamics
 This repo has two main functions; Baseline and Model
 
 Baseline:
-  /DATA_BASELINE - 
+  /DATA_BASELINE - This folder holds the dyno data related to the baseline tests. Subfolders have each csv for a given test labelled for the date. Individual .npz files hold the extracted data.
 
-  BASELINE.py - 
+  BASELINE.py - This program uses the .csv files in the DATA_BASELINE folder to create a data array in a .npz format.
 
-  BASELINE VIEWER.py - 
+  BASELINE VIEWER.py - This program reads an individual test .npz file and loads a viewer to analyze the results.
 
 
 Model:
-  /DATA_DUMP - 
+  /DATA_DUMP - This folder holds the raw .csv data from the model tests.
 
-  /DATA_MODEL - 
+  /DATA_MODEL - This folder holds the processed .csv files and the .npz files to be used in the model.
 
-  MODEL_EVAL.py - 
+  MODEL_EVAL.py - This program takes the .csv files and creates a .npz array.
 
-  MODEL_VIEWER.py - 
+  MODEL_VIEWER.py - This program loads a .npz model into a viewer to analyze the results/
